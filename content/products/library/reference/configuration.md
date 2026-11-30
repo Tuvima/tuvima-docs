@@ -397,7 +397,7 @@ Scheduled maintenance task configuration.
 | `schedules.missing_universe_sweep` | cron | `0 4 * * 0` | Retry Universe matches for works that have none. |
 | `schedules.rejected_file_cleanup` | cron | `0 4 * * *` | Delete rejected files past `rejected_retention_days`. |
 | `schedules.universe_enrichment` | cron | `0 3 * * *` | Universe enrichment maintenance sweep. |
-| `schedules.pass2_nightly_sweep` | cron | `0 2 * * *` | Nightly catch-up for deferred (pass 2) enrichment. Only the minute and hour are used. |
+| `schedules.pass2_nightly_sweep` | cron | `0 2 * * *` | Nightly catch-up: gives TV episodes whose picture pass was missed another go. Runs only while `two_pass_enabled` is on. Only the minute and hour are used. |
 | `schedules.retag_sweep` | cron | `0 3 * * *` | Re-apply file tags after the tag settings change. |
 | `schedules.storage_maintenance` | cron | `0 2 * * *` | Nightly storage maintenance schedule. |
 | `schedules.plugin_segment_detection` | cron | `0 2 * * *` | Scheduled playback segment detection run by enabled segment plugins. |
