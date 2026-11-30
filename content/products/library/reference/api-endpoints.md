@@ -630,6 +630,8 @@ Added for dropping big files on a library page (Library setup spec D44). The bro
 | GET | `/persons/{id}/aliases` | Pseudonym list for a person, including resolved Wikidata aliases | Required |
 | GET | `/persons/{id}/headshot?size=&v=` | The person's face. `size` is `t` (96 px long side), `s` (320), `m` (960) or `l` (2160). Every face is a managed picture with all four copies; a face saved by the older direct download is adopted the first time it is asked for. | Required |
 
+A person has no separate editor or artwork action: `GET` and `PUT /persons/{id}/editor` and `GET` and `POST /persons/{id}/artwork` (and the public address form `GET /api/v1/persons/{id}/artwork`) do not exist. A person is edited in the universal editor, and the person's face is read through `headshot`.
+
 ---
 
 ## Universes
