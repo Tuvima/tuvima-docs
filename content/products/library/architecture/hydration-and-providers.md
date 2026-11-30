@@ -354,13 +354,11 @@ Pass 2 runs in the background and handles everything that makes the library inte
 
 ### Scheduling
 
-Three mechanisms ensure all files eventually receive Pass 2 enrichment:
+There is no longer a queue of Pass 2 work. Two mechanisms remain:
 
-1. **Priority queue (primary):** Pass 2 requests go onto a low-priority background channel. When the ingestion pipeline is idle (no Pass 1 work pending), the service picks up Pass 2 requests with a configurable rate limit (default 2-second gap between Reconciliation calls). New file arrivals preempt Pass 2 work.
+1. **Nightly catch-up:** A configurable cron job (`schedules.pass2_nightly_sweep`) gives TV episodes whose picture pass was missed another go. It runs only while `two_pass_enabled` is on.
 
-2. **Nightly sweep (safety net):** A configurable cron job scans for Pass 2 requests older than `pass2_stale_threshold_hours` that the queue has not yet processed. Runs in batches with inter-batch delay.
-
-3. **User-triggered override:** The Hydrate button in the Dashboard runs both passes synchronously via `RunSynchronousAsync`, bypassing the queue entirely for immediate results.
+2. **User-triggered override:** The Hydrate button in the Dashboard runs both passes synchronously via `RunSynchronousAsync` for immediate results.
 
 ### Two-Pass Configuration (config/hydration.json additions)
 
