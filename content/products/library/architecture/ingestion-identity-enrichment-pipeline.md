@@ -260,7 +260,7 @@ Wikipedia/Wikidata-derived text is shown.
 | Character portraits | `character_portraits.local_image_path` plus `.data/assets/artwork/...` where applicable |
 | Text tracks | `text_tracks.local_path` plus `.data/assets/text-tracks/...` |
 
-Deletion and maintenance use database-referenced paths, not guessed QID folders. The maintenance endpoint is `/maintenance/sweep-orphan-assets`, which scans `.data/assets` and removes managed files that are no longer referenced by the database. The old `/maintenance/sweep-orphan-images` endpoint is retired.
+Deletion and maintenance use database-referenced paths, not guessed QID folders. Managed files are removed with the item that owns them; there is no separate orphan-sweep action.
 
 Optional sidecar exports, such as colocated artwork or metadata files next to media, are mirrors. They are not the Engine's canonical store and should not be used as runtime fallback reads.
 

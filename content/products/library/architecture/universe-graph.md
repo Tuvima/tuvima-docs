@@ -188,11 +188,6 @@ Relationships carry `StartTime` and `EndTime` (nullable ISO 8601 strings) source
 
 `IEraActorResolverService` resolves which actor played a character for a given timeline year. It queries performer edges for the character, filters by temporal range, and returns the matching actor's headshot URL. Falls back to the most recent performer when no temporal match exists.
 
-### Canon Discrepancy Detection
-
-`ICanonDiscrepancyService` compares an edition's canonical values against its master work (P629 edition_or_translation_of) across six core fields: title, author, year, genre, series, series_position. Discrepancies surface via `GET /metadata/{entityId}/canon-discrepancies`.
-
----
 
 ## Chronicle Explorer
 
@@ -256,7 +251,6 @@ Stage 3 universe enrichment runs plugin lore after the core Wikidata enhancer pa
 | POST | `/universe/{qid}/lore/enrich` | Import approved plugin lore for the universe; 404 when the Library does not hold the Universe |
 | POST | `/library/enrichment/universe/trigger` | Queue a universe enrichment sweep (takes no QID) |
 | GET | `/library/portraits/{portraitId}` | Stream one character portrait image (cast credits link to it) |
-| GET | `/metadata/{entityId}/canon-discrepancies` | Compare edition against master work |
 
 ---
 
