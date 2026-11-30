@@ -303,7 +303,7 @@ When a file is ingested:
 5. The Work is linked to the shelf collection inside the per-shelf lock, and only when that is not already its shelf. If a later enrichment pass discovers the QID, the provider-backed shelf is upgraded instead of duplicated.
 6. Parent rollup resolution runs only after shelf assignment and only creates a broader parent when trusted relationship rows connect at least two shelves.
 
-`CollectionBackfillService` repairs older works that have visible owned media assets but missed shelf assignment. It runs a bounded pass during library reconciliation and is also exposed through `POST /collections/reconcile` for manual repair.
+`CollectionBackfillService` repairs older works that have visible owned media assets but missed shelf assignment. It runs a bounded pass during library reconciliation and has no manual action of its own.
 
 ContentGroup collections have additional fields:
 - **`group_by_field`** - the metadata field that defines the group (e.g. `series`, `album`, `show`)
@@ -566,10 +566,7 @@ For performance, Smart collections cache a `rule_hash` - the hash of the seriali
 | Collections surface catalog | `GET /collections/catalog` | Server-classified catalog for `/collections`: system/user/managed collections plus broader multi-shelf rollups |
 | Collection summary | `GET /collections/{id}/summary` | One catalog summary for a detail page without loading the full catalog |
 | Collection items | `GET /collections/{id}/items` | Detail-page items, including generated rollup aggregation |
-| Repair shelf assignments | `POST /collections/reconcile` | Dry-run or run collection backfill for already-ingested media |
-| Resolve collection items | `GET /collections/resolve/{id}` | Evaluate rules, return matching items |
 | Preview rules | `POST /collections/preview` | Evaluate rules without saving - powers the live preview in the collection builder |
-| Collections at location | `GET /collections/by-location/{location}` | All collections placed at a UI location, with display limits applied |
 | Field values | `GET /collections/field-values/{field}` | Distinct values for a field - powers autocomplete in the collection builder |
 | Create collection | `POST /collections` | Create a profile playlist or an administrator-only, library-published Curated (`Custom`) collection |
 | Update collection | `PUT /collections/{id}` | Update collection properties or rules |
