@@ -405,7 +405,7 @@ Scheduled maintenance task configuration.
 
 Every recurring task with its schedule, next run and last run is listed by `GET /system/scheduled-tasks`. The Local AI schedules are plugin schedules (see `config/ai.json` above) and are listed here with the key `plugin:{plugin id}:{job}`. The keys `vibe_batch`, `series_check`, `description_intelligence`, `whisper_bake` and `taste_profile_update` were removed from the `schedules` defaults because no code read them.
 
-Administrators can run the same maintenance manually with `POST /maintenance/storage/run?dryRun=true`.
+
 
 ---
 
