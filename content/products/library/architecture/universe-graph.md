@@ -249,7 +249,6 @@ Stage 3 universe enrichment runs plugin lore after the core Wikidata enhancer pa
 | POST | `/universe/{qid}/lore-sources/{sourceId}/approve` | Approve a source for plugin enrichment |
 | POST | `/universe/{qid}/lore-sources/{sourceId}/reject` | Reject a source |
 | POST | `/universe/{qid}/lore/enrich` | Import approved plugin lore for the universe; 404 when the Library does not hold the Universe |
-| POST | `/library/enrichment/universe/trigger` | Queue a universe enrichment sweep (takes no QID) |
 | GET | `/library/portraits/{portraitId}` | Stream one character portrait image (cast credits link to it) |
 
 ---
