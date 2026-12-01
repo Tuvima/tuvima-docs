@@ -880,7 +880,7 @@ The action itself enforces the rule, so an application (a non-Dashboard caller h
 | GET | `/player/state` | Current playback session, queue, position, and audiobook history | Required |
 | POST | `/player/queue/replace` | Replace the active playback queue | Required |
 | POST | `/player/queue/items` | Add items to the active playback queue | Required |
-| POST | `/player/command` | Apply transport commands such as play, pause, seek, volume, or speed | Required |
+| POST | `/player/command` | Apply transport commands such as play, pause, seek, volume, or speed. A `stop` may name what it is closing with the optional `queueItemId` and `assetId`: the shared player is left alone when something else is on it by then, and with `assetId` the caller's own players on that film are closed so its conversions stop soon after | Required |
 | POST | `/player/heartbeat` | Persist current playback timing and resume progress. Optional `offline` and `client_timestamp` mark a replayed offline heartbeat; one older than the server's record for the asset is ignored | Required |
 | GET | `/player/audiobooks/{workId}/history` | Recent audiobook listening checkpoints | Required |
 | GET | `/player/audiobooks/{workId}/bookmarks` | Saved bookmarks of a video or audiobook: the profile's own plus those shared with everyone, newest first. A Vault title is not found unless Vault mode is on | Required |
