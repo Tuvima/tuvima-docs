@@ -42,7 +42,7 @@ After that, signing in to the same server goes straight through.
 
 ### Remove a server
 
-Choose **Remove** next to a server. Tuvima ID stops signing you in to it, and the server is told, so it ends your Tuvima ID sessions there. Your local account on the server, if you have one, stays.
+Choose **Remove** next to a server. Tuvima ID stops signing you in to it, and the server is told. Your local account on the server, if you have one, stays.
 
 ### Allow a server again
 
@@ -50,6 +50,6 @@ A removed server stays in the list, marked **Removed**. Choose **Allow again** t
 
 ## If the owner's Trove ends
 
-The owner has 7 days of grace after their Trove ends. After that, signing in with Tuvima ID stops for that server. Sign in with the email and password you have on the server instead. Ask the owner to set a local password for you before then. If the owner renews, signing in with Tuvima ID comes back.
+The owner has 7 days of grace after their Trove ends. After that, signing in with Tuvima ID stops for that server. Sign in with the email and password you have on the server instead. If you don't have one, ask the owner how to sign in. If the owner renews, signing in with Tuvima ID comes back.
 
 [Back to Tuvima ID](../index.mdx)

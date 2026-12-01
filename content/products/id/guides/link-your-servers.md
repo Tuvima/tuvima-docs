@@ -54,6 +54,6 @@ If you cancel Trove while you have linked servers, Tuvima ID warns you first and
 
 ## Ask for two-step sign-in on your server
 
-Your server can require that its admin account signs in with [two-step sign-in](two-step-sign-in.md) when it uses Tuvima ID. Tuvima ID tells the server whether the person used two-step sign-in, and your server decides what to do with that. Admins also keep a local password or passkey on the server.
+Your server can require that its admin account signs in with [two-step sign-in](two-step-sign-in.md) when it uses Tuvima ID. Tuvima ID tells the server whether the person used two-step sign-in, and your server decides what to do with that.
 
 [Back to Tuvima ID](../index.mdx)
