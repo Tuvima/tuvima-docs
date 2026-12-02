@@ -204,7 +204,7 @@ See "What a backup file holds" above. The restore screens come in the next step.
 | `live_tv_recordings` | The list of scheduled and finished recordings, with their notes. The recorded files themselves are ordinary library files and are not rows. | none | none | all rows |
 | `profile_extras_settings` | A person's two small switches: theme music on title pages and the weekly digest (both off until turned on), and for a Kids profile who else sees the digest. | none | none | all rows |
 
-## Personal state tables (16)
+## Personal state tables (19)
 
 | Table | Why | Owner column | Points at the catalogue | Left out |
 |---|---|---|---|---|
@@ -224,6 +224,9 @@ See "What a backup file holds" above. The restore screens come in the next step.
 | `profile_work_preferences` | A person's own tags and preferences for a title. | `profile_id` | `work_id` (work) | none |
 | `profile_person_preferences` | A person's own tags and preferences for a creator or performer. | `profile_id` | `person_id` (person) | none |
 | `profile_pinned_playlists` | The playlists a person pinned to the top of their own list. | `profile_id` | `collection_id` (collection) | none |
+| `profile_show_playback_choices` | A person's own audio language, subtitle language and subtitle look for one show. | `profile_id` | `show_id` (work) | none |
+| `profile_subtitle_offsets` | A person's subtitle timing nudge for one file. | `profile_id` | `asset_id` (media asset) | none |
+| `profile_track_names` | A person's own names for the audio and subtitle tracks of one file. | `profile_id` | `asset_id` (media asset) | none |
 
 ## Catalogue tables (74)
 

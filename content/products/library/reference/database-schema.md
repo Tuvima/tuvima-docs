@@ -1987,6 +1987,43 @@ What a person chose about Watch Together. Added by upgrade step `0097_profile_wa
 
 Whether a Kids profile's sessions are announced to Notifications and webhooks is not a column here. It is kept with the other announcement choices under the `watch_together_announcements` key of [`notification_settings`](#notification_settings), and is exposed on the wire as `announceSessions`.
 
+### profile_show_playback_choices
+
+What a person chose for one show: the audio language, the subtitle language and, optionally, the subtitle look. Added by upgrade step `0100_player_conveniences`. One row per profile and show, where the show is the top Work above the episode (the film itself for a film). The order of choice is this row, then the profile's own preference, then the file's default.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `profile_id` | BLOB | The profile. References `profiles(id)` with `ON DELETE CASCADE`. Part of the primary key. |
+| `show_id` | BLOB | The show's Work. References `works(id)` with `ON DELETE CASCADE`. Part of the primary key. |
+| `audio_language` | TEXT | The language name to start with, or null for no choice. |
+| `subtitle_language` | TEXT | A language name, `off` for no subtitles, or null for no choice. |
+| `style_json` | TEXT | The subtitle look for this show only (size, colour, background colour, background opacity, position) as JSON, or null when the show uses the profile's look. |
+| `updated_at` | TEXT | ISO 8601 UTC. |
+
+### profile_subtitle_offsets
+
+A person's timing nudge for the subtitles of one file. Added by upgrade step `0100_player_conveniences`. The subtitle file itself is never changed: the Engine shifts the lines as it serves them. A nudge of 0 has no row.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `profile_id` | BLOB | The profile. References `profiles(id)` with `ON DELETE CASCADE`. Part of the primary key. |
+| `asset_id` | BLOB | The file. References `media_assets(id)` with `ON DELETE CASCADE`. Part of the primary key. |
+| `offset_ms` | INTEGER | Milliseconds, positive shows the lines later. Between -120000 and 120000. |
+| `updated_at` | TEXT | ISO 8601 UTC. |
+
+### profile_track_names
+
+A person's own name for one audio or subtitle track of one file. Added by upgrade step `0100_player_conveniences`. A local choice: it is never written into the file.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `profile_id` | BLOB | The profile. References `profiles(id)` with `ON DELETE CASCADE`. Part of the primary key. |
+| `asset_id` | BLOB | The file. References `media_assets(id)` with `ON DELETE CASCADE`. Part of the primary key. |
+| `track_kind` | TEXT | `audio` or `subtitle`. Part of the primary key. |
+| `track_key` | TEXT | The Engine's key for the track (`a:` and the stream number, `x:` and the file name for a separate audio file, `s:` for a subtitle stream, `t:` and the language for a kept subtitle). Part of the primary key. |
+| `name` | TEXT | The person's name for the track. |
+| `updated_at` | TEXT | ISO 8601 UTC. |
+
 ### profile_reactions
 
 A profile's Like or Dislike on a title or other item: `profile_id`, `entity_kind`, `entity_id` (primary key together), `reaction` and `updated_at`. A CHECK allows only `Like` and `Dislike`; the heart is not a reaction (see `profile_saved_items`). Index: `idx_profile_reactions_recent`. Upgrade step `0085_favorites_are_saved_items` moved every former `Love` row into `profile_saved_items` (keeping its date as `saved_at`), removed it, and rebuilt the table with the narrower CHECK.
