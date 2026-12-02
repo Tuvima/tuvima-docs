@@ -772,7 +772,7 @@ null). The Dashboard shows these words as they are.
 
 ## Approvals
 
-Nothing switches on until a server administrator has seen, in plain words, what it can do and whether anything leaves the machine, and confirmed. The Engine writes the words and a hash of exactly what is shown; the confirmation is recorded (who, when, what was shown) in `approval_records`. This covers turning on a plugin or a Local AI feature, issuing an application key, creating or enabling a webhook, and widening an integration: giving an application's existing keys more permissions, or switching an application back on while it holds live keys. Turning things off, and taking permissions away, need no approval.
+Nothing switches on until a server administrator has seen, in plain words, what it can do and whether anything leaves the machine, and confirmed. The Engine writes the words and a hash of exactly what is shown; the confirmation is recorded (who, when, what was shown) in `approval_records`. This covers turning on a plugin or a Local AI feature, issuing an application key, creating or enabling a webhook, and widening an integration: giving an application's existing keys more permissions, or switching an application back on while it holds live keys. Allowing titles in Watch Together announcements is approved the same way (kind `watch_together_titles`, one fixed statement: it adds the name of the film or episode to each announcement, which goes to every Notifications destination and webhook that receives them; chat is never included). One recorded approval covers it until the words change. Turning things off, and taking permissions away, need no approval.
 
 | Method | Path | Description | Auth |
 |---|---|---|---|
@@ -1048,6 +1048,68 @@ A message from an administrator to the household, per-person switches for theme 
 | GET, HEAD | `/api/v1/theme-music/{titleId}/file` | The theme tune itself, with range support. Answers 404 when the title has none or the profile may not open it. | Required (playback read) |
 | GET | `/api/v1/weekly-digests` | The weekly digests the active profile may show on Home (their own, and a Kids profile's when chosen as the parent). Counts only. | Required (library read) |
 | POST | `/api/v1/weekly-digests/{id}/dismiss` | Close one digest card for the active profile only. | Required (progress write) |
+
+## Watch Together
+
+Two or more people who can use the same Library play the same film or episode in step. The Engine keeps the room in memory and acts as its clock; each member streams the video from the Engine with the ordinary playback actions, and the room is gone when the last person leaves. Every action acts for the signed-in person's own active profile and never for anyone else. Paths are on the public client API (`/api/v1`), so every app, including TV apps, can use them.
+
+| Method | Path | Description | Auth |
+|---|---|---|---|
+| GET | `/api/v1/watch-together/invitees?assetId=` | The people the caller could invite to watch one title: profiles that may watch it and allow invitations (a Kids profile only with a parent's yes), each with `profileId`, `displayName`, `avatarColor`, `isOnline` and `awayReady`; plus `awayAccessOn`, which is false when the Library does not allow away access at all. | Required (playback read) |
+| GET | `/api/v1/watch-together/estimate?height=&people=` | The plain estimate shown to a host before inviting friends who are away: `perPersonText` ("About 4 Mbps per person at 1080p"), `totalText`, `perPersonMbps`, `totalMbps`. | Required (playback read) |
+| POST | `/api/v1/watch-together/sessions` | Start a room for one title with the caller as host. Body: `assetId`, optional `workId`, `hostOnlyControl` and `inviteProfileIds`. Answers `session`, `invited` and `notInvited` (each with a `reason` and a plain `message`). | Required (playback write) |
+| GET | `/api/v1/watch-together/sessions/{sessionId}` | The room as a member sees it: `assetId`, `workId`, `state` (`playing`, `paused` or `waiting`), `positionSeconds`, `rate`, `serverTimeUtc`, `version`, `hostOnlyControl`, `members` and `lastAction`. Members only. Apps that cannot hold the live channel poll this and the report action. | Required (playback read) |
+| POST | `/api/v1/watch-together/sessions/{sessionId}/invite` | Invite more people (body `profileIds`). The host only in a host-only room. | Required (playback write) |
+| POST | `/api/v1/watch-together/sessions/{sessionId}/join` | Join a room the caller was invited to. Refused with a plain reason when the profile may not watch the title, is a Kids profile without a parent's yes, or is away without being set up for it (`409` for a full room). | Required (playback write) |
+| POST | `/api/v1/watch-together/sessions/{sessionId}/decline` | Turn down an invitation. `204`. | Required (playback write) |
+| POST | `/api/v1/watch-together/sessions/{sessionId}/leave` | Leave a room. It carries on, or ends when nobody is left or the host left a host-only room. `204`. | Required (playback write) |
+| POST | `/api/v1/watch-together/sessions/{sessionId}/control` | Play, pause, seek, change speed or change the title for everyone. Body: `action` (`play`, `pause`, `seek`, `speed` or `changeTitle`) and, as the action needs, `positionSeconds`, `rate` (0.5 to 3) or `assetId` with `workId`. Any member may, unless the room is host-only; the room records who did it in `lastAction`. A member who may not watch a new title is taken out of the room, never shown it. | Required (playback write) |
+| POST | `/api/v1/watch-together/sessions/{sessionId}/report` | A member's player reports `positionSeconds` and `isBuffering` every couple of seconds. The answer says what to do to stay within about 1.5 seconds of the room: `action` (`none`, `nudge`, `seek` or `hold`), `targetPositionSeconds`, `speedFactor`, `driftSeconds`, `showCatchingUp` (only when more than 3 seconds out) and `suggestLowerQuality` (the room stopped waiting for this player), plus the room's `state`, `rate` and `version`. | Required (playback write) |
+| GET | `/api/v1/watch-together/invites` | Invitations waiting for the caller (`sessionId`, `assetId`, `workId`, `hostDisplayName`, `invitedAtUtc`). Apps with no live channel, such as TV and Roku, show these on start and when they poll. | Required (playback read) |
+| GET | `/api/v1/watch-together/settings?profileId=` | The caller's Watch Together settings, or another profile's for a parent or administrator: `allowInvites`, `kidsMayJoin`, `isKidsProfile` and `announceSessions`. | Required (playback read) |
+| PUT | `/api/v1/watch-together/settings/{profileId}` | Change `allowInvites` (the person, or a parent), `kidsMayJoin` (a parent only) or `announceSessions` (a parent only, for a Kids profile). `403` when the caller may not change that setting. | Required (playback write) |
+| GET | `/api/v1/watch-together/announcements` | The administrator's announcement choices: `allOff` (the one switch that keeps everything about Watch Together on this computer), `allowTitles`, `events` (the five announcement events with a plain `title` and `description`) and `webhookCount` (how many switched-on webhooks receive at least one of them). | Effective administrator |
+| PUT | `/api/v1/watch-together/announcements` | Change `allOff` or `allowTitles`. Turning titles on needs `approvalHash` in the body unless one recorded approval of the same words already covers it; otherwise `409 Conflict` `approval_required` with the preview and nothing changes. The approval kind is `watch_together_titles`. | Effective administrator |
+
+Refusals carry a short `reason` (`no-access-to-title`, `kid-not-allowed`, `invites-off`, `not-invited`, `not-member`, `host-only`, `full`, `not-set-up-for-away` and others) and a plain sentence in `message` that an app may show as it is.
+
+**Live channel.** The Engine pushes room changes over `/intercom` to the connections that subscribed. A client invokes `WatchTogetherSubscribe(sessionId)` and `WatchTogetherUnsubscribe(sessionId)` (only a member of the room may subscribe) and receives `WatchTogetherSessionChanged` (the room, with a rising `version` so an older push is ignored), `WatchTogetherSessionEnded` (`sessionId`, `reason` of `everyone-left`, `host-left` or `idle`, and a plain `message`) and, on the invited person's own connections only, `WatchTogetherInvited`. Apps without the channel poll the session and report actions instead.
+
+### Watch Together announcement events
+
+Five events say what happened in a session. They travel only the two open routes: Notifications (a plain line to a chat or phone destination) and signed application webhooks. They name people by display name only. They never carry chat or reactions, and never carry the film or episode unless an administrator allowed titles after the approval. No destination receives them until the administrator routes one there.
+
+| Event | When |
+|---|---|
+| `watch_together.started` | A person started a session. |
+| `watch_together.joined` | A person joined a session. |
+| `watch_together.left` | A person left a session that carries on, or was disconnected from it. |
+| `watch_together.playback_changed` | A member played, paused, sought, changed the speed or changed the title. |
+| `watch_together.ended` | The session is over. |
+
+Each webhook event has subject type `watch-together-session` (the subject id is the session id) and needs the `playback.sessions.read` permission on the application. The `payload` is:
+
+| Field | Type | Description |
+|---|---|---|
+| `session_id` | string | The session. |
+| `actor` | string | The display name of who did it; empty when no person did (a session that ended because nobody was connected). |
+| `action` | string or null | For `playback_changed`: `play`, `pause`, `seek`, `speed` or `change_title`. Null for the other events. |
+| `reason` | string or null | For `ended`: `everyone-left`, `host-left` or `idle`. Null for the other events. |
+| `members` | string[] | The display names of the people in the session after the change. |
+| `member_count` | int | How many people that is. |
+| `title` | string | Optional. The name of the film or episode. Present only when the administrator allowed titles; otherwise the field is absent. |
+
+Order of arrival is not guaranteed; use the event's `occurred_at`. An application that acts for a person (a delegated app key) is refused these events: it follows its own session through the live channel and never hears about other people's. A parent can keep a Kids profile's sessions out of the announcements with `announceSessions`.
+
+## HDR and surround on the wire
+
+The Engine reads the picture range and the sound format of each file when it is scanned, tells players about them, and converts only what a device cannot show or play.
+
+- **What a screen can show.** The capabilities a paired app or the Dashboard sends (`capabilities` of the device authorization request) have `supports_hdr` and, from capabilities schema version 2, `hdr_formats`: the picture ranges the screen shows, from `hdr10`, `hdr10+`, `hlg` and `dolby-vision`. An empty list with `supports_hdr` true means an HDR screen that did not say which, read as HDR10 and HLG; an empty list without it means no HDR. The Dashboard measures this in its browser probe.
+- **What a file holds.** The playback manifest's `technical` block gains `colorFormat` (`SDR`, `HDR10`, `HDR10+`, `HLG` or `Dolby Vision`; null when not known), `audioFormat` (the sound format's own name when it has one: `Dolby Atmos`, `DTS:X`, `DTS-HD Master Audio`, `Dolby TrueHD` or `Dolby Digital Plus`; null otherwise), `channelLayout` (`2.0`, `5.1`, `7.1`, `7.1.4`; null when the file does not say) and `videoProfile` (the video stream's profile as the probe names it, such as `Main 10`). The Engine also keeps the Dolby Vision profile it read, to choose the HDR10 layer of a Dolby Vision file when it has one.
+- **When colours are converted.** The manifest's `playbackPath` carries `toneMapped` (true when the picture is HDR and this start converts its colours to SDR because the screen cannot show that range), `toneMapRanOn` (`graphics-card`, `processor` or `none`) and `toneMapWarning` (set when the conversion runs on the processor, which is slower and heavier). `GET /playback/playing-now` rows carry `toneMapRanOn` too, so an administrator can see the cost of a colour conversion beside the encode itself.
+- **Sound.** A sound the device cannot play is converted, not lost: to Dolby Digital Plus, then Dolby Digital, with the channels kept; AAC stereo only when the device takes neither or Stereo only is on. A device's own limits still decide direct play first.
+- **Allow HDR.** The "Video quality and devices" option `allow_hdr` ("Allow HDR", on by default) treats HDR as needing a picture conversion when it is off.
 
 ---
 

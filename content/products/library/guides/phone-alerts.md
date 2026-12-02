@@ -50,6 +50,7 @@ The alerts you can choose from:
 - **A library drive went offline**
 - **A Library update is available**
 - **Video preparing keeps failing** (three in a row)
+- **Watch Together** (five alerts: a session started, someone joined, someone left, someone played or paused, a session ended). These start with no destination, so nothing is sent until you tick one. They name people only, never the film unless you allow it. See [Watch Together](../explanation/watch-together.md#tell-other-places-what-is-happening).
 
 ## Quiet hours and the daily summary
 

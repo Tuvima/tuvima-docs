@@ -403,6 +403,12 @@
       "section": "How it works"
     },
     {
+      "source": "explanation/watch-together.md",
+      "slug": "explanation/watch-together",
+      "group": "Guides",
+      "section": "How it works"
+    },
+    {
       "source": "explanation/why-the-player-works-this-way.md",
       "slug": "explanation/why-the-player-works-this-way",
       "group": "Guides",
