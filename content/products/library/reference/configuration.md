@@ -423,6 +423,27 @@ There is one block per kind of position, because a second, a page and a place in
 
 The `time` same-spot value is also the window the editor's Add to Global uses to fold other people's personal bookmarks into the Global one, so "the same moment" means the same thing everywhere. Each block must keep `same_spot` ≤ `close` ≤ `far`; a file that breaks that is ignored.
 
+## config/live_tv.json
+
+How Live TV sources (network tuners and IPTV playlists) are found, refreshed and kept. Live TV shows in Watch only once a source has been added, and nothing here contacts a guide service on its own. A missing file means the defaults below. The provider's playlist and guide addresses are not in this file or any other config file: they are stored encrypted in the same keys store plugin keys use.
+
+| Field | Default | What it does |
+|---|---|---|
+| `discovery_timeout_ms` | `2500` | How long a scan of the home network waits for network tuners to answer |
+| `request_timeout_seconds` | `60` | How long one request to a tuner, a playlist or a guide file may take before it counts as failed |
+| `max_playlist_bytes` | `104857600` (100 MiB) | The largest playlist read. A larger one is refused with a plain sentence |
+| `max_guide_bytes` | `536870912` (512 MiB) | The largest guide file read, counted after unpacking a compressed one |
+| `max_channels_per_source` | `100000` | The most channels one source may hold |
+| `big_playlist_channel_threshold` | `500` | A playlist with at least this many channels is a big playlist: every group starts hidden and the person ticks the ones to use. A smaller one starts with every group shown |
+| `refresh_intervals_minutes` | `[0, 60, 1440, 10080]` | The refresh schedules a person may choose: only when asked, hourly, every night, weekly |
+| `scheduler_tick_seconds` | `60` | How often the scheduler looks for a source whose refresh is due |
+| `failed_refresh_retry_minutes` | `30` | After a failed refresh, how many minutes before it tries again (never later than the schedule itself). The last good list is kept meanwhile |
+| `max_streams_limit` | `50` | The most streams at once a person may set for one source |
+| `missing_channel_retention_days` | `30` | How long a channel a refresh no longer lists is kept (hidden) before it is removed, so a provider hiccup never loses a rename |
+| `guide_past_hours` | `3` | Hours of guide before now that are kept, so "now" always has its row |
+| `guide_future_days` | `14` | Days of guide ahead of now that are kept; anything beyond is dropped |
+| `usb_tuners` | all empty | The USB tuners Library supports, per operating system (`windows`, `linux`, `macos`), each a list of entries with a name and the USB vendor and product ids (four hex digits each). Only a listed model is ever offered. The list starts empty |
+
 ## config/reader.json
 
 Limits for the page reader that opens comics (`.cbz`, `.cbr`, `.cb7`) and PDFs. Edit and save: no rebuild or restart is needed, and when the file is missing the defaults below apply.

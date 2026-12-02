@@ -2019,6 +2019,83 @@ Added by upgrade step `0030_vault_access` (Videos spec WP9). A **Vault library**
 
 **Skipped writes (triggers):** `trg_application_events_no_vault` stops an event about a Vault item from reaching `application_events` (and so apps and webhooks); `trg_personal_activity_no_vault` stops a Vault file from entering anyone's activity history. A skipped write is simply not stored. A file cannot move into or out of a Vault library once it exists (`trg_media_assets_vault_library_fixed`).
 
+## Live TV
+
+Added by upgrade step `0096_live_tv_sources`. A source is a network tuner or an IPTV playlist, and Live TV shows only once one exists. A provider's playlist and guide addresses often hold a password, so they are not columns: they are kept in the encrypted keys store (the one plugin keys use), and the source row only says whether each is an address or a file. See [Backup and Restore](../architecture/backup-and-restore.md) for how each table is classified.
+
+### live_tv_sources
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | BLOB | Primary key |
+| `kind` | TEXT | `network_tuner` or `iptv` (CHECK-constrained) |
+| `name` | TEXT | The name shown in Settings |
+| `status` | TEXT | `active` (default) or `paused` (CHECK-constrained) |
+| `device_id` | TEXT | Network tuners: the id the box reported; unique when set |
+| `device_model` | TEXT | Network tuners: the model the box reported |
+| `device_address` | TEXT | Network tuners: the box's address on the home network |
+| `tuner_count` | INTEGER | How many tuners the box has (default 0) |
+| `max_streams` | INTEGER | Streams this source allows at once, 1 or more. A tuner starts at its tuner count, a provider at 1 |
+| `playlist_location_kind` | TEXT | `address` or `file`, null for a tuner. The location itself is in the keys store |
+| `guide_location_kind` | TEXT | `address` or `file`, null when there is no guide file or address |
+| `refresh_interval_minutes` | INTEGER | Minutes between scheduled refreshes; 0 means only when asked |
+| `next_refresh_at` | TEXT | When the next scheduled refresh is due |
+| `last_refresh_at` | TEXT | The last refresh, good or not |
+| `last_good_refresh_at` | TEXT | The last refresh that worked; a failed refresh keeps this list |
+| `last_refresh_ok` | INTEGER | Whether the last refresh worked |
+| `last_refresh_note` | TEXT | A plain note on the last refresh; never contains an address |
+| `guide_last_import_at` | TEXT | When the guide was last imported |
+| `created_at`, `updated_at` | TEXT | ISO 8601 UTC timestamps |
+
+### live_tv_source_groups
+
+The groups of an IPTV playlist. On a big playlist every new group starts hidden, and only ticked groups reach the channel list and the guide.
+
+| Column | Type | Notes |
+|---|---|---|
+| `source_id` | BLOB | FK -> `live_tv_sources.id` (cascade); part of primary key |
+| `name` | TEXT | The group name from the playlist; part of primary key |
+| `channel_count` | INTEGER | Channels in the group at the last refresh |
+| `is_enabled` | INTEGER | `1` when ticked (default `0`) |
+
+### live_tv_channels
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | BLOB | Primary key |
+| `source_id` | BLOB | FK -> `live_tv_sources.id` (cascade) |
+| `source_channel_key` | TEXT | Stable across refreshes: the provider's channel id, else the name and group. Unique with `source_id` |
+| `provider_channel_id` | TEXT | The provider's own channel id, when it gave one |
+| `guide_number` | TEXT | The channel number, such as `7.1` |
+| `original_name` | TEXT | The name the source gave |
+| `user_name` | TEXT | The person's own name for the channel |
+| `group_name` | TEXT | The playlist group |
+| `sort_order` | INTEGER | Order in the channel list |
+| `is_hidden` | INTEGER | `1` when the person hid it (default `0`) |
+| `stream_url_protected` | TEXT | The stream address, machine-encrypted. Left out of a backup; a refresh fills it again |
+| `guide_channel_id` | TEXT | The guide channel that supplies this channel's listings |
+| `guide_match` | TEXT | How the guide was matched: `id` (the playlist's channel id), `name`, `unmatched` (a guide exists, nothing matched) or `none` (CHECK-constrained) |
+| `missing_since` | TEXT | Set when a refresh no longer lists the channel; it is hidden at once and removed after a retention period, so a provider hiccup never loses a rename |
+| `created_at`, `updated_at` | TEXT | ISO 8601 UTC timestamps |
+
+### live_tv_guide_entries
+
+The guide window, rebuilt from the tuner and the guide file on each refresh, so a backup never keeps it. Unique on `channel_id`, `origin` and `starts_at`.
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | INTEGER | Primary key (autoincrement) |
+| `channel_id` | BLOB | FK -> `live_tv_channels.id` (cascade) |
+| `source_id` | BLOB | FK -> `live_tv_sources.id` (cascade) |
+| `origin` | TEXT | `tuner` or `xmltv` (CHECK-constrained); the tuner's own guide is used ahead of a guide file |
+| `starts_at`, `ends_at` | TEXT | ISO 8601 UTC timestamps |
+| `title` | TEXT | Program title |
+| `subtitle` | TEXT | Episode title, when given |
+| `description` | TEXT | Optional |
+| `category` | TEXT | Optional |
+| `content_rating` | TEXT | Optional, such as `TV-PG` |
+| `season_number`, `episode_number` | INTEGER | Optional |
+
 ## Related
 
 - [Engine API Reference](api-endpoints.md)
