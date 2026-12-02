@@ -2096,6 +2096,74 @@ The guide window, rebuilt from the tuner and the guide file on each refresh, so 
 | `content_rating` | TEXT | Optional, such as `TV-PG` |
 | `season_number`, `episode_number` | INTEGER | Optional |
 
+## Small extras
+
+Added by upgrade step `0097_small_extras`. A household message, two per-person switches (theme music and the weekly digest) and the weekly digests themselves. `profile_extras_settings` is the only table a backup keeps; the rest are transient (see [Backup and Restore](../architecture/backup-and-restore.md)). Timings and the digest day come from `config/small-extras.json` (see [Configuration](configuration.md#configsmall-extrasjson)).
+
+### household_messages
+
+A short message from an administrator. `expires_at` is set when it is sent (30 days by default) and the Engine deletes expired rows.
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | BLOB | Primary key |
+| `body` | TEXT | The message |
+| `audience` | TEXT | `everyone` (every profile, Kids included, and profiles made later) or `chosen` (only the profiles in `household_message_recipients`); CHECK-constrained |
+| `sent_by_profile_id` | BLOB | FK -> `profiles.id` (set null when the profile is deleted) |
+| `created_at`, `expires_at` | TEXT | ISO 8601 UTC timestamps; `expires_at` is indexed |
+
+### household_message_recipients
+
+Who a `chosen` message is for.
+
+| Column | Type | Notes |
+|---|---|---|
+| `message_id` | BLOB | FK -> `household_messages.id` (cascade); part of primary key |
+| `profile_id` | BLOB | FK -> `profiles.id` (cascade); part of primary key; indexed |
+
+### household_message_dismissals
+
+A person closing a message is one row, so it never returns for them and never hides it from anyone else.
+
+| Column | Type | Notes |
+|---|---|---|
+| `message_id` | BLOB | FK -> `household_messages.id` (cascade); part of primary key |
+| `profile_id` | BLOB | FK -> `profiles.id` (cascade); part of primary key |
+| `dismissed_at` | TEXT | ISO 8601 UTC timestamp |
+
+### profile_extras_settings
+
+One row per person; a person with no row has both switches off.
+
+| Column | Type | Notes |
+|---|---|---|
+| `profile_id` | BLOB | Primary key; FK -> `profiles.id` (cascade) |
+| `theme_music_enabled` | INTEGER | 0 or 1; default 0 |
+| `digest_enabled` | INTEGER | 0 or 1; default 0 |
+| `digest_copy_to_profile_id` | BLOB | FK -> `profiles.id` (set null): the parent profile that also sees a Kids profile's digest, chosen by an administrator of the household |
+| `digest_enabled_at` | TEXT | When the digest was last switched on, so a week from before it was on is not built |
+| `updated_at` | TEXT | ISO 8601 UTC timestamp |
+
+### weekly_digests
+
+One person's digest: counts only, built from local data. The unique pair (`profile_id`, `week_start`) is the durable job row: a week is built once per person, so a restart or a second check never builds it twice.
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | BLOB | Primary key |
+| `profile_id` | BLOB | FK -> `profiles.id` (cascade) |
+| `week_start` | TEXT | The local date (`yyyy-MM-dd`) of the Monday that begins the week the digest covers |
+| `generated_at` | TEXT | ISO 8601 UTC timestamp |
+| `payload_json` | TEXT | The counts (watched, listened, read, finished, added); no titles, file names or pictures |
+
+### weekly_digest_dismissals
+
+| Column | Type | Notes |
+|---|---|---|
+| `digest_id` | BLOB | FK -> `weekly_digests.id` (cascade); part of primary key |
+| `profile_id` | BLOB | FK -> `profiles.id` (cascade); part of primary key |
+| `dismissed_at` | TEXT | ISO 8601 UTC timestamp |
+
 ## Related
 
 - [Engine API Reference](api-endpoints.md)

@@ -1016,6 +1016,22 @@ Vault mode itself is switched on the `/api/v1/nsfw` routes (the name is internal
 | GET | `/api/v1/vault/restored-bookmarks` | `{ waiting, message }`: how many saved Vault bookmarks from a restored backup still wait for a matching video (a count of the withheld rows in the waiting area, never a title). | Effective administrator with Vault mode unlocked |
 | GET | `/api/v1/vault/activity` | The quiet Vault activity list (added, matched, unmatched, identified, failed), newest first. The only place Vault ingestion shows. | Effective administrator with Vault mode unlocked |
 
+## Small extras
+
+A message from an administrator to the household, per-person switches for theme music and the weekly digest, and the digest and message cards on Home. The Engine decides what each person may see; the cards and the theme tune are read for the active profile only.
+
+| Method | Path | Description | Auth |
+|---|---|---|---|
+| POST | `/notifications/household-message` | Send a short message (body `body`, up to the length in `config/small-extras.json`; `everyone` true or `profile_ids` of the chosen people). It shows on each person's Home until they close it and is deleted after 30 days. Kids profiles receive it too. An empty or too long message answers 400 with a plain sentence. | Administrator |
+| GET | `/api/v1/household-messages` | The messages the active profile has not closed, newest first. | Required (library read) |
+| POST | `/api/v1/household-messages/{id}/dismiss` | Close one message for the active profile only. Answers 404 for a message that is not theirs. | Required (progress write) |
+| GET | `/profiles/{id}/settings/extras` | A person's theme music and weekly digest switches (both off until turned on), and, on a Kids profile, who else sees the digest. | The person, or an administrator of their household |
+| PUT | `/profiles/{id}/settings/extras` | Save those switches (`theme_music_enabled`, `digest_enabled`, `digest_copy_to_profile_id`). Only a household administrator may choose the parent copy. | The person, or an administrator of their household |
+| GET | `/api/v1/theme-music/{titleId}` | `{ enabled, available, volume }`: whether the active profile has theme music on and the title has a theme file (such as `theme.mp3`) sitting next to it that the profile may open. Nothing is downloaded. | Required (library read) |
+| GET, HEAD | `/api/v1/theme-music/{titleId}/file` | The theme tune itself, with range support. Answers 404 when the title has none or the profile may not open it. | Required (playback read) |
+| GET | `/api/v1/weekly-digests` | The weekly digests the active profile may show on Home (their own, and a Kids profile's when chosen as the parent). Counts only. | Required (library read) |
+| POST | `/api/v1/weekly-digests/{id}/dismiss` | Close one digest card for the active profile only. | Required (progress write) |
+
 ---
 
 ## Related
