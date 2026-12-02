@@ -49,9 +49,24 @@ The guide keeps a rolling window: a few hours back and two weeks ahead. "Now and
 
 A source refreshes on the schedule you choose (hourly, every night, weekly, or only when you ask). If a refresh fails, because the provider is down or the file is not a playlist, Library keeps the last good list and tells you what happened in plain words. It tries again sooner than the next schedule.
 
+## Watching live and recording
+
+A channel plays through the same decision every other video does, so a phone away from home gets a smaller picture and a television gets what it can play. A live channel is cut into short pieces, so you can pause and rewind back to the moment you tuned in (up to two hours by default) and jump back to live. A stream nobody is watching ends by itself and frees its tuner.
+
+A source allows only as many streams at once as its tuners (or your provider) allow. When none is left, Library says so in a plain sentence naming what is using them, for example "Both tuners are busy: Alex is watching KABC and News is recording on KNBC. Stop one to continue." You choose which to stop; you can stop your own, and an administrator can stop any.
+
+Recording works with no screen open. You can record one showing, every new episode, or every episode of a show, start early or end late, and keep only the last few. Library never records two things on a tuner that cannot do both: a booking that does not fit is shown as a conflict with the reason, never dropped quietly. A recording from an IPTV source counts against that source's streams at once, like a tuner.
+
+- **Where recordings go.** An administrator picks one folder inside a TV library that Library manages. Each recording is saved there as an ordinary file and is then taken in as TV, so it is matched, named and shown like any other episode. There is no separate recordings store.
+- **Who may record.** An administrator can allow or stop each profile. A Kids profile cannot record unless an administrator allows it, and nobody can record or watch a program rated above their profile's limit.
+- **Disk space.** When the recordings drive is nearly full, new recordings pause with a plain note, and a running one stops keeping what it has. Library never deletes a recording to make room, and "keep the last" only adds a note: it does not delete files.
+- **Restarts.** If the Engine restarts or the computer sleeps during a recording, the recording resumes, or it is marked as ended early with an honest note. The part already recorded is kept.
+
+Recordings and tuner use are reached through the [Engine actions](../reference/api-endpoints.md); the Live TV screens in Watch arrive in a later release of early access. The limits are in [config/live_tv.json](../reference/configuration.md#configlive_tvjson).
+
 ## What is not here yet
 
-Recording and the Live TV screens in Watch arrive in later releases of early access. USB tuners will be offered only for models Library lists as supported for your operating system; that list is empty for now.
+The Live TV screens in Watch, and the apps for phones and televisions, arrive in later releases of early access. USB tuners will be offered only for models Library lists as supported for your operating system; that list is empty for now.
 
 ## Related
 

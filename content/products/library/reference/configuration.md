@@ -443,6 +443,21 @@ How Live TV sources (network tuners and IPTV playlists) are found, refreshed and
 | `guide_past_hours` | `3` | Hours of guide before now that are kept, so "now" always has its row |
 | `guide_future_days` | `14` | Days of guide ahead of now that are kept; anything beyond is dropped |
 | `usb_tuners` | all empty | The USB tuners Library supports, per operating system (`windows`, `linux`, `macos`), each a list of entries with a name and the USB vendor and product ids (four hex digits each). Only a listed model is ever offered. The list starts empty |
+| `live_segment_seconds` | `4` | The length of each piece a live stream is cut into |
+| `live_buffer_minutes` | `120` | How far back a viewer can rewind while live (back to when they tuned in, at most this long) |
+| `live_idle_minutes` | `30` | A stream nobody has asked about for this long ends and frees its tuner |
+| `live_start_timeout_seconds` | `30` | How long a stream may take to produce its first piece before it counts as failed |
+| `live_probe_timeout_seconds` | `15` | How long looking at a channel's picture and sound may take |
+| `recording_tick_seconds` | `15` | How often the recording scheduler looks for a recording to start, stop or recover |
+| `recording_low_space_gigabytes` | `10` | New recordings pause while the recordings drive has less than this free. Nothing recorded is ever deleted |
+| `recording_stop_space_gigabytes` | `2` | A running recording stops (keeping what it has) when the drive falls below this |
+| `recording_max_padding_minutes` | `180` | The most a person may start early or end late |
+| `record_now_default_minutes` | `60` | How long "Record now" runs when no length is given |
+| `recording_max_reconnects` | `5` | How many times a recording whose stream drops reconnects before it ends early |
+| `recording_reconnect_seconds` | `3` | The pause before each reconnect |
+| `recording_min_file_bytes` | `1048576` (1 MiB) | A recorded file smaller than this counts as failed |
+| `recording_rule_horizon_days` | `7` | How many days ahead a series rule books showings from the guide |
+| `max_recording_rules` | `200` | The most series rules that may exist |
 
 ## config/small-extras.json
 
