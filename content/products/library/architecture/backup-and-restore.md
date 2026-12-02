@@ -231,7 +231,7 @@ See "What a backup file holds" above. The restore screens come in the next step.
 | `profile_track_names` | A person's own names for the audio and subtitle tracks of one file. | `profile_id` | `asset_id` (media asset) | none |
 | `internet_radio_favourites` | A person's favourite internet radio stations, kept as the directory described them. | `profile_id` | none | none |
 
-## Catalogue tables (74)
+## Catalogue tables (75)
 
 The rows a rescan rebuilds are not kept; the tables below say where a person's own choices or corrections on them are. The search indexes (`search_index`, `local_item_search`, `artwork_asset_search`) are listed; their hidden storage tables are not.
 
@@ -312,8 +312,9 @@ The rows a rescan rebuilds are not kept; the tables below say where a person's o
 | `search_index` | Search index over titles. |
 | `live_tv_guide_entries` | The Live TV guide window; rebuilt from the tuner and the guide file on the next refresh. |
 | `song_fingerprints` | Each song's small fingerprint (tags, and a sound vector when an analyser exists) used for similar songs and radio; rebuilt from the library in the background. |
+| `media_versions` | The smaller mobile and High copies made beside each film; found again by name after a rescan. |
 
-## Transient tables (76)
+## Transient tables (77)
 
 None of these are kept.
 
@@ -352,6 +353,7 @@ None of these are kept.
 | `folder_first_check_files` | The files counted in a folder's first check. |
 | `file_write_runs` | When the file write-back schedule last ran. |
 | `encode_jobs` | Encode job queue. |
+| `conversion_speed_measurements` | How fast this computer converts video, measured per quality; measured again after a restore. |
 | `adaptive_hls_packages` | Streaming copies prepared for playback. |
 | `offline_variants` | Offline copies prepared for devices. |
 | `device_downloads` | What each device has downloaded. |

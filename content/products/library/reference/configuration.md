@@ -768,6 +768,20 @@ Controls FFmpeg discovery, adaptive playback packages, offline variants, concurr
 
 The Engine health and `/playback/diagnostics` responses report the HLS muxer, H.264, AAC, WebVTT, and preferred hardware encoder capabilities. A missing required video/audio capability makes adaptive delivery unavailable but does not disable compatible direct play.
 
+## config/mobile-versions.json
+
+Controls the smaller copies of films made for phones and tablets. Settings > Playback > Mobile versions edits it.
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `enabled` | bool | `true` | Make a mobile version of every film in a Managed folder. Off stops automatic conversion; copies asked for by hand still work. |
+| `active_hours` | object[] | 1 AM to 5 AM every night | For each day, the hours (0-23) conversion may run. |
+| `also_when_idle` | bool | `false` | Also run outside the active hours while nobody is playing and nothing is being scanned. |
+| `paused_until` / `paused_until_resumed` | date / bool | empty / `false` | Set by the Pause button. |
+| `background_slot_share` | number | `0.5` | The share of this computer's measured speed that background conversion may use. |
+| `high` | object | off | Make a High (1080p) version too for films that match all the filters. |
+| `cleanup` | object | 30 days, 90%, 85%, 80%, 3 days | An unused High version is removed only after `unused_days` and only when storage is at `storage_percent_to_remove` or more; the warning starts at `warn_percent` and lists removals for `warn_days_before` days; removal stops under `target_percent`. The Mobile version is never removed automatically. |
+
 ---
 
 ## config/ocr.json
