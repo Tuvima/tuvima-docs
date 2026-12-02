@@ -421,6 +421,12 @@
       "section": "How it works"
     },
     {
+      "source": "explanation/live-tv-sources.md",
+      "slug": "explanation/live-tv-sources",
+      "group": "Guides",
+      "section": "How it works"
+    },
+    {
       "source": "develop/contributing.md",
       "slug": "develop/contributing",
       "group": "Develop",

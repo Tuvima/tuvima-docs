@@ -976,6 +976,31 @@ Available in development environments only. These endpoints are removed in produ
 | POST | `/dev/reingest-library` | Pause file watching, reset generated database/cache/artwork state, scan every configured library source path, and leave watching paused until restart or explicit resume. |
 | POST | `/dev/integration-test` | Run the integration test suite and return an HTML report |
 
+## Live TV
+
+Live TV is network tuners and IPTV playlists, with an optional guide. It appears in Watch only once a source has been added, and nothing here contacts a guide service on its own. Tuner discovery stays on the home network. Playlist and guide addresses and channel stream addresses are stored encrypted and are never returned by any route. Refreshes are queued as durable tasks (`LiveTvSourceRefresh`) and a failed refresh keeps the last good list. Routes marked "in person" need an administrator present at the Dashboard, like other changes to saved keys; the rest need an effective administrator. Lists take `limit` and `offset`, clamped by the Engine.
+
+| Method | Path | Description | Auth |
+|---|---|---|---|
+| GET | `/livetv/status` | `{ has_sources, source_count }`: whether any source exists, so Watch knows whether to show Live TV. | Signed-in person |
+| GET | `/livetv/sources` | Every source with its channel counts, schedule and the plain note about its last refresh. | Administrator |
+| GET | `/livetv/sources/{sourceId}` | One source. `404` when it does not exist. | Administrator |
+| POST | `/livetv/sources/iptv` | Add an IPTV source from a playlist (and optionally a guide), each an address or a file on this computer (`playlist_location`, `playlist_is_file`, `guide_location`, `guide_is_file`, `streams_at_once`, `refresh_interval_minutes`). The locations are stored encrypted and never returned; queues reading the channels. | Administrator, in person |
+| PUT | `/livetv/sources/{sourceId}` | Change a source's name, pause state, streams at once, refresh schedule, or playlist and guide locations. Parts left out keep their value. | Administrator, in person |
+| DELETE | `/livetv/sources/{sourceId}` | Remove a source with its channels and guide, and forget its saved addresses. | Administrator, in person |
+| POST | `/livetv/sources/{sourceId}/refresh` | Queue reading the source's channels and guide now. A refresh already waiting or running is reused. | Administrator |
+| POST | `/livetv/tuners/discover` | Look for network tuners on the home network, or ask one typed address (body `address`, optional). Nothing is saved and nothing leaves the home network. | Administrator |
+| POST | `/livetv/tuners/confirm` | Add a tuner the person confirmed and queue reading its channels. The box is asked again; only its address is taken from the request. | Administrator |
+| GET | `/livetv/usb-tuners` | The USB tuners Library supports on this operating system (from `config/live_tv.json`) and the ones the computer sees now. | Administrator |
+| GET | `/livetv/sources/{sourceId}/groups` | The groups of an IPTV playlist, searchable. On a big playlist every group starts unticked. | Administrator |
+| PUT | `/livetv/sources/{sourceId}/groups` | Tick or untick groups. Only ticked groups reach the channel list and the guide; a change queues a refresh so the guide follows. | Administrator |
+| GET | `/livetv/sources/{sourceId}/channels` | A source's channels for managing: hidden ones included, groups that are not ticked left out. Query `search`, `limit`, `offset`. | Administrator |
+| PUT | `/livetv/sources/{sourceId}/channels/order` | Put the listed channels (`channel_ids`) first, in that order; the source's other channels follow in the order they had. | Administrator |
+| GET | `/livetv/sources/{sourceId}/unmatched` | Channels in ticked groups that the guide file had no match for (matched by the playlist's channel id, then by name), so the person can see what could not be joined. | Administrator |
+| PUT | `/livetv/channels` | Rename channels and hide or show them (`channels[]` with `id`, `name`, `is_hidden`). A name left out keeps the name; an empty name goes back to the channel's own. | Administrator |
+| GET | `/livetv/channels` | The channels to watch, in the person's order: hidden channels, unticked groups and paused sources are left out. Query `source_id`, `search`, `limit`, `offset`. | Signed-in person |
+| GET | `/livetv/guide/now-next` | For a page of channels to watch, what is on now and what is next, as `{ at, items[{ channel, now, next }], total }`. A channel with no guide data has neither. Query `source_id`, `search`, `at` (a moment to read instead of now), `limit`, `offset`. A tuner's own guide is used ahead of a guide file. | Signed-in person |
+
 ## Vault
 
 Every Vault route answers exactly like a missing item (404) to anyone without an unlocked Vault mode session, and every answer is `Cache-Control: private, no-store`. Search text and chosen records travel in request bodies, never in addresses, and are never logged.

@@ -114,7 +114,7 @@ A run looks at every waiting row once, in batches of 200, however many there are
 
 See "What a backup file holds" above. The restore screens come in the next step.
 
-## Configuration tables (71)
+## Configuration tables (80)
 
 | Table | Why | Points at the catalogue | Left out | Only rows where |
 |---|---|---|---|---|
@@ -195,6 +195,9 @@ See "What a backup file holds" above. The restore screens come in the next step.
 | `backup_restores` | Which backups were restored and when, with counts of what was put back and what is still waiting. | none | none | all rows |
 | `bookmark_definitive_sets` | Which titles have a definitive set of Everyone's bookmarks an administrator made (the bookmarks themselves are the shared ones in each person's bookmark list). | `work_id` (work) | `made_by` | all rows |
 | `waiting_personal_state` | State from a restored backup that is still waiting for its title, kept with the time it started waiting, so a backup taken before it attaches does not lose it or restart its waiting period. | none | none | all rows |
+| `live_tv_sources` | Live TV sources (network tuners and IPTV providers): name, streams at once and refresh schedule. The provider's playlist and guide addresses are not rows; they are in the encrypted keys store. | none | none | all rows |
+| `live_tv_source_groups` | Which groups of an IPTV playlist a person ticked. | none | none | all rows |
+| `live_tv_channels` | The Live TV channel list with a person's own names, order and hidden choices. The machine-encrypted stream addresses are left out, and the next refresh fills them again. | none | `stream_url_protected` | all rows |
 
 ## Personal state tables (16)
 
@@ -217,7 +220,7 @@ See "What a backup file holds" above. The restore screens come in the next step.
 | `profile_person_preferences` | A person's own tags and preferences for a creator or performer. | `profile_id` | `person_id` (person) | none |
 | `profile_pinned_playlists` | The playlists a person pinned to the top of their own list. | `profile_id` | `collection_id` (collection) | none |
 
-## Catalogue tables (73)
+## Catalogue tables (74)
 
 The rows a rescan rebuilds are not kept; the tables below say where a person's own choices or corrections on them are. The search indexes (`search_index`, `local_item_search`, `artwork_asset_search`) are listed; their hidden storage tables are not.
 
@@ -296,6 +299,7 @@ The rows a rescan rebuilds are not kept; the tables below say where a person's o
 | `search_results_cache` | Cached search answers. |
 | `qid_labels` | Cached Wikidata labels. |
 | `search_index` | Search index over titles. |
+| `live_tv_guide_entries` | The Live TV guide window; rebuilt from the tuner and the guide file on the next refresh. |
 
 ## Transient tables (70)
 
