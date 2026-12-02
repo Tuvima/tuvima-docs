@@ -308,7 +308,7 @@ Reading the words in a picture of text. Tuvima Library uses it for scanned PDF p
 
 ### Tools and requirements
 
-The Settings page (**Settings > Tools**, formerly Tools and requirements) that lists every helper tool the Library relies on, such as FFmpeg for video and audio and Tesseract for scanned documents, plus the local AI models. Each shows Ready, Missing or Optional, what it affects, how to fix it for your kind of install, how many files are waiting for it, and **Check again**. You can point the Library at a tool with **Locate it**, and on Windows runs from source it can fetch a checked copy with **Install for me**. First-run setup shows the same list when a required tool is missing.
+The Tools tab of System (**Settings > System > Tools**, formerly a page of its own) with three sections: **This computer** (the graphics card and a speed test, run by one **Test this computer** button), **Programs** (every helper tool the Library relies on) and **Features** (things like Local AI that use them). It lists every helper tool the Library relies on, such as FFmpeg for video and audio and Tesseract for scanned documents, plus the local AI models. Each shows Ready, Missing or Optional, what it affects, how to fix it for your kind of install, how many files are waiting for it, and **Check again**. You can point the Library at a tool with **Locate it**, and on Windows runs from source it can fetch a checked copy with **Install for me**. First-run setup shows the same list when a required tool is missing.
 
 ## U
 
