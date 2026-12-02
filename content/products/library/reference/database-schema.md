@@ -2098,7 +2098,7 @@ The guide window, rebuilt from the tuner and the guide file on each refresh, so 
 
 ## Small extras
 
-Added by upgrade step `0097_small_extras`. A household message, two per-person switches (theme music and the weekly digest) and the weekly digests themselves. `profile_extras_settings` is the only table a backup keeps; the rest are transient (see [Backup and Restore](../architecture/backup-and-restore.md)). Timings and the digest day come from `config/small-extras.json` (see [Configuration](configuration.md#configsmall-extrasjson)).
+Added by upgrade step `0098_small_extras`. A household message, two per-person switches (theme music and the weekly digest) and the weekly digests themselves. `profile_extras_settings` is the only table a backup keeps; the rest are transient (see [Backup and Restore](../architecture/backup-and-restore.md)). Timings and the digest day come from `config/small-extras.json` (see [Configuration](configuration.md#configsmall-extrasjson)).
 
 ### household_messages
 
