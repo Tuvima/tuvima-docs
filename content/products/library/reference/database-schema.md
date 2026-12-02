@@ -2211,6 +2211,54 @@ Channel and source are copied by name, with no foreign key, so a finished record
 | `started_at`, `finished_at`, `handed_to_library_at` | TEXT | Optional timestamps |
 | `created_at`, `updated_at` | TEXT | ISO 8601 UTC timestamps |
 
+## Similar songs and radio
+
+Added by upgrade step `0101_music_similar_songs_and_radio`. A small stored fingerprint per song, each person's radio choice, and the optional internet radio directory's switch and favourites. See [Backup and Restore](../architecture/backup-and-restore.md) for how each table is classified.
+
+### song_fingerprints
+
+What the Engine compares to find songs that fit together. Every row is rebuilt from the library's own data in the background, so it is never backed up.
+
+| Column | Type | Notes |
+|---|---|---|
+| `work_id` | BLOB | Primary key; FK -> `works.id` (cascade) |
+| `fingerprint_version` | INTEGER | A changed recipe rebuilds every row; indexed |
+| `tags_json` | TEXT | The song's tags (genre, mood words, year, credited artists, album) as JSON |
+| `sound_vector` | BLOB | Optional; empty until a local sound analyser exists |
+| `sound_analyser` | TEXT | Optional; which analyser made the vector |
+| `analysed_at` | TEXT | ISO 8601 UTC timestamp |
+
+### profile_radio_settings
+
+| Column | Type | Notes |
+|---|---|---|
+| `profile_id` | BLOB | Primary key; FK -> `profiles.id` (cascade). A person with no row gets Mixed |
+| `variety` | TEXT | `Familiar`, `Mixed` (default) or `Adventurous`; CHECK-constrained |
+| `updated_at` | TEXT | ISO 8601 UTC timestamp |
+
+### internet_radio_settings
+
+Off until an administrator turns it on; no row means off.
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | INTEGER | Primary key, CHECK `id = 1` |
+| `enabled` | INTEGER | `0` or `1` |
+| `updated_at` | TEXT | ISO 8601 UTC timestamp |
+
+### internet_radio_favourites
+
+A person's favourite stations, kept as the directory described them when they were favourited, so the list still reads when the directory cannot be reached.
+
+| Column | Type | Notes |
+|---|---|---|
+| `profile_id` | BLOB | FK -> `profiles.id` (cascade); part of primary key |
+| `station_uuid` | TEXT | The directory's own station id; part of primary key |
+| `name`, `stream_url` | TEXT | The station's name and stream address |
+| `homepage_url`, `favicon_url`, `country`, `tags`, `codec` | TEXT | Optional, as the directory gave them |
+| `bitrate_kbps` | INTEGER | Optional |
+| `added_at` | TEXT | ISO 8601 UTC timestamp |
+
 ## Small extras
 
 Added by upgrade step `0098_small_extras`. A household message, two per-person switches (theme music and the weekly digest) and the weekly digests themselves. `profile_extras_settings` is the only table a backup keeps; the rest are transient (see [Backup and Restore](../architecture/backup-and-restore.md)). Timings and the digest day come from `config/small-extras.json` (see [Configuration](configuration.md#configsmall-extrasjson)).
