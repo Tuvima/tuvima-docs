@@ -459,6 +459,10 @@ How Live TV sources (network tuners and IPTV playlists) are found, refreshed and
 | `recording_rule_horizon_days` | `7` | How many days ahead a series rule books showings from the guide |
 | `max_recording_rules` | `200` | The most series rules that may exist |
 
+## Notification choices kept in the data store
+
+Notification routing, quiet hours and the Watch Together announcement choices are not in a file under `config/`; the Settings pages save them as rows of the data store's `notification_settings` table (see [Database schema](database-schema.md#notification_settings)). The key `settings` holds routing and quiet hours. The key `watch_together_announcements` holds the Watch Together choices: `allOff` (the one switch that stops every outside announcement), `allowTitles` (whether announcements may name the film or episode; off until approved) and `silencedKidProfileIds` (Kids profiles a parent chose not to announce). Change them in **Settings > Playback > Watch together** and **Settings > General > Notifications**, or with the Engine actions in the [API reference](api-endpoints.md#watch-together). A row that cannot be read leaves announcements off until it is saved again. A restore or backup keeps them with the rest of `notification_settings`.
+
 ## config/small-extras.json
 
 Settings for the small extras: the household message, theme music and the weekly digest. Edit and save: no rebuild or restart is needed, and when the file is missing the defaults below apply.

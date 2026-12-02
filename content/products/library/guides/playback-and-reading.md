@@ -157,6 +157,17 @@ Library picks the lightest way to play each title and tells you which one it cho
 
 Settings > Playback > Quality names the graphics card Library found and has a **Test hardware** button. If a test fails, the page gives the reason in plain words. Your files are never changed. Under **Video quality and devices** you can choose a quality for each person, a lower one for mobile data, and per-device limits such as a maximum resolution; everything is Automatic until you change it.
 
+## HDR and surround sound
+
+Library keeps the best picture and sound your screen and speakers can use, and changes only what it must.
+
+- **HDR.** When a file is HDR (HDR10, HDR10+, HLG or Dolby Vision) and your screen can show that range, it plays with the colors untouched and Playback information names the range. When your screen cannot show it, such as a phone or a plain monitor, Library converts the colors for that screen so they look natural instead of washed out, and Playback information adds **Color converted** beside the range. A Dolby Vision file that carries an HDR10 layer uses that layer. Settings > Playback > **Video quality and devices** has **Allow HDR**, on by default; turning it off treats every HDR file as needing the conversion.
+- **Where the conversion runs.** Converting colors is heavy work. Library uses your graphics card when it can. With no usable card it uses the processor, says so with a warning, and the title can take longer to start. An administrator sees the same information on **Playing now**.
+- **Surround sound.** Library never drops surround when your device can play it. When it cannot play a format, such as DTS or Dolby TrueHD on some TVs and phones, only the sound is converted, to Dolby Digital Plus first and Dolby Digital next with the channels kept; plain stereo is used only when your device takes neither, or **Stereo only** is on. Playback information shows the sound's own name (Dolby Atmos, DTS:X, DTS-HD Master Audio, Dolby TrueHD or Dolby Digital Plus) and its layout, such as 5.1 or 7.1.
+- **Limits today.** Library reads these facts when a file is scanned, so files scanned before this arrived show them after a rescan. Some Dolby Vision profiles may not look right on a screen that cannot show them, because Library does not convert Dolby Vision profiles yet. Matching your TV's frame rate and resolution is not built yet.
+
+The fields apps read are in the [API reference](../reference/api-endpoints.md#hdr-and-surround-on-the-wire).
+
 ## On a tablet or phone
 
 A tablet keeps the same bar with larger touch targets, and its panels open as sheets from the bottom (on touch screens up to 1024 px wide). Nothing depends on hovering: to see the name of an icon, press and hold it.

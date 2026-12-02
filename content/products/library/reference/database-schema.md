@@ -1523,7 +1523,7 @@ Added by upgrade step `0027_notification_service`.
 
 ### notification_settings
 
-The administrator's choices as JSON rows (currently the single key `settings`): which channels each event goes to, quiet hours, and whether details may leave this computer (off by default).
+The administrator's choices as JSON rows (the key `settings`, and `watch_together_announcements` below): which channels each event goes to, quiet hours, and whether details may leave this computer (off by default).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1532,6 +1532,8 @@ The administrator's choices as JSON rows (currently the single key `settings`): 
 | `updated_at` | TEXT | ISO 8601 UTC |
 
 Added by upgrade step `0027_notification_service`.
+
+The settings row for Watch Together announcements has its own key, `watch_together_announcements`, so no new table is needed. Its value is a JSON document with `allOff` (the administrator's one switch: while on, nothing about Watch Together leaves this computer), `allowTitles` (whether announcements may name the film or episode; off until the administrator approves it) and `silencedKidProfileIds` (Kids profiles whose sessions a parent chose not to announce). If the row cannot be read, announcements stay off until it is saved again. Which destinations receive each event is the ordinary Notifications routing and the ordinary webhook list, not stored in this row.
 
 ### media_operations (file intake rows)
 
@@ -1971,6 +1973,19 @@ The order a person last chose on each "View all" grid (Watch, Read, Listen, My l
 | `grid_key` | TEXT | `watch`, `read`, `listen`, `my-list` or `liked`. Anything else is refused by a CHECK. Part of the primary key. |
 | `sort` | TEXT | `added`, `title`, `year` or `played`. Anything else is refused by a CHECK. |
 | `updated_at` | TEXT | ISO 8601 UTC. |
+
+### profile_watch_together_settings
+
+What a person chose about Watch Together. Added by upgrade step `0097_profile_watch_together_settings`. One row per profile; a profile with no row gets the defaults (invitations allowed, a Kids profile not allowed to join). This is the only thing Watch Together stores in the data store: the session itself (title, position, who is in) lives in the Engine's memory and is gone when the last person leaves. Deleting a profile removes its row.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `profile_id` | BLOB | The profile. References `profiles(id)` with `ON DELETE CASCADE`. Primary key. |
+| `allow_invites` | INTEGER | 1 lets other people invite this person to watch together, 0 stops invitations. Default 1. |
+| `kids_may_join` | INTEGER | 1 is a parent's yes for a Kids profile to join a session; read only for a Kids profile. Default 0. |
+| `updated_at` | TEXT | ISO 8601 UTC. |
+
+Whether a Kids profile's sessions are announced to Notifications and webhooks is not a column here. It is kept with the other announcement choices under the `watch_together_announcements` key of [`notification_settings`](#notification_settings), and is exposed on the wire as `announceSessions`.
 
 ### profile_reactions
 
