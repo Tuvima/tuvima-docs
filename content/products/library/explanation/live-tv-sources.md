@@ -62,11 +62,11 @@ Recording works with no screen open. You can record one showing, every new episo
 - **Disk space.** When the recordings drive is nearly full, new recordings pause with a plain note, and a running one stops keeping what it has. Library never deletes a recording to make room, and "keep the last" only adds a note: it does not delete files.
 - **Restarts.** If the Engine restarts or the computer sleeps during a recording, the recording resumes, or it is marked as ended early with an honest note. The part already recorded is kept.
 
-Recordings and tuner use are reached through the [Engine actions](../reference/api-endpoints.md); the Live TV screens in Watch arrive in a later release of early access. The limits are in [config/live_tv.json](../reference/configuration.md#configlive_tvjson).
+Live TV has its own pages in Watch (a guide, Recordings and Schedule; see [Presentation and product rules](../product/presentation-rules.md)) and a page in Settings under Library for tuners, IPTV sources and recording. The same actions are also reached through the [Engine actions](../reference/api-endpoints.md). The limits are in [config/live_tv.json](../reference/configuration.md#configlive_tvjson).
 
 ## What is not here yet
 
-The Live TV screens in Watch, and the apps for phones and televisions, arrive in later releases of early access. USB tuners will be offered only for models Library lists as supported for your operating system; that list is empty for now.
+The apps for phones and televisions arrive in a later release of early access (the Dashboard pages work on a phone's browser now). A VPN per source and the optional Tuvima guide are not built yet. USB tuners will be offered only for models Library lists as supported for your operating system; that list is empty for now.
 
 ## Related
 
