@@ -128,6 +128,7 @@ See "What a backup file holds" above. The restore screens come in the next step.
 | `account_notice_dismissals` | Notices an account has dismissed, so they do not return. | none | none | all rows |
 | `grant_admin_protections` | Optional extra lock (PIN hash and lock settings) on an administrator grant. | none | none | all rows |
 | `profile_feature_grants` | Which features a profile may use. | none | none | all rows |
+| `profile_watch_together_settings` | Whether a profile allows Watch Together invites, and whether a parent lets a Kid's profile join. | none | none | all rows |
 | `profile_library_hidden` | Which libraries an administrator hid from a profile. | none | none | all rows |
 | `library_profile_grants` | Which profiles can see a Selected-profiles library. | none | none | all rows |
 | `household_library_hidden` | Which libraries a household may use at all. | none | none | all rows |
