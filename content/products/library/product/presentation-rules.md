@@ -102,6 +102,16 @@ Approved by the product owner on 2026-10-27 (Home page redesign spec, decisions 
 
 **Opening an item.** Clicking a tile hands its cover, logo and backdrop to the item's page, so the page shows the real picture and title straight away instead of grey boxes while the rest loads. A link typed or reloaded keeps the grey stand-ins.
 
+## Small extras: household message, theme music and weekly digest (December 2026)
+
+Three small touches that keep the library feeling like a household's own. All three show only inside the Dashboard, are plain cards or one small button (no pop-ups, no toasts), and follow the same look as the rest of Home.
+
+**Household message.** An administrator sends a short note in Settings, Notifications, Send a message ("Server restarts at 9"), to everyone or to chosen people. It appears on each person's Home as a card, "Message from your household", with a bare close button, until they close it; it is deleted after 30 days. Kids profiles see it too. Only administrators see the composer, and the Engine refuses anyone else.
+
+**Theme music.** When a person turns it on (your profile's Preferences, More; it is off by default) and a film, show or collection has a theme file next to it (such as `theme.mp3`), the title's page plays the tune softly. A single speaker button sits at the top right of the page and mutes or unmutes it. The tune never appears on a phone's lock screen or media controls, never downloads anything, stops the moment playback starts and does not return on that page. A title with no theme file, or a person with the switch off, shows no speaker. Where the browser blocks sound until the person touches the page, the speaker shows muted and a press starts it.
+
+**Weekly digest.** When a person turns it on (your profile's Preferences, More; off by default), Home shows a card once a week, "Your week": what they watched, listened to and read, what they finished and how many titles were added to the library, as counts only. A quiet week says so. A Kids profile's digest can also show to a parent chosen by an administrator, headed with the child's name. The card closes with a bare button and does not return. Nothing is sent outside the app: no email, no phone message.
+
 ## When an item appears: Ready
 
 Every library surface (Home, the hero, the shelves and lanes, Watch, Read, Listen, collections, People pages and the Library list) shows an item only when it is **Ready**. An item is Ready when it has been matched to a real title, is placed in its show or album (an episode under its show, a track under its album; books and comics that belong to no series stand alone), has its artwork (found, or searched for and settled), is not waiting in Needs Review, and has not been rejected. Wikidata and the later enrichment steps are not required, so items appear quickly and fill in by themselves while you already watch or read.

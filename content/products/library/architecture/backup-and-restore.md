@@ -114,7 +114,7 @@ A run looks at every waiting row once, in batches of 200, however many there are
 
 See "What a backup file holds" above. The restore screens come in the next step.
 
-## Configuration tables (80)
+## Configuration tables (81)
 
 | Table | Why | Points at the catalogue | Left out | Only rows where |
 |---|---|---|---|---|
@@ -198,6 +198,7 @@ See "What a backup file holds" above. The restore screens come in the next step.
 | `live_tv_sources` | Live TV sources (network tuners and IPTV providers): name, streams at once and refresh schedule. The provider's playlist and guide addresses are not rows; they are in the encrypted keys store. | none | none | all rows |
 | `live_tv_source_groups` | Which groups of an IPTV playlist a person ticked. | none | none | all rows |
 | `live_tv_channels` | The Live TV channel list with a person's own names, order and hidden choices. The machine-encrypted stream addresses are left out, and the next refresh fills them again. | none | `stream_url_protected` | all rows |
+| `profile_extras_settings` | A person's two small switches: theme music on title pages and the weekly digest (both off until turned on), and for a Kids profile who else sees the digest. | none | none | all rows |
 
 ## Personal state tables (16)
 
@@ -301,7 +302,7 @@ The rows a rescan rebuilds are not kept; the tables below say where a person's o
 | `search_index` | Search index over titles. |
 | `live_tv_guide_entries` | The Live TV guide window; rebuilt from the tuner and the guide file on the next refresh. |
 
-## Transient tables (70)
+## Transient tables (75)
 
 None of these are kept.
 
@@ -391,6 +392,11 @@ None of these are kept.
 | `onboarding_restore_operations` | Restore operations started from first-run setup. |
 | `data_store_upgrades` | Which data store upgrade steps have run. |
 | `storage_metadata` | Data store bookkeeping. |
+| `household_messages` | Short messages an administrator sent to the household; they show on Home until closed and are deleted after 30 days. |
+| `household_message_recipients` | Who a household message was sent to. |
+| `household_message_dismissals` | Which people closed a household message. |
+| `weekly_digests` | The weekly digest built for each person who turned it on: counts only, no titles. Built again each week; old ones are deleted. |
+| `weekly_digest_dismissals` | Which people closed a weekly digest card on Home. |
 
 ## The Vault
 

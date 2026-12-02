@@ -444,6 +444,24 @@ How Live TV sources (network tuners and IPTV playlists) are found, refreshed and
 | `guide_future_days` | `14` | Days of guide ahead of now that are kept; anything beyond is dropped |
 | `usb_tuners` | all empty | The USB tuners Library supports, per operating system (`windows`, `linux`, `macos`), each a list of entries with a name and the USB vendor and product ids (four hex digits each). Only a listed model is ever offered. The list starts empty |
 
+## config/small-extras.json
+
+Settings for the small extras: the household message, theme music and the weekly digest. Edit and save: no rebuild or restart is needed, and when the file is missing the defaults below apply.
+
+| Field | Default | What it does |
+|---|---|---|
+| `household_message.retention_days` | `30` | How long a message to the household is kept before it is deleted |
+| `household_message.max_length` | `280` | The longest message an administrator may send, in characters |
+| `theme_music.file_names` | `theme`, `theme-music`, `theme_music` | File names (without the extension) that count as a theme tune when they sit directly in the folder a title lives in. The first name listed wins |
+| `theme_music.extensions` | `.mp3`, `.m4a`, `.flac`, `.ogg`, `.opus`, `.wav` | The audio types that count. Theme music only reads these local files: nothing is downloaded |
+| `theme_music.volume` | `0.25` | How loud the tune plays, from 0 to 1 |
+| `weekly_digest.day` | `monday` | The day the digest is built, on this computer's own time |
+| `weekly_digest.hour` | `8` | The hour of that day (0 to 23) |
+| `weekly_digest.card_visible_days` | `1` | How many days the digest card stays on Home after it is built |
+| `weekly_digest.keep_days` | `60` | How long old digests are kept before they are deleted |
+
+Theme music and the weekly digest are off for everyone until a person turns them on in their own profile settings.
+
 ## config/reader.json
 
 Limits for the page reader that opens comics (`.cbz`, `.cbr`, `.cb7`) and PDFs. Edit and save: no rebuild or restart is needed, and when the file is missing the defaults below apply.
