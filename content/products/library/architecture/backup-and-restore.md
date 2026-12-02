@@ -198,6 +198,10 @@ See "What a backup file holds" above. The restore screens come in the next step.
 | `live_tv_sources` | Live TV sources (network tuners and IPTV providers): name, streams at once and refresh schedule. The provider's playlist and guide addresses are not rows; they are in the encrypted keys store. | none | none | all rows |
 | `live_tv_source_groups` | Which groups of an IPTV playlist a person ticked. | none | none | all rows |
 | `live_tv_channels` | The Live TV channel list with a person's own names, order and hidden choices. The machine-encrypted stream addresses are left out, and the next refresh fills them again. | none | `stream_url_protected` | all rows |
+| `live_tv_recording_settings` | Where Live TV recordings are saved and which TV library they are filed into. | none | none | all rows |
+| `live_tv_recording_permissions` | Which profiles the administrator allowed or stopped from recording Live TV. | none | none | all rows |
+| `live_tv_recording_rules` | The series recording rules people set (new episodes or all, keep last, start early and end late). | none | none | all rows |
+| `live_tv_recordings` | The list of scheduled and finished recordings, with their notes. The recorded files themselves are ordinary library files and are not rows. | none | none | all rows |
 | `profile_extras_settings` | A person's two small switches: theme music on title pages and the weekly digest (both off until turned on), and for a Kids profile who else sees the digest. | none | none | all rows |
 
 ## Personal state tables (16)

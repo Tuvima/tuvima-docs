@@ -2096,6 +2096,69 @@ The guide window, rebuilt from the tuner and the guide file on each refresh, so 
 | `content_rating` | TEXT | Optional, such as `TV-PG` |
 | `season_number`, `episode_number` | INTEGER | Optional |
 
+### Live TV recording
+
+Added by upgrade step `0099_live_tv_recording`. A recording is a durable job row: the scheduler starts it at its time, the Engine records it with no screen open, and after an Engine restart the row says what happened. The recorded video is never a row: a finished recording is an ordinary file in the folder an administrator picked and is then taken in by the normal TV ingestion.
+
+#### live_tv_recording_settings
+
+One row (`id` is always 1); no row means recording is not set up yet.
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | INTEGER | Primary key, CHECK `id = 1` |
+| `recordings_folder` | TEXT | The folder recordings are saved into |
+| `destination_library_id`, `destination_source_id` | TEXT | The TV library and folder source the folder belongs to |
+| `updated_at` | TEXT | ISO 8601 UTC timestamp |
+
+#### live_tv_recording_permissions
+
+| Column | Type | Notes |
+|---|---|---|
+| `profile_id` | BLOB | Primary key; FK -> `profiles.id` (cascade) |
+| `allowed` | INTEGER | `0` or `1`. A profile with no row follows the default: allowed, except a Kids profile |
+| `updated_at` | TEXT | ISO 8601 UTC timestamp |
+
+#### live_tv_recording_rules
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | BLOB | Primary key |
+| `profile_id` | BLOB | FK -> `profiles.id` (cascade); who set the rule |
+| `scope` | TEXT | `series_new` or `series_all` (CHECK-constrained) |
+| `title`, `title_key` | TEXT | The show and its matching key |
+| `channel_id` | BLOB | The channel, copied by value (no foreign key) |
+| `channel_name` | TEXT | Copied so the rule outlives the channel |
+| `keep_last` | INTEGER | Optional, at least 1. Only ever adds a note; it never deletes a file |
+| `start_early_seconds`, `end_late_seconds` | INTEGER | Padding, 0 or more |
+| `status` | TEXT | `active` or `paused` |
+| `last_note` | TEXT | The plain note about the last booking |
+| `created_at`, `updated_at` | TEXT | ISO 8601 UTC timestamps |
+
+#### live_tv_recordings
+
+Channel and source are copied by name, with no foreign key, so a finished recording outlives its channel.
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | BLOB | Primary key |
+| `rule_id` | BLOB | Optional FK -> `live_tv_recording_rules.id` (set null) |
+| `profile_id` | BLOB | Optional FK -> `profiles.id` (set null); who asked |
+| `channel_id`, `source_id` | BLOB | Copied values (no foreign key) |
+| `channel_name`, `source_name` | TEXT | Copied names |
+| `title`, `title_key`, `subtitle`, `description` | TEXT | What the guide said |
+| `season_number`, `episode_number` | INTEGER | Optional |
+| `content_rating` | TEXT | Optional, such as `TV-PG` |
+| `program_key` | TEXT | Names the showing, so it is never booked twice |
+| `program_starts_at`, `program_ends_at` | TEXT | The program's own times |
+| `starts_at`, `ends_at` | TEXT | The recording window, including padding |
+| `status` | TEXT | `scheduled`, `conflict`, `recording`, `recorded`, `partial`, `failed`, `missed` or `cancelled` (CHECK-constrained) |
+| `status_note` | TEXT | The plain sentence shown to the person |
+| `attempts` | INTEGER | Reconnects and restarts |
+| `file_path`, `file_bytes` | TEXT, INTEGER | The recorded file and its size |
+| `started_at`, `finished_at`, `handed_to_library_at` | TEXT | Optional timestamps |
+| `created_at`, `updated_at` | TEXT | ISO 8601 UTC timestamps |
+
 ## Small extras
 
 Added by upgrade step `0098_small_extras`. A household message, two per-person switches (theme music and the weekly digest) and the weekly digests themselves. `profile_extras_settings` is the only table a backup keeps; the rest are transient (see [Backup and Restore](../architecture/backup-and-restore.md)). Timings and the digest day come from `config/small-extras.json` (see [Configuration](configuration.md#configsmall-extrasjson)).
