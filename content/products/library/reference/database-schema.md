@@ -1279,6 +1279,22 @@ One-time codes that let a person on the home network start first-run setup (`tuv
 | `consumed_at` | TEXT | Set when the code is used (single use) |
 | `invalidated_at` | TEXT | Set when a newer code replaces it or it is retired after too many wrong tries |
 
+### tuvima_id_link
+
+Which Tuvima ID server record this installation is linked to. Added by upgrade step `0102_tuvima_id_link`. At most one row (`id` is always 1). The row appears the first time an administrator starts linking and holds only the random installation id until Tuvima ID accepts the server; unlinking removes it. The server's private key is never a column: it is one entry in the encrypted keys store (owner `tuvima-id`), so it is left out of normal backups and travels only in the sealed keys bundle. While a key rotation is under way a second entry (`server_pending_private_key`) sits beside it and becomes the current key only once Tuvima ID has accepted it.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `id` | INTEGER | Always 1. Primary key. |
+| `installation_id` | TEXT | A random id made when linking is first started. |
+| `server_id`, `client_id` | TEXT | The server record and client id Tuvima ID issued. Empty until linked. |
+| `server_name` | TEXT | The name the owner gave the server. |
+| `hostname` | TEXT | The server's hidden Tuvima address. Never shown to anyone. |
+| `plan_proof` | TEXT | The signed plan note from Tuvima ID, kept as received. |
+| `plan_proof_fetched_at`, `linked_at`, `created_at` | TEXT | ISO 8601 UTC. |
+| `key_thumbprint` | TEXT | Which public key is current, so a restore that lost the private key is noticed. |
+| `dropped_by_tuvima_id_at` | TEXT | ISO 8601 UTC. Set when Tuvima ID let go of the server (its token endpoint answered `invalid_client`). The row and the key stay, so the card says "Unlinked from Tuvima ID" until the owner unlinks here or links again. |
+
 ---
 
 ## Operations
