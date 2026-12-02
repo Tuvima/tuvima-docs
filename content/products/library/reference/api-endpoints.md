@@ -1019,6 +1019,34 @@ Live TV is network tuners and IPTV playlists, with an optional guide. It appears
 | GET | `/livetv/recording-permissions` | Every profile with `can_record` and whether it follows the default (allowed, except a Kids profile). | Administrator |
 | PUT | `/livetv/recording-permissions/{profileId}` | Allow or stop one profile from recording (body `can_record`; no value goes back to the default). | Administrator |
 
+## Music: similar songs and radio
+
+Similar songs and radio use only songs already in the person's own Library, ranked on this computer from each song's tags (genre, mood, year, credited artists, album) and, once a local sound analyser exists, a sound match; nothing is sent anywhere. A song the person may not see (a Vault, or over their content limit) is never suggested, and the analysis counts are scoped the same way. The Engine picks the songs; the player keeps ten ready in its up-next list and the "Radio: from ..." label names the radio. Tuning lives in [config/music-radio.json](configuration.md).
+
+| Method | Path | Description | Auth |
+|---|---|---|---|
+| GET | `/api/v1/music/songs/{workId}/similar` | Songs that fit the given song (query `count`, 20 by default, at most 50), each with `reasons[]` saying why, plus `tags_only` and the analysis progress. `404` when the song is not found. | Signed-in person |
+| GET | `/api/v1/music/analysis` | How many songs have been fingerprinted: `total_songs`, `analysed`, `sound_analysis_available`, `is_complete`. | Signed-in person |
+| POST | `/api/v1/music/analysis/rebuild` | Forget every song fingerprint so the background job makes them all again. | Administrator |
+| POST | `/api/v1/music/radio` | Start a radio from a song, album, artist, playlist, genre or mood (body `kind`, `id` or `text`). Answers `{ session_id, seed_kind, seed_label, variety, items[], analysis }`: the seed first, then the next songs. | Signed-in person |
+| POST | `/api/v1/music/radio/{sessionId}/next` | The next songs for a running radio (query `count`, 10 by default). A song is not repeated within a radio, and thumbs steer what comes next. `404` once the radio has ended. | Signed-in person |
+| DELETE | `/api/v1/music/radio/{sessionId}` | End a running radio. | Signed-in person |
+| GET | `/api/v1/music/radio/settings` | The active profile's radio choice, `variety`: `Familiar`, `Mixed` (the default) or `Adventurous`. | Signed-in person |
+| PUT | `/api/v1/music/radio/settings` | Save that choice (body `variety`). | Signed-in person |
+
+## Internet radio
+
+Internet radio is optional and off until an administrator turns it on, because it contacts the open Radio Browser directory (for station searches) and the stations themselves (when a station is opened). Nothing is contacted while it is off: station search and adding a favourite answer `403` with a plain sentence until it is on. A directory that cannot be reached answers `502`.
+
+| Method | Path | Description | Auth |
+|---|---|---|---|
+| GET | `/api/v1/music/internet-radio` | `{ enabled }`: whether internet radio is on. | Signed-in person |
+| PUT | `/api/v1/music/internet-radio` | Turn it on or off for the whole Library (body `enabled`). | Administrator |
+| GET | `/api/v1/music/internet-radio/stations` | Search the directory by `name`, `tag` or `country` (query `limit`, clamped by the Engine). Answers `{ stations[] }`, each with `station_id`, `name`, `stream_url`, `homepage_url`, `favicon_url`, `country`, `tags`, `codec` and `bitrate_kbps`. | Signed-in person |
+| GET | `/api/v1/music/internet-radio/favourites` | The active profile's favourite stations, newest first. | Signed-in person |
+| PUT | `/api/v1/music/internet-radio/favourites` | Add a station to the active profile's favourites (body: the station as the directory described it). | Signed-in person |
+| DELETE | `/api/v1/music/internet-radio/favourites/{stationId}` | Remove a station from the active profile's favourites. | Signed-in person |
+
 ## Vault
 
 Every Vault route answers exactly like a missing item (404) to anyone without an unlocked Vault mode session, and every answer is `Cache-Control: private, no-store`. Search text and chosen records travel in request bodies, never in addresses, and are never logged.

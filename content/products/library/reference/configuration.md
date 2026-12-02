@@ -463,6 +463,29 @@ How Live TV sources (network tuners and IPTV playlists) are found, refreshed and
 
 Notification routing, quiet hours and the Watch Together announcement choices are not in a file under `config/`; the Settings pages save them as rows of the data store's `notification_settings` table (see [Database schema](database-schema.md#notification_settings)). The key `settings` holds routing and quiet hours. The key `watch_together_announcements` holds the Watch Together choices: `allOff` (the one switch that stops every outside announcement), `allowTitles` (whether announcements may name the film or episode; off until approved) and `silencedKidProfileIds` (Kids profiles a parent chose not to announce). Change them in **Settings > Playback > Watch together** and **Settings > General > Notifications**, or with the Engine actions in the [API reference](api-endpoints.md#watch-together). A row that cannot be read leaves announcements off until it is saved again. A restore or backup keeps them with the rest of `notification_settings`.
 
+## config/music-radio.json
+
+Settings for similar songs and radio, and for the optional internet radio directory. Edit and save: no rebuild or restart is needed, and when the file is missing the defaults below apply.
+
+| Field | Default | What it does |
+|---|---|---|
+| `similarity.weights` | genre `0.40`, mood `0.25`, artist `0.20`, era `0.10`, album `0.05` | How much each tag counts when two songs are compared. The weights are relative; they do not need to add up to 1 |
+| `similarity.minimum_score` | `0.08` | The lowest score that still counts as similar |
+| `similarity.sound_weight` | `0.5` | How much a sound match counts once a local sound analyser exists. Until then, songs are compared on tags only |
+| `analysis.batch_size` | `25` | How many songs the background job fingerprints at a time |
+| `analysis.pause_seconds` | `20` | The pause between batches |
+| `analysis.listening_pause_seconds` | `120` | How long the job waits while someone is playing music |
+| `analysis.idle_minutes` | `10` | How long the job sleeps once every song is done |
+| `radio.batch_size` | `10` | How many songs a radio keeps ready |
+| `radio.session_hours` | `12` | How long an idle radio is remembered |
+| `radio.max_sessions` | `200` | How many radios the Engine remembers at once |
+| `radio.never_repeat_last` | `25` | How many of the latest songs are never repeated, even after the whole library has been played through |
+| `internet_radio.directory_urls` | three Radio Browser mirrors | The open Radio Browser directory addresses, tried in order. Contacted only while an administrator has turned internet radio on |
+| `internet_radio.search_limit` | `30` | How many stations a search returns when no limit is asked for |
+| `internet_radio.timeout_seconds` | `10` | How long one directory request may take |
+
+Each person's Familiar, Mixed or Adventurous choice for radio is not in this file: it is saved with their profile (the `profile_radio_settings` table), and internet radio's on or off switch is saved in `internet_radio_settings`.
+
 ## config/small-extras.json
 
 Settings for the small extras: the household message, theme music and the weekly digest. Edit and save: no rebuild or restart is needed, and when the file is missing the defaults below apply.

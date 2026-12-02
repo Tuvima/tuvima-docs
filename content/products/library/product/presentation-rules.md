@@ -112,6 +112,18 @@ Three small touches that keep the library feeling like a household's own. All th
 
 **Weekly digest.** When a person turns it on (your profile's Preferences, More; off by default), Home shows a card once a week, "Your week": what they watched, listened to and read, what they finished and how many titles were added to the library, as counts only. A quiet week says so. A Kids profile's digest can also show to a parent chosen by an administrator, headed with the child's name. The card closes with a bare button and does not return. Nothing is sent outside the app: no email, no phone message.
 
+## Similar songs and radio (December 2026)
+
+Music can find songs that fit together, using only songs already in the person's own Library. Everything is worked out on this computer from each song's tags (genre, mood, year, artists, album); nothing is sent anywhere, and a song the person may not see is never suggested.
+
+**Similar songs.** A song's "..." menu has "Similar songs", which opens a window listing songs that fit it, each with a short reason ("same mood", "same artist"). While the Library is still fingerprinting songs in the background, the window says so and results get better as it finishes; until a local sound analyser exists, matches use tags only and the window says that too.
+
+**Start radio.** A song's "..." menu also has "Start radio", and so does a playlist. Radio starts with the chosen song, then keeps the next ten songs ready in the player's up-next list, and a song is not repeated within a radio. The up-next list is labelled "Radio: from ..." and has a three-step "Familiar, Mixed, Adventurous" choice that is saved with the person's profile (Mixed until they move it). The player's existing Like and Dislike buttons steer what comes next, and "Save as playlist" keeps the songs a radio has played so far.
+
+**Internet radio.** Off until an administrator turns it on in Settings, Playback delivery, Internet radio, and the page says why: while it is on, the Library contacts the open Radio Browser directory when someone searches for a station, and the station itself when it is opened. Nothing about the person's music or listening is sent. A person can search stations by name, tag or country and keep favourites. For now a station opens in its own tab; playing it inside the Library player comes later.
+
+**Music analysis.** Settings shows how many songs have been analysed and lets an administrator rebuild the fingerprints. The work runs quietly in the background and waits while someone is playing music.
+
 ## When an item appears: Ready
 
 Every library surface (Home, the hero, the shelves and lanes, Watch, Read, Listen, collections, People pages and the Library list) shows an item only when it is **Ready**. An item is Ready when it has been matched to a real title, is placed in its show or album (an episode under its show, a track under its album; books and comics that belong to no series stand alone), has its artwork (found, or searched for and settled), is not waiting in Needs Review, and has not been rejected. Wikidata and the later enrichment steps are not required, so items appear quickly and fill in by themselves while you already watch or read.

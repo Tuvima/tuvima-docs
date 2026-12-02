@@ -114,7 +114,7 @@ A run looks at every waiting row once, in batches of 200, however many there are
 
 See "What a backup file holds" above. The restore screens come in the next step.
 
-## Configuration tables (81)
+## Configuration tables (83)
 
 | Table | Why | Points at the catalogue | Left out | Only rows where |
 |---|---|---|---|---|
@@ -203,8 +203,10 @@ See "What a backup file holds" above. The restore screens come in the next step.
 | `live_tv_recording_rules` | The series recording rules people set (new episodes or all, keep last, start early and end late). | none | none | all rows |
 | `live_tv_recordings` | The list of scheduled and finished recordings, with their notes. The recorded files themselves are ordinary library files and are not rows. | none | none | all rows |
 | `profile_extras_settings` | A person's two small switches: theme music on title pages and the weekly digest (both off until turned on), and for a Kids profile who else sees the digest. | none | none | all rows |
+| `profile_radio_settings` | A person's Familiar, Mixed or Adventurous choice for radio. | none | none | all rows |
+| `internet_radio_settings` | Whether an administrator turned the optional internet radio directory on (it is off until then). | none | none | all rows |
 
-## Personal state tables (19)
+## Personal state tables (20)
 
 | Table | Why | Owner column | Points at the catalogue | Left out |
 |---|---|---|---|---|
@@ -227,6 +229,7 @@ See "What a backup file holds" above. The restore screens come in the next step.
 | `profile_show_playback_choices` | A person's own audio language, subtitle language and subtitle look for one show. | `profile_id` | `show_id` (work) | none |
 | `profile_subtitle_offsets` | A person's subtitle timing nudge for one file. | `profile_id` | `asset_id` (media asset) | none |
 | `profile_track_names` | A person's own names for the audio and subtitle tracks of one file. | `profile_id` | `asset_id` (media asset) | none |
+| `internet_radio_favourites` | A person's favourite internet radio stations, kept as the directory described them. | `profile_id` | none | none |
 
 ## Catalogue tables (74)
 
@@ -308,8 +311,9 @@ The rows a rescan rebuilds are not kept; the tables below say where a person's o
 | `qid_labels` | Cached Wikidata labels. |
 | `search_index` | Search index over titles. |
 | `live_tv_guide_entries` | The Live TV guide window; rebuilt from the tuner and the guide file on the next refresh. |
+| `song_fingerprints` | Each song's small fingerprint (tags, and a sound vector when an analyser exists) used for similar songs and radio; rebuilt from the library in the background. |
 
-## Transient tables (75)
+## Transient tables (76)
 
 None of these are kept.
 
