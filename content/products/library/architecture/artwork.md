@@ -15,8 +15,8 @@ How managed artwork identities, renditions and presentation purposes fit togethe
 
 ## Where this lives in the code
 
-- `src/MediaEngine.Api/Services/ArtworkAssetService.cs`
-- `src/MediaEngine.Api/Services/Display/DisplayArtworkUrlResolver.cs`
+- `src/MediaEngine.Application/Artwork/ArtworkAssetService.cs`
+- `src/MediaEngine.Application/Display/DisplayArtworkUrlResolver.cs`
 - `src/MediaEngine.Web/Components/Shared/AppMediaArtwork.razor`
 
 Tuvima stores artwork as one managed image with many contextual uses.

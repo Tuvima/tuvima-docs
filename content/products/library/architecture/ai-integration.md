@@ -35,7 +35,7 @@ Inference runs on the local machine. Model downloads and configured metadata-pro
 
 ## The Local AI engine room
 
-Nothing talks to the text model or the text reader directly. Every caller (the Library's own AI features, the hardware benchmark, plugins and the scanned-document reader) asks `IAiEngineRoom` (`src/MediaEngine.AI/EngineRoom/`) for an **ability**; the implementation, `LocalAiEngineRoom` (`src/MediaEngine.Api/Services/LocalAi/`), picks the engine. `LocalAiEngineRoomGuardrailTests` fails the build if any other source file uses the inference services or `IOcrService.RecognizeAsync`.
+Nothing talks to the text model or the text reader directly. Every caller (the Library's own AI features, the hardware benchmark, plugins and the scanned-document reader) asks `IAiEngineRoom` (`src/MediaEngine.AI/EngineRoom/`) for an **ability**; the implementation, `LocalAiEngineRoom` (`src/MediaEngine.Application/LocalAi/`), picks the engine. `LocalAiEngineRoomGuardrailTests` fails the build if any other source file uses the inference services or `IOcrService.RecognizeAsync`.
 
 | Ability | Engine | Text model role | Notes |
 |---|---|---|---|

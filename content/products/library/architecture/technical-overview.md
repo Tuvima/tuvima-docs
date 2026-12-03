@@ -19,9 +19,10 @@ Orient yourself in the Engine, Dashboard, and supporting .NET projects. Follow t
 
 ## Where this lives in the code
 
-- `src/MediaEngine.Api/Program.cs`
-- `src/MediaEngine.Api/DependencyInjection`
-- `src/MediaEngine.Web/Program.cs`
+- `src/MediaEngine.Api/Program.cs` and `src/MediaEngine.Api/EngineStartup.cs`
+- `src/MediaEngine.Api/DependencyInjection` (the shared `Engine*Extensions.cs` start-up modules and the `AddTuvima*` registrations)
+- `src/MediaEngine.Application` (Engine services, by area)
+- `src/MediaEngine.Web/Program.cs` and `src/MediaEngine.Web/Startup`
 
 Tuvima Library is a .NET 10 local-first media system. The product name is Tuvima Library; many projects and namespaces still use `MediaEngine.*`.
 

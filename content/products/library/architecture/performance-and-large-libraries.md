@@ -20,7 +20,8 @@ Rules for keeping Tuvima Library responsive with large local media collections.
 ## Where this lives in the code
 
 - `tests/MediaEngine.Performance.Tests`
-- `src/MediaEngine.Api/Services/ReadServices`
+- `src/MediaEngine.Application/ReadServices`
+- `src/MediaEngine.Api/Services/ReadServices` (the few read services that stayed in the Engine shell)
 - `src/MediaEngine.Web/Components`
 
 Large library surfaces must be bounded by default. API endpoints that can return works, assets, people, ingestion rows, watch-folder files, activity, reviews, or search results should use shared paging contracts and clamp caller-provided limits on the server.
