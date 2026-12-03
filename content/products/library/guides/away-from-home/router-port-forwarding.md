@@ -15,7 +15,7 @@ Port forwarding means telling your home router: "when someone on the internet kn
 
 1. **It may not work at all.** Many internet providers share one public address between several homes. A door in your router then leads nowhere, because the real front door belongs to the provider. See [Shared public addresses](#shared-public-addresses).
 2. **It exposes your home.** Anyone can look up your name, find your home's public address and try the door. Library asks for a password, but the door is open to be tried, day and night.
-3. **Library's everyday listener is plain http.** Never forward its port by hand: every sign-in and pairing code would cross the internet readable by anyone on the path. The door must lead to Library's own secure connection (see [Open the door](open-the-door.md), which sets it up for you) or to a **proxy that does HTTPS** (Caddy or nginx). See [Why HTTPS is needed](#why-https-is-needed-and-what-is-coming).
+3. **Library's everyday listener is plain http.** Never forward its port by hand: every sign-in and pairing code would cross the internet readable by anyone on the path. The door must lead to Library's own secure connection (see [Open the door](open-the-door.md), which sets it up for you) or to a **proxy that does HTTPS** (Caddy or nginx). See [Why HTTPS is needed](#why-https-is-needed).
 4. **Addresses change.** Most homes get a new public address from time to time, which breaks the name until you update it.
 5. **More moving parts.** The router, the provider, a proxy, a certificate and a name all have to line up.
 
