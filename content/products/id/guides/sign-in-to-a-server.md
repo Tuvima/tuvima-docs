@@ -7,7 +7,7 @@ product_area: tuvima-id
 status: early-access
 ---
 
-If the owner of a home server invites you, you can sign in to it with your Tuvima ID. You need a free Tuvima ID. You do not need Tuvima Trove: the owner's Trove covers everyone on their server.
+If the owner of a home server invites you (by QR code, link or [email](server-invitations.md)), you can sign in to it with your Tuvima ID. You need a free Tuvima ID. You do not need Tuvima Trove: the owner's Trove covers everyone on their server.
 
 > **Early Access.** Signing in to servers is being opened up step by step. Some of what follows may not be switched on for you yet.
 

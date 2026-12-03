@@ -42,6 +42,10 @@ Choose **Unlink** next to the server. This ends Tuvima ID sign-in to that server
 
 Tuvima ID only handles sign-in. Nothing in your server is ever sent to Tuvima: not titles, files, pictures or history. See [Sign in to a server and Connected apps](sign-in-to-a-server.md#what-the-server-gets-and-what-it-never-gets) for exactly what passes between the two.
 
+## Invite people by email
+
+Your server can ask Tuvima ID to email an invitation: type the person's email address in your server's invite screen. Tuvima ID sends it from Tuvima and gives your server the same answer whether or not that address has a Tuvima ID, so you never learn who has one. Each server can send up to 20 invitations a day, have up to 100 open, and invite the same address once every 30 days. Invitations last up to 14 days, and you can cancel one from your server. People can ask not to get invitations from your server; you aren't told. See [Invitations to a home server](server-invitations.md).
+
 ## If your Trove ends
 
 Your servers keep working. What changes, and when:
