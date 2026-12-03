@@ -15,7 +15,7 @@ Port forwarding means telling your home router: "when someone on the internet kn
 
 1. **It may not work at all.** Many internet providers share one public address between several homes. A door in your router then leads nowhere, because the real front door belongs to the provider. See [Shared public addresses](#shared-public-addresses).
 2. **It exposes your home.** Anyone can look up your name, find your home's public address and try the door. Library asks for a password, but the door is open to be tried, day and night.
-3. **Library's own listener is plain http.** The Dashboard does not do HTTPS by itself. If you forwarded its port, every sign-in and pairing code would cross the internet readable by anyone on the path. So today, the door must lead to a **proxy that does HTTPS** (Caddy or nginx), not to Library. See [Why HTTPS is needed](#why-https-is-needed-and-what-is-coming).
+3. **Library's everyday listener is plain http.** Never forward its port by hand: every sign-in and pairing code would cross the internet readable by anyone on the path. The door must lead to Library's own secure connection (see [Open the door](open-the-door.md), which sets it up for you) or to a **proxy that does HTTPS** (Caddy or nginx). See [Why HTTPS is needed](#why-https-is-needed).
 4. **Addresses change.** Most homes get a new public address from time to time, which breaks the name until you update it.
 5. **More moving parts.** The router, the provider, a proxy, a certificate and a name all have to line up.
 
@@ -29,7 +29,7 @@ Only the proxy's HTTPS port (usually 443) is ever opened. Never forward:
 - **5017**, the proxy port (meant only for a proxy on the same computer or network).
 - **61495**, the Engine's port (internal only, never published or proxied).
 
-Library also refuses to map its own http listener automatically. Automatic mapping targets only a local HTTPS listener that you set up.
+Library also refuses to map its own http listener automatically. Automatic mapping targets only a local HTTPS listener: Library's own secure connection once you press **Open the door** (see [Open the door](open-the-door.md)), or one you set up.
 
 ## Automatic: UPnP, NAT-PMP and PCP
 
@@ -111,17 +111,16 @@ Library's Check also looks for this and warns first: [`shared_address`](testing-
 2. Or ask your provider for a public address of your own. Some give one for free, many charge a small monthly fee, and some business plans include one.
 3. Or ask about a public IPv6 address. If your provider gives IPv6 and your devices use it, a rule that allows incoming IPv6 to the proxy computer can work where IPv4 cannot. This is advanced; the visitor's network must also support IPv6.
 
-## Why HTTPS is needed, and what is coming
+## Why HTTPS is needed
 
 HTTPS encrypts the connection and proves the visitor reached your server and not an impostor. Without it, a password typed in a café could be read by anyone on the café's network, and a pairing code could be stolen. See [HTTPS and certificates](https-and-certificates.md).
 
-**Library's own web listener does not do HTTPS today.** Tailscale supplies HTTPS itself, and tunnels get theirs from the provider. Only this route needs you to bring your own. So at present the door in your router must lead to [Caddy](caddy.md) or [nginx](nginx.md), which serve HTTPS and pass the visitor to Library's proxy port.
-
-Built-in HTTPS, so that this route needs no proxy, is planned as a separate, later feature with its own security review. It is **not available yet**, and these pages will say when it is.
+Tailscale supplies HTTPS itself, and tunnels get theirs from the provider. For this route, Library can now serve its own secure connection: [Open the door](open-the-door.md) opens the router port and uses a certificate ordered through Tuvima ID (Early Access; not available yet). Without that, the door in your router must lead to [Caddy](caddy.md) or [nginx](nginx.md), which serve HTTPS and pass the visitor to Library's proxy port.
 
 ## Next steps
 
-- [Caddy](caddy.md) or [nginx](nginx.md), the proxy this route needs.
+- [Open the door](open-the-door.md), Library's own secure connection.
+- [Caddy](caddy.md) or [nginx](nginx.md), if you prefer your own proxy.
 - [Getting and pointing a domain](domain-names.md)
 - [Passwords and who can sign in from outside](passwords-and-outside-sign-in.md)
 - [Testing and troubleshooting](testing-and-troubleshooting.md)
