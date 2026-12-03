@@ -301,6 +301,12 @@
       "section": "Away from home"
     },
     {
+      "source": "guides/away-from-home/open-the-door.md",
+      "slug": "guides/away-from-home/open-the-door",
+      "group": "Guides",
+      "section": "Away from home"
+    },
+    {
       "source": "guides/away-from-home/router-port-forwarding.md",
       "slug": "guides/away-from-home/router-port-forwarding",
       "group": "Guides",
