@@ -13,6 +13,7 @@
     { "source": "guides/link-your-servers.md", "slug": "guides/link-your-servers", "group": "Guides", "section": "Home servers" },
     { "source": "guides/sign-in-to-a-server.md", "slug": "guides/sign-in-to-a-server", "group": "Guides", "section": "Home servers" },
     { "source": "guides/server-invitations.md", "slug": "guides/server-invitations", "group": "Guides", "section": "Home servers" },
+    { "source": "guides/cloud-backups.md", "slug": "guides/cloud-backups", "group": "Guides", "section": "Home servers" },
     { "source": "develop/tuvima-developers.md", "slug": "develop/tuvima-developers", "group": "Develop", "section": "Tuvima Developers" },
     { "source": "develop/plans-and-plan-notes.md", "slug": "develop/plans-and-plan-notes", "group": "Develop", "section": "Tuvima Developers" },
     { "source": "reference/whats-coming.md", "slug": "reference/whats-coming", "group": "Reference", "section": "Look something up" }
