@@ -381,6 +381,9 @@ Tuvima Cloud backup settings. Reloaded when the file changes. Every key is optio
 | `max_account_bytes` | 52428800 | 50 MB per account; at least the per-backup cap. |
 | `every_days` | 7 | 1 to 365. |
 | `retry_after_hours` | 24 | 1 to 720; the wait after a failed attempt. |
+| `restore_sign_in` | `none` | How a new install signs in to restore from Tuvima Cloud at setup. `none` answers "can't be reached right now"; `stand_in` signs in at once, for testing only. |
+| `restore_retry_base_seconds` | 5 | After a wrong passphrase at setup, the first wait before the next try; it doubles each time. The count is saved, so a restart does not reset it. |
+| `restore_retry_max_seconds` | 900 | The longest wait between tries at setup. |
 
 ---
 
