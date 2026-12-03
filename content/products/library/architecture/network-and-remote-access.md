@@ -15,7 +15,8 @@ How Tuvima separates desired network configuration from observed connectivity an
 
 ## Where this lives in the code
 
-- `src/MediaEngine.Api/Services/Networking`
+- `src/MediaEngine.Application/Networking`
+- `src/MediaEngine.Api/Services/Networking` (the connection classifier that stayed in the Engine shell)
 - `src/MediaEngine.Api/DependencyInjection/TuvimaNetworkServiceCollectionExtensions.cs`
 - `deploy`
 

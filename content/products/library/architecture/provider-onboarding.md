@@ -16,7 +16,7 @@ Add a metadata provider using direct Engine connections, secret ownership and pr
 ## Where this lives in the code
 
 - `src/MediaEngine.Api/Endpoints/ProviderCatalogueEndpoints.cs`
-- `src/MediaEngine.Api/Services/ProviderCredentialService.cs`
+- `src/MediaEngine.Application/ProviderStatus/ProviderCredentialService.cs`
 - `config/providers`
 
 ## Decision

@@ -16,7 +16,8 @@ Target-state reference for display composition endpoints intended for future con
 ## Where this lives in the code
 
 - `src/MediaEngine.Api/Endpoints/DisplayEndpoints.cs`
-- `src/MediaEngine.Api/Services/Display`
+- `src/MediaEngine.Application/Display`
+- `src/MediaEngine.Api/Services/Display` (the recent-shelf composer and catalogue reader that stayed in the Engine shell)
 - `src/MediaEngine.Contracts/Display`
 
 The Engine owns consumer display composition for Home, Watch, Read, Listen, music landing pages, browse results, continue surfaces, search results, and grouped shelves. Web, iOS, Android, Roku, and TV clients should consume this API for browsing cards instead of reimplementing media-specific display rules.

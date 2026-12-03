@@ -19,8 +19,8 @@ Reference for the list of available plugins that the Library reads from GitHub: 
 
 ## Where this lives in the code
 
-- `src/MediaEngine.Api/Services/Plugins/PluginDirectoryService.cs` (saved copy, checks, switch, install preview)
-- `src/MediaEngine.Api/Services/Plugins/PluginDirectoryParser.cs` (reads the file)
+- `src/MediaEngine.Application/Plugins/PluginDirectoryService.cs` (saved copy, checks, switch, install preview)
+- `src/MediaEngine.Application/Plugins/PluginDirectoryParser.cs` (reads the file)
 - `src/MediaEngine.Api/Endpoints/PluginEndpoints.cs` (`/plugins/directory`)
 - `docs/reference/approved-plugins.json` (the list itself)
 

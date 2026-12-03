@@ -66,6 +66,6 @@ Do not introduce new `Store` or `DataService` types as ambiguous persistence
 facades.
 
 Engine startup work that can fail or be cancelled runs through an awaited hosted
-startup service. Do not start unobserved initialization tasks from `Program.cs`
+startup service. Do not start unobserved initialization tasks from `Program.cs`, the Engine start-up modules (`EngineStartup.cs`, `Engine*Extensions.cs`)
 or a service registration callback.
 

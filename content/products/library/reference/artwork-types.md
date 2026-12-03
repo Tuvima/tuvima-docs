@@ -20,7 +20,7 @@ Understand the artwork roles Tuvima Library stores and how the editor uses each 
 ## Where this lives in the code
 
 - `src/MediaEngine.Domain/ArtworkAspectClasses.cs`
-- `src/MediaEngine.Api/Services/ArtworkAssetService.cs`
+- `src/MediaEngine.Application/Artwork/ArtworkAssetService.cs`
 - `src/MediaEngine.Web/Components/Artwork`
 
 Tuvima Library stores multiple artwork roles because different surfaces need different image shapes. The editor lets users choose the preferred variant for each role without changing the underlying media file unless export settings require it.

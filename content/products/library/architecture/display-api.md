@@ -16,7 +16,8 @@ Target-state display API notes for future clients that need common browse and ca
 ## Where this lives in the code
 
 - `src/MediaEngine.Api/Endpoints/DisplayEndpoints.cs`
-- `src/MediaEngine.Api/Services/Display`
+- `src/MediaEngine.Application/Display`
+- `src/MediaEngine.Api/Services/Display` (the recent-shelf composer and catalogue reader that stayed in the Engine shell)
 - `src/MediaEngine.Contracts/Display`
 
 The Engine owns consumer display composition for browse surfaces. Web, mobile, TV, and future native clients should call the display API for shelves, cards, artwork choices, compact facts, progress, and semantic actions.

@@ -22,7 +22,7 @@ Create a local .NET plugin, package its manifest, and load it through the Engine
 - `src/MediaEngine.Plugins/PluginContracts.cs`
 - `src/MediaEngine.Plugins/UniverseLoreContracts.cs`
 - `src/MediaEngine.Plugins/PluginManifest.cs`
-- `src/MediaEngine.Api/Services/Plugins/PluginCatalog.cs`
+- `src/MediaEngine.Application/Plugins/PluginCatalog.cs`
 
 Tuvima Library plugins are .NET class libraries loaded by the Engine from `{library_root}/.data/plugins`. A plugin ships as a folder containing a `plugin.json` manifest and the compiled assembly named by that manifest.
 
