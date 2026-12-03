@@ -367,6 +367,23 @@ Ambiguous extensions can appear in more than one media type. The resolver uses f
 
 ---
 
+## config/tuvima_cloud_backup.json
+
+Tuvima Cloud backup settings. Reloaded when the file changes. Every key is optional; a missing or invalid file uses the built-in values.
+
+| Key | Default | Meaning |
+|---|---|---|
+| `store` | `none` | `none` means Tuvima Cloud answers "can't be reached right now". `stand_in_folder` keeps sealed copies in a local folder, for testing only. |
+| `stand_in_folder` | empty | Folder for the test stand-in. Empty means a folder in the data folder. |
+| `stand_in_plan_features` | `[]` | Plan features a test setup grants, for example `cloud_backup`. |
+| `keep_last` | 5 | 1 to 50 backups kept. |
+| `max_backup_bytes` | 10485760 | 10 MB per backup. |
+| `max_account_bytes` | 52428800 | 50 MB per account; at least the per-backup cap. |
+| `every_days` | 7 | 1 to 365. |
+| `retry_after_hours` | 24 | 1 to 720; the wait after a failed attempt. |
+
+---
+
 ## config/maintenance.json
 
 Scheduled maintenance task configuration.
