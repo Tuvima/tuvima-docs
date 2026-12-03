@@ -40,7 +40,7 @@ Choose **Unlink** next to the server. This ends Tuvima ID sign-in to that server
 
 ## What stays on your server
 
-Tuvima ID only handles sign-in. Nothing in your server is ever sent to Tuvima: not titles, files, pictures or history. See [Sign in to a server and Connected apps](sign-in-to-a-server.md#what-the-server-gets-and-what-it-never-gets) for exactly what passes between the two.
+Tuvima ID only handles sign-in. Nothing in your server is ever sent to Tuvima: not titles, files, pictures or history. The one exception is a [cloud backup](cloud-backups.md) of the server's settings, if you switch it on: it is locked on your computer first, so Tuvima can't open it. See [Sign in to a server and Connected apps](sign-in-to-a-server.md#what-the-server-gets-and-what-it-never-gets) for exactly what passes between the two.
 
 ## Invite people by email
 
@@ -51,7 +51,7 @@ Your server can ask Tuvima ID to email an invitation: type the person's email ad
 Your servers keep working. What changes, and when:
 
 1. **Your Trove ends.** You have 7 days of grace, and everything carries on as before.
-2. **After the 7 days.** Sign-in with Tuvima ID to your servers stops, and so does help connecting to your server from away. People sign in with the email and password they have on the server instead. Home use, local accounts and playback keep working.
+2. **After the 7 days.** Sign-in with Tuvima ID to your servers stops, and so does help connecting to your server from away. People sign in with the email and password they have on the server instead. New [cloud backups](cloud-backups.md) stop too, but you can still restore for 90 days. Home use, local accounts and playback keep working.
 3. **You renew Trove.** Sign-in with Tuvima ID comes back, with the same names and settings.
 
 If you cancel Trove while you have linked servers, Tuvima ID warns you first and shows the date sign-in would stop. Your servers are also listed on **Your servers** with the same dates.
