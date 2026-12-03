@@ -34,6 +34,8 @@ Once the secure connection answers, Library asks Tuvima ID for your server's add
 | Certificate | Wait for the certificate to finish, or restart Library if it asks you to. |
 | Shared address | Use Tailscale or a tunnel instead. |
 
+**Away from home, you sign in with Tuvima ID.** While your Tuvima address is in use, a visit from outside signs in with Tuvima ID only. There is no password to guess from the internet, and a local password or passkey is not accepted on that address. At home and on this computer nothing changes: your passwords, passkeys and no-password profiles work as before. If your server is not linked to Tuvima ID, or your plan has lapsed, away access stops and home use carries on. Your own tunnel, proxy or Tailscale route is separate and keeps the password rule below.
+
 Tuvima only helps your friends find your server. It sees when your server is online and the result of the outside check, never what is in your Library, and it never carries video. Roku and similar apps use the plain address only when the check says **Reachable from anywhere**.
 
 Certificate status shows on the card as **Secure connection ready**, **Renews on** a date, or **Expires soon** (amber, ten days before the end). Library looks daily, retries after 1 hour, 6 hours and 24 hours, and keeps the old certificate until it runs out. If it does run out the card says "Not reachable: certificate expired" and home use is untouched.
