@@ -259,6 +259,12 @@
       "section": "Set up and manage"
     },
     {
+      "source": "guides/signing-in-with-tuvima-id.md",
+      "slug": "guides/signing-in-with-tuvima-id",
+      "group": "Guides",
+      "section": "Set up and manage"
+    },
+    {
       "source": "guides/operations-and-recovery.md",
       "slug": "guides/operations-and-recovery",
       "group": "Guides",

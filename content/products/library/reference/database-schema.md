@@ -1301,7 +1301,7 @@ Which Tuvima ID server record this installation is linked to. Added by upgrade s
 
 ### tuvima_id_sync
 
-What this server has learned from Tuvima ID since linking. Added by upgrade step `0105_tuvima_id_changes_and_plan`. At most one row (`id` is always 1); it goes with the `tuvima_id_link` row, so an unlink or a fresh link starts clean.
+What this server has learned from Tuvima ID since linking. Added by upgrade step `0106_tuvima_id_changes_and_plan`. At most one row (`id` is always 1); it goes with the `tuvima_id_link` row, so an unlink or a fresh link starts clean.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -1318,7 +1318,7 @@ All times are ISO 8601 UTC.
 
 ### tuvima_id_person_state
 
-What Library knows about one person's Tuvima ID sign-in beyond the sign-in itself. Added by upgrade step `0105_tuvima_id_changes_and_plan`. A row goes when its external login goes.
+What Library knows about one person's Tuvima ID sign-in beyond the sign-in itself. Added by upgrade step `0106_tuvima_id_changes_and_plan`. A row goes when its external login goes.
 
 | Column | Type | Meaning |
 |---|---|---|

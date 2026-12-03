@@ -384,6 +384,18 @@ Tuvima Cloud backup settings. Reloaded when the file changes. Every key is optio
 
 ---
 
+## config/tuvima-id.json
+
+Where this Library finds Tuvima ID (Early Access). Edit and save: no rebuild or restart is needed. With an empty `issuer_url` the feature is off: **Settings > Security > Tuvima ID** says **Coming soon** and the Engine sends nothing to Tuvima. A missing or unusable file counts as empty. See [Sign in to your server with Tuvima ID](../guides/signing-in-with-tuvima-id.md).
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `issuer_url` | string | `""` (off) | The Tuvima ID address exactly as Tuvima ID publishes it: `https`, ending with a slash, with no sign-in details, query or fragment. `http` is accepted only to this computer, for testing. An address that is not usable is treated as empty. |
+| `client_id` | string | `"tuvima-library"` | The id Library is registered under on Tuvima Developers. This is the app's id, not an individual server's. Tuvima ID is on only while both this and `issuer_url` are set. |
+| `show_owner_name` | bool | `true` | Whether Tuvima ID's sign-in screens may name this server's owner ("Owner: name"). |
+
+---
+
 ## config/maintenance.json
 
 Scheduled maintenance task configuration.
