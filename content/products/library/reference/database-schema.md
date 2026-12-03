@@ -1299,6 +1299,33 @@ Which Tuvima ID server record this installation is linked to. Added by upgrade s
 
 ## Operations
 
+### tuvima_id_sync
+
+What this server has learned from Tuvima ID since linking. Added by upgrade step `0105_tuvima_id_changes_and_plan`. At most one row (`id` is always 1); it goes with the `tuvima_id_link` row, so an unlink or a fresh link starts clean.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `id` | INTEGER | Always 1. Primary key; follows `tuvima_id_link`. |
+| `changes_cursor`, `changes_checked_at` | TEXT | Where this server is in Tuvima ID's changes feed, and when it last looked. |
+| `suspended_reason`, `suspended_at` | TEXT | Set while Tuvima has suspended this server; the text is meant for the owner. |
+| `plan_proof_keys`, `plan_proof_keys_fetched_at` | TEXT | The last key list Tuvima ID published for plan proofs, kept so the stored proof can be checked again offline. |
+| `plan_checked_at` | TEXT | When a plan proof last passed every check. |
+| `plan_refresh_requested` | INTEGER | 1 after a plan change was announced, until a new proof passes. |
+| `plan_proof_rejected_at` | TEXT | Set when a fetched proof failed a check; the plan reads as unknown until a good proof arrives. |
+| `latest_time_seen_at` | TEXT | The latest moment this server has ever seen. It only moves forward, so setting the computer's clock back cannot revive an ended plan. |
+
+All times are ISO 8601 UTC.
+
+### tuvima_id_person_state
+
+What Library knows about one person's Tuvima ID sign-in beyond the sign-in itself. Added by upgrade step `0105_tuvima_id_changes_and_plan`. A row goes when its external login goes.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `external_login_id` | BLOB | The external login this belongs to. Primary key. |
+| `email_check_needed_at` | TEXT | Set when Tuvima ID said the person's verified email changed, so the email link is not trusted until checked again. |
+| `lapse_notice_shown_at` | TEXT | Set once the person has been told the plan is ending or paused and offered a local password. |
+
 ### data_store_upgrades
 
 One row per upgrade step the data store has had (see [Changing the data store](../develop/changing-the-data-store.md)). The Engine reads it at every start to decide which steps still need to run, and refuses to start when the rows no longer match the steps it knows. The Settings "Data store version" line reads the highest row.
