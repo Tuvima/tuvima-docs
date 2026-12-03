@@ -114,7 +114,7 @@ A run looks at every waiting row once, in batches of 200, however many there are
 
 See "What a backup file holds" above. The restore screens come in the next step.
 
-## Configuration tables (83)
+## Configuration tables (84)
 
 | Table | Why | Points at the catalogue | Left out | Only rows where |
 |---|---|---|---|---|
@@ -196,6 +196,7 @@ See "What a backup file holds" above. The restore screens come in the next step.
 | `backup_restores` | Which backups were restored and when, with counts of what was put back and what is still waiting. | none | none | all rows |
 | `bookmark_definitive_sets` | Which titles have a definitive set of Everyone's bookmarks an administrator made (the bookmarks themselves are the shared ones in each person's bookmark list). | `work_id` (work) | `made_by` | all rows |
 | `waiting_personal_state` | State from a restored backup that is still waiting for its title, kept with the time it started waiting, so a backup taken before it attaches does not lose it or restart its waiting period. | none | none | all rows |
+| `kept_fixes` | Fixes a person made to how a file was matched (a locked or rejected match, a locked Series placement, which episodes a file covers, an edition moved to another title), each tied to the file's fingerprint and naming its target by Wikidata or other ID, never by row. Written to the backup as its own entry (`data/fixes.json`), not as a table file. | none | none | all rows |
 | `live_tv_sources` | Live TV sources (network tuners and IPTV providers): name, streams at once and refresh schedule. The provider's playlist and guide addresses are not rows; they are in the encrypted keys store. | none | none | all rows |
 | `live_tv_source_groups` | Which groups of an IPTV playlist a person ticked. | none | none | all rows |
 | `live_tv_channels` | The Live TV channel list with a person's own names, order and hidden choices. The machine-encrypted stream addresses are left out, and the next refresh fills them again. | none | `stream_url_protected` | all rows |
