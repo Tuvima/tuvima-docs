@@ -130,6 +130,8 @@ See "What a backup file holds" above. The restore screens come in the next step.
 | `profile_feature_grants` | Which features a profile may use. | none | none | all rows |
 | `profile_watch_together_settings` | Whether a profile allows Watch Together invites, and whether a parent lets a Kid's profile join. | none | none | all rows |
 | `tuvima_id_link` | Which Tuvima ID server record this installation is linked to, with its random installation id and the last plan proof. The server's private key is not a column: it lives in the encrypted keys store and travels only in the sealed keys bundle (Include keys with a PIN), so a restore without it says the server needs to be linked again. | none | none | all rows |
+| `tuvima_id_sync` | What this server has learned from Tuvima ID since linking: its place in the changes feed, a suspension notice, the plan proof key list and when a plan proof last passed its checks. A restore without the server key says the server needs to be linked again, and linking again starts this clean. | none | none | all rows |
+| `tuvima_id_person_state` | Per Tuvima ID sign-in: whether its email link needs checking again and whether the person was told once that the plan is ending, so neither returns after a restore. | none | none | all rows |
 | `profile_library_hidden` | Which libraries an administrator hid from a profile. | none | none | all rows |
 | `library_profile_grants` | Which profiles can see a Selected-profiles library. | none | none | all rows |
 | `household_library_hidden` | Which libraries a household may use at all. | none | none | all rows |
