@@ -15,7 +15,7 @@ Library has one rule for away-from-home access, and it is the same on every rout
 
 This page explains the rule, how Library decides what counts as "outside", what the **Passwords** step shows you, and what to do about each profile.
 
-> **Exception: your Tuvima address.** While the secure connection and your Tuvima address are in use, a visit from outside signs in with Tuvima ID only. A local password or passkey is not accepted on that address, so there is nothing to guess from the internet. See [Open the door](open-the-door.md). The password rule on this page still applies to your own tunnel, proxy or Tailscale route.
+> **Exception: your Tuvima address.** While the secure connection and your Tuvima address are in use and your server is linked to Tuvima ID, a visit from outside signs in with Tuvima ID only. A local password or passkey is not accepted on that address, so there is nothing to guess from the internet. See [Open the door](open-the-door.md). The password rule on this page still applies to your own port, tunnel, proxy or Tailscale route, and to a server that is not linked.
 
 ## Why the rule exists
 

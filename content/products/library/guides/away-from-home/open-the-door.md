@@ -34,7 +34,7 @@ Once the secure connection answers, Library asks Tuvima ID for your server's add
 | Certificate | Wait for the certificate to finish, or restart Library if it asks you to. |
 | Shared address | Use Tailscale or a tunnel instead. |
 
-**Away from home, you sign in with Tuvima ID.** While your Tuvima address is in use, a visit from outside signs in with Tuvima ID only. There is no password to guess from the internet, and a local password or passkey is not accepted on that address. At home and on this computer nothing changes: your passwords, passkeys and no-password profiles work as before. If your server is not linked to Tuvima ID, or your plan has lapsed, away access stops and home use carries on. Your own tunnel, proxy or Tailscale route is separate and keeps the password rule below.
+**Away from home, you sign in with Tuvima ID.** While your Tuvima address is in use and your server is linked to Tuvima ID, a visit from outside signs in with Tuvima ID only. There is no password to guess from the internet, and a local password or passkey is not accepted on that address. At home and on this computer nothing changes: your passwords, passkeys and no-password profiles work as before. If you open your own port, or use your own tunnel, proxy or Tailscale, or your server is not linked to Tuvima ID, each person signs in with a sign-in name and a password or passkey instead, with the sign-in limiter on.
 
 Tuvima only helps your friends find your server. It sees when your server is online and the result of the outside check, never what is in your Library, and it never carries video. Roku and similar apps use the plain address only when the check says **Reachable from anywhere**.
 
