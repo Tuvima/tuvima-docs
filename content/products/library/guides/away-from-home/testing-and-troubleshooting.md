@@ -313,7 +313,7 @@ Key: `profiles_without_password`
 
 **The next step.** For each profile that should work away from home, press **Set a password**. Leave the others, such as a shared TV profile, as home only. See [Passwords and who can sign in from outside](passwords-and-outside-sign-in.md).
 
-**If that fails.** If the password dialog asks for an email, the profile has no sign-in address yet. Away-from-home sign-ins need one. Add it in **Settings → Users & Households**. See [Account security](../account-security.md).
+**If that fails.** A profile needs a sign-in (a sign-in name plus a password or passkey) to be used away from home. If the profile has none, add one in **Settings → Users & Households → Users → Add a sign-in**. See [Account security](../account-security.md).
 
 <a id="admin_without_password"></a>
 
@@ -325,9 +325,9 @@ Key: `admin_without_password`
 
 **Why it happens.** You started with **Use Tuvima on this computer**, or the account was made without a password. An administrator with no password could not sign in from outside, so you could not manage Library once away.
 
-**The next step.** Press **Set a password** on the administrator's row (or go to **Settings → Security & Devices → Password**), enter an email if asked, and choose a password of at least 12 characters. Save the recovery codes. Return and press **Check again**.
+**The next step.** Press **Set a password** on the administrator's row (or go to **Settings → Security & Devices → Password**), and choose a password of at least 12 characters. Save the recovery codes. Return and press **Check again**.
 
-**If that fails.** If the dialog refuses the password, it is probably too short. If it says the profile belongs to someone else, sign in as the administrator you mean to use. If you are locked out, see [Account security](../account-security.md).
+**If that fails.** If the dialog refuses the password, it is probably too short. If it says the profile belongs to someone else, sign in as the administrator you mean to use. If you are locked out, see [Recover a lost password](../account-security.md#recover-a-lost-password), which includes the server reset command.
 
 ## Still stuck
 

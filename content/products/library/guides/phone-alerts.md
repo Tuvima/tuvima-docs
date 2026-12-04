@@ -33,7 +33,7 @@ You can add several of the same kind, such as two Discord channels or two ntfy t
 
 ## Email
 
-Email needs a mail server, which is also what password reset by email uses. Under **Mail server**, pick Gmail, Outlook, iCloud, Fastmail or Other. The form fills in the server, port and security. Type your username and an **app password** (Gmail and iCloud need one: a password made just for apps, not your normal one). The password is written once, stored encrypted and never shown again. **Send test to me** sends a message to your own address, and **Save** turns on after one test succeeds.
+Email needs a mail server. It is used for alerts only; sign-in never uses email. Under **Mail server**, pick Gmail, Outlook, iCloud, Fastmail or Other. The form fills in the server, port and security. Type your username and an **app password** (Gmail and iCloud need one: a password made just for apps, not your normal one). The password is written once, stored encrypted and never shown again. **Send test to me** sends a message to the form's own from-address (Library does not know anyone's email address), and **Save** turns on after one test succeeds.
 
 ## Choose what goes where
 

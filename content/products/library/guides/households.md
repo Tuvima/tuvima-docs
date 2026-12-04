@@ -27,11 +27,19 @@ Adult profiles should have a PIN if others can reach the household's sign-in. Tu
 
 ## Someone's sign-in
 
-A sign-in (an email with a password, a passkey or two-step codes) is only a way in to a person's profile; the person, their access and their roles live in the profile. A profile can have one sign-in, or none: a person without one is opened by signing in as someone else in the household and switching to them.
+A sign-in (a sign-in name with a password, a passkey or two-step codes; never an email address) is only a way in to a person's profile; the person, their access and their roles live in the profile. A profile can have one sign-in, or none: a person without one is opened by signing in as someone else in the household and switching to them.
 
-Only the server administrator adds, changes and removes sign-ins, in **Settings → Users & Households**. A person's **Sign-in** row on their profile page shows their email (or *No sign-in*) and, for a server administrator, links there. Changing a sign-in's email keeps the profile and everything in it. Deleting a sign-in keeps the profile too; a new sign-in can be attached to it later.
+Only the server administrator adds, changes and removes sign-ins, in **Settings → Users & Households**. A person's **Sign-in** row on their profile page shows their sign-in name (or *No sign-in*) and, for a server administrator, links there. Changing a sign-in's name keeps the profile and everything in it. Deleting a sign-in keeps the profile too; a new sign-in can be attached to it later.
 
 Signing in opens the person's own profile, and from there they can switch to any other profile of their household (a profile with a PIN asks for it), never into another household.
+
+## Home, away and Tuvima ID
+
+- **At home** the profile picker shows the household's profiles. A profile with a PIN asks for it; a profile with no password and no PIN just opens. Nothing changes if the internet is down.
+- **Away with a Tuvima ID.** One Tuvima ID covers a whole household, like a streaming account. After signing in with it, the household's own profile choice ("Who's watching?") appears, never another household's. The same rules apply as at home: a Kid's profile keeps its limits, a profile's PIN is asked before anyone switches into it, and an administrator profile always asks for its PIN or password when you are outside the home. See [Sign in to your server with Tuvima ID](signing-in-with-tuvima-id.md).
+- **Away on your own address** (your own port, reverse proxy or Tailscale, with no Tuvima ID) each person signs in with their own sign-in name and a password or passkey. A profile with no password is never offered from outside. See [Passwords and who can sign in from outside](away-from-home/passwords-and-outside-sign-in.md).
+
+Use a Kid's profile for children: it never has administrator access, cannot link a Tuvima ID, and sees only what the household's Kids levels allow. Give adult profiles a PIN if other people share the household's sign-in; because one Tuvima ID can open every profile in a household, the PIN is the only barrier between profiles, exactly as it is at home.
 
 ## Change what someone can open
 
@@ -91,7 +99,7 @@ They cannot change another household or a server administrator's profile, and on
 
 ## Adding a second household
 
-With one household the Library can be used without passwords. Before you add another household, set an email and password (or a passkey) for your own sign-in: **Settings → Users & Households → Households → Add household** tells you so and has a **Set an email and password** button that opens Security.
+With one household the Library can be used without passwords. Before you add another household, set a password (or a passkey) for your own sign-in: **Settings → Users & Households → Households → Add household** tells you so and has a button that opens Security.
 
 ## Next steps
 

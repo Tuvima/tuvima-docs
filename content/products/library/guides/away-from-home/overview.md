@@ -29,6 +29,13 @@ Library walks an administrator through five steps. Each guide in this set matche
 
 If you already run a proxy or a tunnel, the start page has an **I already have a proxy or tunnel** link. It opens the address and proxy fields directly and skips the walk-through.
 
+## How people sign in from outside
+
+- **With a Tuvima ID.** One Tuvima ID covers a whole household, like a streaming account. After it signs in, the household's own profile choice appears; Kids and PIN rules apply as at home, and administrator profiles ask for their PIN or password when you are outside. See [Sign in to your server with Tuvima ID](../signing-in-with-tuvima-id.md).
+- **Without one (your own port, reverse proxy or Tailscale).** Each profile has a sign-in name and a password or passkey. The sign-in limiter is always on, and no profile with neither is ever offered. Use an HTTPS address and strong passwords. See [Passwords and who can sign in from outside](passwords-and-outside-sign-in.md).
+
+Everything works without a Tuvima ID except Watch Together. Library never uses email to sign anyone in or to reset a password; a forgotten password is fixed with a recovery code, an administrator's **Reset password**, or, for a locked-out administrator, the server reset command (see [Recover a lost password](../account-security.md#recover-a-lost-password)).
+
 ## What stays the same at home
 
 Nothing in these guides changes how Library works on your home network. Home needs no password, no certificate and no tool. The old "Remote access is off" notice is gone because home working is the normal state, not a fault. Turning outside access off never affects home.

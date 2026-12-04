@@ -70,7 +70,7 @@ After turning access off, decide what to do with what was set up for it.
 | Browsers still signed in | The same page lists **Signed-in browsers**, each with **Sign out**. |
 | Friends you invited | In **Settings → Users & Households → Users**, use **Delete sign-in** for anyone who should not come back. |
 | Unused invitations | They end after 7 days by default. Delete the sign-in they belong to if you want them gone sooner. |
-| The saved public address | `remote.public_hostname` in `config/network.json` still holds your address. Passkeys and reset links are built from it. Clear it if you will not use the address again. |
+| The saved public address | `remote.public_hostname` in `config/network.json` still holds your address. Passkeys and invitation links are built from it. Clear it if you will not use the address again. |
 | Passwords you added | Keep them. Passwords do not hurt at home and protect you if you set up again. |
 
 ## Turning it back on

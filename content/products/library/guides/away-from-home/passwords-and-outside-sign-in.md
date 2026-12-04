@@ -27,6 +27,15 @@ A route to outside changes that. An address on the internet can be opened by any
 
 Passwords on the way are protected by HTTPS; see [HTTPS and certificates](https-and-certificates.md).
 
+## Two ways to sign in away from home
+
+Library never uses an email address to sign anyone in. Away from home there are two routes:
+
+- **With a Tuvima ID.** One Tuvima ID covers a whole household, like a streaming account. After signing in with it, the household's profile choice appears, never another household's. Kids and PIN rules apply as at home, and an administrator profile asks for its PIN or password when you are outside. See [Sign in to your server with Tuvima ID](../signing-in-with-tuvima-id.md).
+- **On an address you opened yourself** (your own port, a reverse proxy or Tailscale), with no Tuvima ID. Each profile has its own **sign-in name** (a plain name, not an email address) and a password or passkey. No profile with neither is ever offered. The sign-in limiter is always on for this route (see below).
+
+Everything works without a Tuvima ID. Only Watch Together needs one.
+
 ## How Library decides what counts as outside
 
 Library does not trust anything a visitor says about themselves. It looks at the connection itself: the address the connection came from and the port it arrived on. It never reads a header or a flag that a browser could send, and it never decides by a web address in the page.
@@ -57,11 +66,11 @@ In the guided flow, step 3 is **Passwords**. It reads the sentence "Away from ho
 
 | What you see | What it means | What you can do |
 |---|---|---|
-| Password set, reachable away from home | The profile has a password or passkey and an email to sign in with. | Nothing. |
+| Password set, reachable away from home | The profile has a password or passkey and a sign-in name to sign in with. | Nothing. |
 | No password, home only | The profile works at home, and an outside sign-in is refused. | **Set a password**, or leave it as home only. |
 | No password, home only (for example a living-room TV profile) | Same. A shared TV profile often should stay this way. | **Keep home only**. |
 
-Choosing **Set a password** opens the same dialog used elsewhere in Library, in **Settings → Security & Devices** and **Users & Households**. A sign-in that works away from home needs an email address, and the dialog asks for it when the profile has none. See [Account security](../account-security.md).
+Choosing **Set a password** opens the same dialog used elsewhere in Library, in **Settings → Security & Devices** and **Users & Households**. A sign-in that works away from home is a sign-in name plus a password or passkey; no email address is asked for. See [Account security](../account-security.md).
 
 Nothing is forced on anyone except the administrator below. Profiles you leave alone simply stay home only.
 
@@ -77,7 +86,16 @@ If you began with **Use Tuvima on this computer** (no password, name only), secu
 - The attempt shows in **Recent sign-ins from outside** on the Test step, marked as blocked and why, for example "blocked, no password".
 - Nothing about the profile changes.
 
-Repeated wrong passwords from anywhere slow down and lock a sign-in, as they always do. Five failures lock the credential for 15 minutes.
+## The sign-in limiter
+
+The sign-in limiter is always on, with no switch to turn it off:
+
+- From outside, **five** sign-in tries a minute from one address (an IPv6 visitor counts as one address per /64 block); all outside visitors together are capped at 120 a minute so home sign-ins always keep a share. Home and this-computer addresses get ten a minute. Past the limit the sign-in page says "Too many tries. Wait a few minutes." and the tries never reach the Engine.
+- A sign-in name that does not exist is treated exactly like one that does: same words, same pause after the same wrong tries, so a stranger cannot tell which names are real.
+- Five wrong passwords for one sign-in name also lock that credential for 15 minutes, wherever the tries came from. An administrator's **Reset password** or the [server reset command](../account-security.md#the-server-reset-command) lifts it.
+- A visitor whose address Library cannot read, or who arrives through a reverse proxy pointed at the main port (so every visitor looks like the proxy), is refused with a plain message instead of being counted together with strangers. Point the proxy at the proxy port; see [Reverse proxy](nginx.md).
+
+The limiter slows guessing; it is not a substitute for strong passwords. Use an HTTPS address and give everyone who signs in from outside a long, strong password (a few random words works well). Library's setup steps say the same.
 
 ## Passkeys
 
@@ -85,7 +103,7 @@ A passkey is a sign-in that lives on your phone or computer, unlocked with your 
 
 ## Guests
 
-A person you invite from outside always chooses a password or a passkey as part of accepting. There is no no-password guest. See [Invite friends](invite-friends.md).
+A person you invite from outside always chooses a password or a passkey as part of accepting; their sign-in name is the one you gave them (or their profile's name). There is no no-password guest. See [Invite friends](invite-friends.md).
 
 ## Troubleshooting
 

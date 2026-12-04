@@ -17,18 +17,18 @@ Commands below use the container name `tuvima-library`. A NAS manager provides e
 
 Open the Dashboard's `/setup` page from any device on your home network; no code is needed. Finish it before you open any router port. Afterward, setup requires administrator authentication.
 
-Save the recovery codes outside the server. If you lose password and recovery access, use the elevated host command:
+Save the recovery codes outside the server. If you lose the password, the recovery codes and any passkey, and no other administrator can reset you, use the server reset command with your sign-in name. Tuvima never sends a reset email.
 
 ```bash
-docker exec -it --user 0 tuvima-library /app/admin/tuvima-admin auth reset-password --email administrator@example.com
+docker exec -it --user 0 tuvima-library /app/admin/tuvima-admin auth reset-password --name "Your sign-in name"
 ```
 
-Enter the new password at its interactive prompt. Recovery revokes sessions and rotates recovery codes. It is not callable through the Dashboard or Engine HTTP connection. See [account recovery](account-security.md) for source and host commands.
+On a host install, run `tuvima-admin auth reset-password --name "Your sign-in name"` in an elevated terminal (Windows) or as root (Linux or macOS). Enter the new password at its interactive prompt. Recovery signs the administrator out everywhere, lifts any sign-in lockout and rotates recovery codes. It is not callable through the Dashboard or Engine HTTP connection. See [account recovery](account-security.md#recover-a-lost-password) for the details.
 
 If someone loses their authenticator app and their recovery codes, turn their two-step codes off from the host:
 
 ```bash
-docker exec -it --user 0 tuvima-library /app/admin/tuvima-admin auth reset-two-step --email someone@example.com
+docker exec -it --user 0 tuvima-library /app/admin/tuvima-admin auth reset-two-step --name "Their sign-in name"
 ```
 
 They can turn two-step codes back on from Account > Security. The reset is recorded in the audit log.
