@@ -156,6 +156,8 @@ Before the first administrator exists, `tuvima-admin setup code` prints an eight
 
 Library can send administrators alerts by email through a mail server you set up under **Settings → General → Notifications** (see [Phone and email alerts](phone-alerts.md)). That is all the mail server does. Sign-in, invitations and password recovery never use it, and no sign-in asks for an email address.
 
+The mail server form has an explicit **Send alerts to** address: the one inbox that receives the emailed alerts (a backup failed, a needed tool is missing, a plugin is broken, the disk is low). Email counts as set up only when that address is filled in, and **Send test to me** sends to it. Security alerts, such as a new device signing in or several failed sign-ins, are never emailed; they stay in the Dashboard inbox and any phone or chat channel you route them to, and Settings shows a dash for them in the Email column.
+
 ## Next steps
 
 - [Connect an external sign-in provider](external-authentication.md).

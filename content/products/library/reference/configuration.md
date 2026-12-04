@@ -75,6 +75,18 @@ Core Engine settings. Most changes are read at startup. Ingestion sources and de
 | `plugin_catalog.enabled` | bool | `true` | The plugin directory switch (Settings > Plugins > Available plugins). When `false` the Engine makes no request to GitHub and shows the saved copy, if there is one. |
 | `plugin_catalog.approved_plugins_url` | string | GitHub raw URL | HTTPS GitHub URL for the plugin directory list ([format](plugin-catalog.md)). The Engine accepts `raw.githubusercontent.com` or `github.com` sources only. |
 
+**Mail server for alerts (`auth.password_reset`).** The section name is historical: it holds the one mail server Library sends alert email through, saved from **Settings > General > Notifications** (the password is kept encrypted in the config folder's key file, not in `core.json`). Sign-in and password recovery never use it.
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `auth.password_reset.smtp_host` | string | `""` | The mail server's host name. |
+| `auth.password_reset.smtp_port` | int | `587` | The mail server's port. |
+| `auth.password_reset.use_start_tls` | bool | `true` | Whether the connection is encrypted. |
+| `auth.password_reset.username` | string | `""` | The mail account's user name. |
+| `auth.password_reset.from_address` | string | `""` | The address alerts are sent from. |
+| `auth.password_reset.from_name` | string | `"Library"` | The name alerts are sent from. |
+| `auth.password_reset.alerts_to_address` | string | `""` | The one address emailed alerts (backup failed, tool missing, plugin broken, disk low) are sent to. Email counts as set up only when this is filled in. Security alerts are never emailed. |
+
 **Server data location and the `{TuvimaData}` placeholder.** The shipped `config/core.json` and `config/libraries.json` contain no absolute paths. A path that starts with `{TuvimaData}` is replaced when the file is loaded by the server's data location: the `TUVIMA_DATA_DIR` environment variable if set, otherwise `%LOCALAPPDATA%\Tuvima\data` on Windows and `~/.local/share/tuvima` on Linux and macOS. Tuvima's own library folder (storage location id `media`, which also holds the View personal space) is created there automatically the first time the server runs. It is never shown in a folder picker or asked about in setup; if it cannot be created or written, the silent server check in setup fails with one message naming the folder and the fix. The Docker image ships its own `docker/config` files that use `/library`, so containers are unchanged. No import folder is shipped: the `incoming` storage location does not exist until someone sets one in Libraries. The developer real-media harness writes its own paths into `real-media-harness.json` and the configuration it prepares; it does not rely on shipped paths.
 
 **Backward compatibility:** `language` accepts both legacy string form (`"language": "en"`) and the new object form. The deserializer handles both.

@@ -736,11 +736,11 @@ The System > Logs page (`/settings/system/logs`) reads these. Logs can name file
 | POST | `/notifications/read` | Marks the given `ids` read, or every unread message when `ids` is empty. `204` | Effective administrator |
 | GET | `/notifications/settings` | Each event with the `channels` it goes to, each channel with its `state` (`healthy`, `needs_attention`, `off`) and a plain `state_label`, `quiet_hours`, and `include_details` | Effective administrator |
 | PUT | `/notifications/settings` | Changes routes (event id to channel ids; events left out keep theirs), quiet hours (`HH:mm` times) `include_details`, a per-channel `channel_details` switch or the `daily_summary` (`enabled`, `time` as `HH:mm`). `400` for an unknown event or channel or a bad time | Effective administrator |
-| POST | `/notifications/channels/{channelId}/test` | Sends a test message through that channel (the email channel sends to the mail server's own from-address); a working test turns a switched-off channel back on | Effective administrator |
+| POST | `/notifications/channels/{channelId}/test` | Sends a test message through that channel (the email channel sends to the mail server's `alerts_to_address`); a working test turns a switched-off channel back on | Effective administrator |
 | POST | `/notifications/channels/{channelId}/enable` | Turns a channel that switched itself off back on. `204` | Effective administrator |
-| GET | `/notifications/mail-server` | The mail server (`host`, `port`, `encrypted`, `username`, `from_address`, `from_name`, `configured`, `has_password`; never the password) | Effective administrator |
-| PUT | `/notifications/mail-server` | Saves the mail server. A `null` `password` keeps the saved one | Effective administrator |
-| POST | `/notifications/mail-server/test` | Sends a test message to the form's own from-address without saving | Effective administrator |
+| GET | `/notifications/mail-server` | The mail server (`host`, `port`, `encrypted`, `username`, `from_address`, `from_name`, `alerts_to_address`, `configured`, `has_password`; never the password). `configured` is true only when `alerts_to_address` is filled in | Effective administrator |
+| PUT | `/notifications/mail-server` | Saves the mail server, including `alerts_to_address` (the one address emailed alerts go to; security alerts are never emailed). A `null` `password` keeps the saved one | Effective administrator |
+| POST | `/notifications/mail-server/test` | Sends a test message to the form's `alerts_to_address` without saving | Effective administrator |
 | GET | `/notifications/channel-types` | The kinds of channel that can be added, each with its fields, a help sentence, its cost and a `what_leaves` line | Effective administrator |
 | GET | `/notifications/channels/{channelId}` | One added channel with its saved values; secrets come back only as the names of the fields that are set | Effective administrator |
 | POST | `/notifications/channels` | Adds a channel (`type`, `name`, `values`). `400` with a plain reason for a bad value | Effective administrator |

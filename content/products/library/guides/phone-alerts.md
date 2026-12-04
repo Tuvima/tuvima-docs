@@ -9,7 +9,7 @@ status: current
 
 # Get alerts on your phone
 
-Library can tell you when something needs you: a backup failed, a drive filled up, a drive went offline, a new device signed in. The Dashboard inbox always works. This page is for also sending those alerts to your phone, your email or a chat channel you already use. Allow about two minutes per channel. Only administrators can set this up, and only administrators are told.
+Library can tell you when something needs you: a backup failed, a drive filled up, a drive went offline, a plugin broke. The Dashboard inbox always works. This page is for also sending those alerts to your phone, your email or a chat channel you already use. Allow about two minutes per channel. Only administrators can set this up, and only administrators are told.
 
 Open **Settings > General > Notifications**.
 
@@ -33,7 +33,9 @@ You can add several of the same kind, such as two Discord channels or two ntfy t
 
 ## Email
 
-Email needs a mail server. It is used for alerts only; sign-in never uses email. Under **Mail server**, pick Gmail, Outlook, iCloud, Fastmail or Other. The form fills in the server, port and security. Type your username and an **app password** (Gmail and iCloud need one: a password made just for apps, not your normal one). The password is written once, stored encrypted and never shown again. **Send test to me** sends a message to the form's own from-address (Library does not know anyone's email address), and **Save** turns on after one test succeeds.
+Email needs a mail server. It is used for alerts only; sign-in and password recovery never use email. Under **Mail server**, pick Gmail, Outlook, iCloud, Fastmail or Other. The form fills in the server, port and security. Type your username and an **app password** (Gmail and iCloud need one: a password made just for apps, not your normal one). The password is written once, stored encrypted and never shown again. Then type the address in **Send alerts to**: the inbox that should receive the emailed alerts. Library holds no one's email address, so email counts as set up only when this address is filled in. **Send test to me** sends a message to that address, and **Save** turns on after one test succeeds.
+
+Email carries only the operational notices: a backup failed, a needed tool is missing, a plugin is broken, or the disk is low. Security alerts are never emailed. In the **What goes where** table, a kind of alert that cannot be emailed shows a dash in the Email column instead of a tick box.
 
 ## Choose what goes where
 
@@ -45,8 +47,8 @@ The alerts you can choose from:
 - A plugin is broken or has an update
 - The disk is low, ingestion finished, or items are waiting in Needs Review
 - Someone was invited, or a deleted item is about to leave the recycle bin for good
-- **A new device signed in**
-- **Several sign-ins failed in a row** (five in ten minutes for the same address)
+- **A new device signed in** (never emailed)
+- **Several sign-ins failed in a row** (five in ten minutes for the same address; never emailed)
 - **A library drive went offline**
 - **A Library update is available**
 - **Video preparing keeps failing** (three in a row)
