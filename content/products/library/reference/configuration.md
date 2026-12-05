@@ -40,7 +40,7 @@ Desired network state. Only the fields about which host names the Dashboard answ
 | `remote.https_port` | int or null | `null` (29443) | The port of the built-in secure connection and the router door. Must differ from `local.port` and `remote.proxy_port`. |
 | `remote.trusted_proxies` | string[] | `[]` | Exact addresses of reverse proxies Library believes. `X-Forwarded-*` headers are honoured only from these (and loopback) on the proxy port. A connection straight from one of them on the main port counts as a visitor from outside. Restart the Dashboard after changing it. **Fix it for me** in the Remote access flow adds an address here. |
 | `remote.trusted_proxy_networks` | string[] | `[]` | The same, as ranges (CIDR), for example the network a Docker proxy container sits on. Keep ranges as narrow as the proxy's own network. |
-| `remote.public_hostname` | string or null | `null` | The one public address of this server, for example `https://tuvima.example.com`. It must be an `https` address with no path, query or fragment (plain `http` is accepted only for `localhost`). Passkeys, linked sign-in and password-reset emails are built from it, and **Test remote access** checks it. This is the only public-address setting; the older email-settings copy is gone. |
+| `remote.public_hostname` | string or null | `null` | The one public address of this server, for example `https://tuvima.example.com`. It must be an `https` address with no path, query or fragment (plain `http` is accepted only for `localhost`). Passkeys, invitation links and linked sign-in are built from it, and **Test remote access** checks it. This is the only public-address setting; the older email-settings copy is gone. |
 | `native_app_access.allow_browser_apps` | bool | `false` | Lets packaged TV web apps (Tizen, webOS: page origin `null`, `file:`, `app:`, `tizen:` or `webos:`) call the app door cross-origin. Phone and tablet apps need no setting: the app door is always open. Leave this off unless you use a TV web app: it also lets any website read the pairing surface (a person must still approve the code on `/pair`). Settings > Network & Remote Access > Home network > Reach from other devices > TV apps > Allow Samsung and LG TV apps now owns this value: a save from Settings sets it from the switch, and resetting network settings turns it off. See the note below the table. |
 
 `local.allowed_hostnames`, `remote.proxy_port`, `auth.trusted_local_networks` and the trusted proxy lists are read at startup: restart the Dashboard after changing them.
@@ -74,6 +74,18 @@ Core Engine settings. Most changes are read at startup. Ingestion sources and de
 | `time_format` | string | `"system"` | Time display format. `"system"` uses the OS locale. |
 | `plugin_catalog.enabled` | bool | `true` | The plugin directory switch (Settings > Plugins > Available plugins). When `false` the Engine makes no request to GitHub and shows the saved copy, if there is one. |
 | `plugin_catalog.approved_plugins_url` | string | GitHub raw URL | HTTPS GitHub URL for the plugin directory list ([format](plugin-catalog.md)). The Engine accepts `raw.githubusercontent.com` or `github.com` sources only. |
+
+**Mail server for alerts (`auth.password_reset`).** The section name is historical: it holds the one mail server Library sends alert email through, saved from **Settings > General > Notifications** (the password is kept encrypted in the config folder's key file, not in `core.json`). Sign-in and password recovery never use it.
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `auth.password_reset.smtp_host` | string | `""` | The mail server's host name. |
+| `auth.password_reset.smtp_port` | int | `587` | The mail server's port. |
+| `auth.password_reset.use_start_tls` | bool | `true` | Whether the connection is encrypted. |
+| `auth.password_reset.username` | string | `""` | The mail account's user name. |
+| `auth.password_reset.from_address` | string | `""` | The address alerts are sent from. |
+| `auth.password_reset.from_name` | string | `"Library"` | The name alerts are sent from. |
+| `auth.password_reset.alerts_to_address` | string | `""` | The one address emailed alerts (backup failed, tool missing, plugin broken, disk low) are sent to. Email counts as set up only when this is filled in. Security alerts are never emailed. |
 
 **Server data location and the `{TuvimaData}` placeholder.** The shipped `config/core.json` and `config/libraries.json` contain no absolute paths. A path that starts with `{TuvimaData}` is replaced when the file is loaded by the server's data location: the `TUVIMA_DATA_DIR` environment variable if set, otherwise `%LOCALAPPDATA%\Tuvima\data` on Windows and `~/.local/share/tuvima` on Linux and macOS. Tuvima's own library folder (storage location id `media`, which also holds the View personal space) is created there automatically the first time the server runs. It is never shown in a folder picker or asked about in setup; if it cannot be created or written, the silent server check in setup fails with one message naming the folder and the fix. The Docker image ships its own `docker/config` files that use `/library`, so containers are unchanged. No import folder is shipped: the `incoming` storage location does not exist until someone sets one in Libraries. The developer real-media harness writes its own paths into `real-media-harness.json` and the configuration it prepares; it does not rely on shipped paths.
 

@@ -26,7 +26,7 @@ Inspect the database tables, columns, and relationships that back Tuvima Library
 
 SQLite database located at `.data/database/library.db` (path set in `config/core.json`).
 
-Latest storage epoch: **guid-blob-v13-profile-held-contract**. The data structure is built by numbered upgrade
+Latest storage epoch: **guid-blob-v14-sign-in-name**. The data structure is built by numbered upgrade
 steps in `src/MediaEngine.Storage/Schema/Upgrades/`. Each step runs once at startup and is recorded in
 `data_store_upgrades`; a fresh data store runs them all, starting with `0001_baseline.sql`, which creates
 the whole structure. Every table below is created by that baseline step unless its notes say a later step
@@ -44,7 +44,7 @@ in place. To change the structure, see [Changing the data store](../develop/chan
 
 Startup safety:
 
-- Current databases record `storage_metadata.storage_epoch = guid-blob-v13-profile-held-contract`.
+- Current databases record `storage_metadata.storage_epoch = guid-blob-v14-sign-in-name`.
 - `storage_metadata` also holds server-wide flags as `key`/`value` rows.
 - Older epochs, including the legacy TEXT-GUID database and every earlier `guid-blob-` epoch, are
   rejected on startup.
@@ -1110,13 +1110,13 @@ API keys for Engine authentication.
 
 ### accounts
 
-One row per person who signs in. A sign-in that works away from this computer has an email. The only account without one is a this-computer account made at setup (`this_computer_only = 1`); it gets an email when it is secured. There are no email-less "local-only" accounts. `email` and `normalized_email` allow NULL, and the baseline step creates `accounts` that way.
+One row per person who signs in. Every account has a sign-in name, a plain name (not an email address) that is unique ignoring case and spacing; email is no one's sign-in identity and no account holds one (upgrade step `0108_account_sign_in_name`, storage epoch `guid-blob-v14-sign-in-name`, spec sign-in-without-email). A this-computer account made at setup (`this_computer_only = 1`) has a sign-in name too, and gets a password or passkey when it is secured. There are no "local-only" accounts.
 
 | Column | Type | Notes |
 |---|---|---|
 | `id` | BLOB | GUID, primary key |
-| `email` | TEXT | Sign-in email as entered. Null only for a this-computer account that has not been secured yet. |
-| `normalized_email` | TEXT | Upper-cased form used for lookups. Unique; many rows may be null. |
+| `sign_in_name` | TEXT | The sign-in name as shown (folded to Unicode form NFKC, trimmed, runs of spaces made one, up to 64 characters, no invisible characters). Required. |
+| `normalized_sign_in_name` | TEXT | Upper-cased form used for lookups. Required and unique (`ux_accounts_normalized_sign_in_name`). |
 | `is_enabled` | INTEGER | 1 when the account can sign in |
 | `authorization_version` | INTEGER | Bumped whenever access changes, so open sessions re-check |
 | `created_at`, `updated_at` | TEXT | Timestamps |
@@ -1216,15 +1216,11 @@ Passkeys a person added under **Settings > Security & Devices**. `credential_id`
 
 ### account_external_logins
 
-Linked sign-ins: an account at an outside provider, linked under **Settings > Security & Devices > Extra protection > Sign in with another account**. `id`, `account_id`, `provider`, `issuer`, `subject` (unique together with `provider` and `issuer`), `email`, `display_name`, `linked_at` and `last_login_at`.
+Linked sign-ins: an account at an outside provider, linked under **Settings > Security & Devices > Extra protection > Sign in with another account**. `id`, `account_id`, `provider`, `issuer`, `subject` (unique together with `provider` and `issuer`), `email` (what the outside provider gave, kept with the link only; never a sign-in name), `display_name`, `linked_at` and `last_login_at`.
 
 ### password_recovery_codes
 
 The saved one-time recovery codes for an account, made under **Settings > Security & Devices > Extra protection > Recovery codes**. `id`, `account_id`, `code_hash` (unique per account), `created_at`, `expires_at` and `consumed_at`. Only a hash is stored, and each code works once.
-
-### password_reset_challenges
-
-Email password-reset links, used only when email recovery is set up. `id`, `account_id`, `token_hash` (unique), `created_at`, `expires_at` (30 minutes) and `consumed_at`. Only a hash is stored, and each link works once.
 
 ### account_invitations
 
@@ -1318,12 +1314,11 @@ All times are ISO 8601 UTC.
 
 ### tuvima_id_person_state
 
-What Library knows about one person's Tuvima ID sign-in beyond the sign-in itself. Added by upgrade step `0106_tuvima_id_changes_and_plan`. A row goes when its external login goes.
+What Library knows about one Tuvima ID sign-in beyond the sign-in itself. Added by upgrade step `0106_tuvima_id_changes_and_plan`; step `0110_remove_tuvima_id_email_check` dropped its `email_check_needed_at` column, because Library no longer compares emails with Tuvima ID. A Tuvima ID link belongs to a household: the repository allows one link per household, and the account that linked it is the profile it opens on. A row goes when its external login goes.
 
 | Column | Type | Meaning |
 |---|---|---|
 | `external_login_id` | BLOB | The external login this belongs to. Primary key. |
-| `email_check_needed_at` | TEXT | Set when Tuvima ID said the person's verified email changed, so the email link is not trusted until checked again. |
 | `lapse_notice_shown_at` | TEXT | Set once the person has been told the plan is ending or paused and offered a local password. |
 
 ### data_store_upgrades

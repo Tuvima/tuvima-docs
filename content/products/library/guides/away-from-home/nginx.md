@@ -111,7 +111,7 @@ sudo systemctl reload nginx
 | `proxy_pass http://127.0.0.1:5017;` | Sends everything to Library's proxy port on this computer. Use `http`, not `https`: the traffic between nginx and Library stays on one computer. | Aiming at port 5016 hides the real visitor, because the main port ignores forwarded headers. Library would then see every visitor as the proxy. |
 | `proxy_http_version 1.1` | Required for websockets and for keeping connections open. | Websocket connections fail. |
 | `X-Forwarded-For $remote_addr` | The visitor's real address. | Library cannot tell who is connecting, so sign-in rate limits and the recent outside sign-in list can be wrong. |
-| `X-Forwarded-Proto $scheme` | Tells Library the visitor used HTTPS. | Library may build links with `http`, and passkeys and reset links break. |
+| `X-Forwarded-Proto $scheme` | Tells Library the visitor used HTTPS. | Library may build links with `http`, and passkeys and invitation links break. |
 | `Host` and `X-Forwarded-Host` | The name the visitor typed. | Library may answer "This address isn't allowed" or build links to the wrong name. |
 | `Upgrade` and `Connection` | The two websocket headers, filled from the map. | Same as the map. |
 | `proxy_buffering off` | Streams video and audio to the viewer as it arrives. | nginx collects large replies first, so playback starts late and uses disk. |

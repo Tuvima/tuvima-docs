@@ -95,7 +95,7 @@ A name by itself serves plain http at best. The next step is a certificate, so t
 
 ## Save the address in Library
 
-Passkeys, invitation links and password-reset links are built from your public address, so save the address in Library: **Settings → Network & Remote Access → Remote access**, or `remote.public_hostname` in `config/network.json`. It must start with `https` and carry no path. The own-address flow saves it when you press **Save and check**.
+Passkeys and invitation links are built from your public address, so save the address in Library: **Settings → Network & Remote Access → Remote access**, or `remote.public_hostname` in `config/network.json`. It must start with `https` and carry no path. The own-address flow saves it when you press **Save and check**.
 
 ## Next steps
 

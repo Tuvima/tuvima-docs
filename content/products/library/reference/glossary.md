@@ -201,7 +201,7 @@ The one place for items the Engine is not sure about: blocked, uncertain, low-co
 
 ### Own sign-in
 
-An email sign-in that belongs to one person in a household and opens straight to them, without the profile picker. The person stays in the household. An own sign-in is never an administrator, and it follows the library and lane access of the household's main sign-in, so later changes to the household reach the person. An administrator gives it from the person's page under **Settings → Household** (the **Sign-in** row) and can remove it at any time; removing it keeps the person and everything they have saved.
+A sign-in (a sign-in name with a password or passkey) that belongs to one person in a household and opens straight to them, without the profile picker. The person stays in the household. An own sign-in is never an administrator, and it follows the library and lane access of the household's main sign-in, so later changes to the household reach the person. An administrator gives it from the person's page under **Settings → Household** (the **Sign-in** row) and can remove it at any time; removing it keeps the person and everything they have saved.
 
 ### Outside address
 
@@ -312,7 +312,7 @@ The Tools tab of System (**Settings > System > Tools**, formerly a page of its o
 
 ### Tuvima ID
 
-The account people use across Tuvima. A server administrator can link a Library to their Tuvima ID (in Early Access, with a Tuvima plan) so the people they invite sign in with their own Tuvima ID instead of a password set up for them. Tuvima ID receives names and, for a one-time yes-or-no comparison, emails, and never titles, paths or what anyone watches. Local accounts, passwords, passkeys and invitations keep working whether or not it is linked. See [Sign in to your server with Tuvima ID](../guides/signing-in-with-tuvima-id.md).
+The account people use across Tuvima. A server administrator can link a Library to their Tuvima ID (in Early Access, with a Tuvima plan) so one Tuvima ID covers a whole household, like a streaming account: away from home it opens the household's profile choice. Tuvima ID receives names, never an email address from Library, and never titles, paths or what anyone watches. Local accounts, passwords, passkeys and invitations keep working whether or not it is linked. See [Sign in to your server with Tuvima ID](../guides/signing-in-with-tuvima-id.md).
 
 ## U
 
@@ -351,7 +351,7 @@ A file whose format cannot hold a field, or that Library must not change (a sign
 
 ### Public Address
 
-The single HTTPS address people use to reach this server from outside the home, set once as `remote.public_hostname` under Settings → Network & Remote Access. Passkeys, linked sign-in callbacks and password-reset emails are all built from it.
+The single HTTPS address people use to reach this server from outside the home, set once as `remote.public_hostname` under Settings → Network & Remote Access. Passkeys, invitation links and linked sign-in callbacks are all built from it.
 
 ### Personal Space
 
@@ -371,7 +371,7 @@ The person who looks after one household: adds and removes people, gives people 
 
 ### Account
 
-A sign-in, always identified by an email address. An account can open the profiles it has been granted. Someone who does not need their own sign-in is a profile in another account's household, not an account.
+A sign-in, identified by a sign-in name (a plain name that is unique ignoring capitals and spacing, never an email address) and opened with a password or passkey. An account can open the profiles it has been granted. Someone who does not need their own sign-in is a profile in another account's household, not an account.
 
 ### Profile
 

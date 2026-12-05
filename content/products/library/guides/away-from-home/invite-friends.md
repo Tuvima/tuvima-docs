@@ -32,7 +32,7 @@ An invitation uses the same system as adding someone in **Settings → Users & H
 The guided flow offers a **Share with friends** card in the **Choose** step, and the Test step offers it again once outside access works. You can also use **Settings → Users & Households → Users → Add a sign-in**, which shows the same invitation.
 
 1. Choose **Share with friends** (or **Invite someone**).
-2. Pick **A new person** and enter a name and email, or **A profile without a sign-in** to give an existing profile its own sign-in.
+2. Pick **A new person** and enter a name (and, if you like, a different sign-in name; it is a plain name, never an email address), or **A profile without a sign-in** to give an existing profile its own sign-in.
 3. **Choose what they can see.** The same household and library pickers you use when adding anyone appear here:
    - **Household.** Which household they belong to, for example Friends.
    - **Libraries.** Which libraries they can open, for example Movies and TV.
@@ -44,7 +44,7 @@ The guided flow offers a **Share with friends** card in the **Choose** step, and
    - **Copy** buttons,
    - when it expires.
 
-Library does not send email for you. You send the link or show the QR yourself, in a private message or in person.
+Library does not send email for you, and it never asks for an email address. You send the link or show the QR yourself, in a private message or in person.
 
 ## What the invitation can and cannot do
 
@@ -64,7 +64,7 @@ Treat the link like a password until it is used. Send it privately, and do not p
 1. **Scan the QR code** with their phone's camera, or open the link.
 2. **If the Library app is installed**, it opens with your server's address and the invitation already filled in, using the same pairing the app uses for any device.
 3. **If it is not installed**, the link's page sends them to their phone's app store (Apple App Store or Google Play) to install the Library app. Afterwards the invitation carries on where it left off.
-4. They see the email the invitation was made for and **choose a password**, or set up a **passkey**.
+4. They see the sign-in name the invitation was made for and **choose a password**, or set up a **passkey**.
 5. They are signed in, and see only what you chose.
 
 For a TV, the friend signs in on their phone and pairs the TV with the usual device code. Apps that exist today are listed on [Native clients](../../product/native-clients.md).

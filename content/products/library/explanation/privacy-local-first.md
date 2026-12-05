@@ -37,7 +37,7 @@ Alerts leave your computer only when an administrator adds a channel under **Set
 
 | Channel | What leaves, and where it goes |
 |---|---|
-| Email | The alert goes to the administrators' mail accounts through your own mail server and whatever relays it on the way. |
+| Email | The alert goes to the **Send alerts to** address you typed in the mail server form, through your own mail server and whatever relays it on the way. Library holds no one's email address beyond that one, and email counts as set up only when it is filled in. Security alerts (such as a new device signing in) are never emailed. |
 | Phone alerts (ntfy) | The alert text. With ntfy.sh it passes through their servers, and through Apple or Google to reach an iPhone or Android phone. Anyone who knows the topic can read the alerts, so use the long random topic the form suggests, or your own ntfy server. |
 | Discord | The alert text goes to Discord's servers, and everyone who can read that channel sees it. |
 | Telegram | The alert text goes to Telegram's servers and appears in the chat with your bot. |

@@ -87,7 +87,7 @@ Library does not buy a domain or hold registrar logins, DNS tokens or Cloudflare
 ## Things Library does not do here
 
 - It does not offer a guest account with no password.
-- It does not send invitation emails; you send the link.
+- It does not use email to sign anyone in or to reset a password, and it does not send invitation emails; you send the link.
 - It does not change anything on your router, domain or accounts without you.
 
 ## Next steps

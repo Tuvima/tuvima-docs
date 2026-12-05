@@ -70,7 +70,7 @@ You can add the Dashboard to your home screen or install it as an app from your 
 Setup has seven steps (six if you are not offered the Vault). A side list shows where you are, and you can go back at any time.
 
 1. **Welcome.** Choose your language and region, then give the server a friendly name that phones, TVs and other computers can find. **Restore a backup** is offered here if you are moving from another server.
-2. **Your profile.** Type your name and choose how you sign in: **Just my name** (recommended on the computer that runs the server) or **Email and password** (needed to use Library on your other devices). You can add a profile PIN. When you carry on you are signed in straight away.
+2. **Your profile.** Type your name and choose how you sign in: **Just my name** (recommended on the computer that runs the server) or **Name and password** (needed to use Library away from home). No email address is ever asked for: your name is also the sign-in name. You can add a profile PIN. When you carry on you are signed in straight away.
 3. **Tools.** Library lists the outside programs it uses (FFmpeg, Tesseract, ExifTool and others) with the same rows you see later in **Settings → System → Tools**. Anything missing that is optional has a **Download now** tick, on by default. Nothing here stops you opening your library.
 4. **Libraries.** The same table as **Settings → Libraries**, shown as **Cards** or a **List**. Add the folders for Watch, Listen, Read or View, or **Skip for now**. Nothing is required.
 5. **Vault.** Offered once, only to the first administrator on a desktop or tablet. It stays in the list after you answer, so **Back** reaches it again: after **Not now** it is marked skipped and the offer is still there, and once on it reads "Your Vault is on"; see [Turning the Vault on in setup](../explanation/vault.md#turning-the-vault-on-in-setup).
@@ -82,7 +82,7 @@ Tuvima's own library folder is created for you under the server's data location 
 ## Create your profile
 
 1. Finish setup before you open any router port: until the profile exists, anyone who can reach the server can claim it.
-2. Type your name. Choose **Just my name** or **Email and password**; with a password, use the strong-password rules shown.
+2. Type your name. Choose **Just my name** or **Name and password**; with a password, use the strong-password rules shown.
 3. Optionally add a profile PIN (4 to 12 digits).
 4. If you chose a password, save the recovery codes in a password manager or another safe place outside this server.
 5. Continue through setup. Media folders and metadata connections can be added later.

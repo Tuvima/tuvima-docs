@@ -83,6 +83,8 @@ or hosting option that trusts forwarded headers from every address.
 3. If you started Tuvima on your computer without a password, add a password or passkey before you use an outside address. A profile with no password works at home only: Tuvima refuses it from outside, and forwarded requests through a proxy or tunnel always count as outside. The administrator who sets up outside access needs a password to continue (see [Passwords and who can sign in from outside](away-from-home/passwords-and-outside-sign-in.md) and [Account security](account-security.md)).
 4. Test with that account from the remote device.
 
+On your own address, port, reverse proxy or Tailscale, each person signs in with their own **sign-in name** (a plain name, never an email address) and a password or passkey; a household with a linked [Tuvima ID](signing-in-with-tuvima-id.md) can use that instead. Use an `https` address so passwords are never sent in the open, and give everyone a long, strong password. The sign-in limiter is always on: five tries a minute from one outside address, then "Too many tries. Wait a few minutes." If someone forgets a password, see [Recover a lost password](account-security.md#recover-a-lost-password).
+
 A working tunnel or proxy does not grant library access.
 
 ## Let phone and TV apps connect
