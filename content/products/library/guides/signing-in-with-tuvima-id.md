@@ -32,7 +32,7 @@ Only a server administrator can link the server, and only in person at the Dashb
 1. Open **Settings → Security** and find the **Tuvima ID** card. Only administrators see it. If settings are locked with an administrator PIN, unlock them first.
 2. Choose **Link with Tuvima ID**. The card says plainly what is sent: this server's name and a random installation code, and nothing about your library, titles, files or photos.
 3. The card shows a short code. Choose **Open Tuvima ID** (or scan the QR code with your phone), check that the code matches and approve the server, as you would when pairing a TV.
-4. The card changes to **Linked to Tuvima ID** and shows the server name, the date and your plan. Library keeps checking while the code lasts, so you do not need to press anything.
+4. The card changes to **Linked to Tuvima ID** and shows the server name, the date, a plan line (for example **Plan: Tuvima ID sign-in is on.**) and how many households use a Tuvima ID (**Nobody has joined with Tuvima ID yet.** until the first one does). The count is a number only, never who they are. Library keeps checking while the code lasts, so you do not need to press anything.
 
 If the code runs out, or the request is declined on Tuvima ID, nothing is linked: choose **Start again**. If your Tuvima ID already has the most servers its plan allows, unlink one on Tuvima ID first.
 
@@ -40,9 +40,11 @@ After a restore from a backup that did not include keys, the card says **This se
 
 ## Invite people
 
-Add people as you do today (see [Accounts, profiles, and recovery](account-security.md#give-someone-access)). The invitation link, code and QR code stay the default, and you hand them over yourself: Library never sends an email.
+Add people as you do today (see [Accounts, profiles, and recovery](account-security.md#give-someone-access)). The invitation link, code and QR code stay the default, and you can hand them over yourself: Library never sends an email.
 
-While Tuvima ID sign-in is on, **Add a sign-in** can also offer **Also email this invitation through Tuvima ID**. This is the one place an email address is typed, and it is not a sign-in: Tuvima ID, not your server, sends the email, uses the address only to send it and deletes it when the invitation is used, cancelled or expires. Library does not keep the address. If the email cannot be sent, the link and code still work.
+While Tuvima ID sign-in is on, **Add a sign-in** also offers **Also email this invitation through Tuvima ID** with a **Their email address** box (only for the invitation method, not a temporary password). This is the one place an email address is typed, and it is not a sign-in: Tuvima ID, not your server, sends the email and uses the address only to send it, then keeps only a scrambled fingerprint for 30 days to limit repeat invitations. Library does not keep the address, and shows it only masked (for example `s***@example.com`). Tuvima ID's copy of the invitation lasts at most 14 days, so when yours lasts longer the card says so. If the email cannot be sent, or Tuvima ID has sent enough invitations to that address for now, the link and code still work.
+
+The person opens the emailed link (it ends in `/invite/` and the code), chooses **Sign in with Tuvima ID** on the invitation page and signs in on Tuvima ID. The invitation is used up only once that sign-in has been linked to the invited profile: if anything fails, the link and code still work, and if the same invitation is accepted twice at once (two tabs), the first stands and the second is refused. When an invitation was emailed, Tuvima ID also checks that the Tuvima ID signing in is the one whose email received it; a different one is turned away and nothing is used up.
 
 ## Link a Tuvima ID to your household
 
@@ -52,7 +54,7 @@ A Tuvima ID links to a **household**, not to one profile, and a household keeps 
 2. They choose **Tuvima ID** under their account details and approve on Tuvima ID.
 3. The Tuvima ID now belongs to the household. The person who linked it is the profile it opens on first, and everyone else in the home picks their own profile from the household's profile choice, with the same Kids and PIN rules as at home.
 
-Library never sends Tuvima ID an email address or asks for one, and there is no email comparison. If the Tuvima ID is already linked to a different household on this server, the link is refused with the "already linked" message. Linking the same Tuvima ID again from another profile of the same household moves it to that profile. A Kid's profile cannot make the link.
+Linking never sends Tuvima ID an email address or asks for one, and there is no email comparison. If the Tuvima ID is already linked to a different household on this server, the link is refused with the "already linked" message. Linking the same Tuvima ID again from another profile of the same household moves it to that profile. A Kid's profile cannot make the link.
 
 After that, **Sign in with Tuvima ID** on the sign-in page goes straight to the household's profile choice, and never shows another household's profiles. A Tuvima ID that is not linked yet gets the plain "not linked" answer; nothing is created.
 
@@ -61,10 +63,10 @@ After that, **Sign in with Tuvima ID** on the sign-in page goes straight to the 
 Tuvima ID receives:
 
 - This server's name and a random installation code, when you link.
-- The name of the profile that linked the household, so Tuvima ID can show it, and its updates when the profile is renamed.
+- The name of the profile that linked the household, so Tuvima ID can show it, and its updates when the profile is renamed (sent in the background, so a slow Tuvima ID never holds up saving; the next Tuvima ID sign-in sends it again if it was missed).
 - This server's home-network addresses, so its sign-in return address works, and the fact that someone signed in to this server, and when. It does not learn anything about what they do afterwards.
 
-Library sends Tuvima ID no email address for any person. Tuvima ID never receives titles, file paths, what anyone watches, reads or listens to, photos, or anything else from your library. The server never receives a person's Tuvima ID email; it holds only a private number that is different on every server, so servers cannot tell that two profiles are the same person. The server's private key stays on your computer and never leaves it. To see what the person sees, read [Sign in to a server and Connected apps](/products/id/guides/sign-in-to-a-server.md).
+Library sends Tuvima ID no email address for any person, except the one you type for an emailed invitation, which goes only to be mailed and is never kept here. Tuvima ID never receives titles, file paths, what anyone watches, reads or listens to, photos, or anything else from your library. The server never receives a person's Tuvima ID email; it holds only a private number that is different on every server, so servers cannot tell that two profiles are the same person. The server's private key stays on your computer and never leaves it. To see what the person sees, read [Sign in to a server and Connected apps](/products/id/guides/sign-in-to-a-server.md).
 
 ## Administrators and two-step
 
@@ -72,7 +74,7 @@ Linking never makes anyone an administrator. A profile that is already an admini
 
 ## Signing in from outside your home
 
-A household with a linked Tuvima ID can sign in from outside the home without a local password for each person, as long as away-from-home access is on for the server. People who sign in the usual way (on a port you opened yourself, a reverse proxy or Tailscale) need their own sign-in name and a password or passkey away from home, and the sign-in limiter slows repeated wrong tries from one address. Administrators still need two-step, as above. Away-from-home access is set up separately; see [Away from home](away-from-home/overview.md).
+A household with a linked Tuvima ID can sign in from outside the home without a local password for each person, as long as away-from-home access is on for the server. For someone who is not an administrator, a Tuvima ID sign-in counts as secure by itself: a profile with no password or passkey is not turned away from outside the home when it signs in, or accepts an invitation, with Tuvima ID. It never counts for an administrator or for an account that works only on this computer. People who sign in the usual way (on a port you opened yourself, a reverse proxy or Tailscale) need their own sign-in name and a password or passkey away from home, and the sign-in limiter slows repeated wrong tries from one address. Administrators still need two-step, as above. Away-from-home access is set up separately; see [Away from home](away-from-home/overview.md).
 
 ## When the plan ends
 
