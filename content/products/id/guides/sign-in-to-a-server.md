@@ -27,6 +27,7 @@ After that, signing in to the same server goes straight through.
 - The name the server shows for you there.
 - If the server already has an email for you, only whether it matches your Tuvima ID email: yes or no. The server never learns your email from Tuvima ID, and a server cannot use this to test other people's emails.
 - Whether you signed in with [two-step sign-in](two-step-sign-in.md).
+- If the server uses Watch Together chat, a **chat pass**: Tuvima ID asks you once ("Chat in Watch Together rooms through Tuvima") and the pass lets your profiles take a seat in that server's chat rooms for 6 hours. See [Watch Together chat](../../social/guides/watch-together-chat.md).
 
 **The server never gets** your email address, your personas or your communities.
 
