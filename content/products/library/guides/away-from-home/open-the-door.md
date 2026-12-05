@@ -23,6 +23,27 @@ Press **Open the door**. Three steps tick off one by one:
 
 The default port is 29443, a high number that common software does not use. You can change it in Advanced.
 
+## Your Tuvima address and the outside check
+
+Once the secure connection answers, Library asks Tuvima ID for your server's address, an unlisted name that looks like `<random letters>.library.tuvima.app`, and asks Tuvima to check from outside that your door really answers. The card then says **Reachable from anywhere** and shows the address with a copy button and a QR code, or it gives the one likeliest reason and one next step:
+
+| Reason | What to do |
+|---|---|
+| Port closed | Forward the port on your router to this computer, then press **Check again**. |
+| Firewall or a second router | Allow Library through this computer's firewall, and check that no other router sits in front of yours. |
+| Certificate | Wait for the certificate to finish, or restart Library if it asks you to. |
+| Shared address | Use Tailscale or a tunnel instead. |
+
+**Away from home, you sign in with Tuvima ID.** While your Tuvima address is in use and your server is linked to Tuvima ID, a visit from outside signs in with Tuvima ID only. There is no password to guess from the internet, and a local password or passkey is not accepted on that address. At home and on this computer nothing changes: your passwords, passkeys and no-password profiles work as before. If you open your own port, or use your own tunnel, proxy or Tailscale, or your server is not linked to Tuvima ID, each person signs in with a sign-in name and a password or passkey instead, with the sign-in limiter on.
+
+Tuvima only helps your friends find your server. It sees when your server is online and the result of the outside check, never what is in your Library, and it never carries video. Roku and similar apps use the plain address only when the check says **Reachable from anywhere**.
+
+Certificate status shows on the card as **Secure connection ready**, **Renews on** a date, or **Expires soon** (amber, ten days before the end). Library looks daily, retries after 1 hour, 6 hours and 24 hours, and keeps the old certificate until it runs out. If it does run out the card says "Not reachable: certificate expired" and home use is untouched.
+
+If your Tuvima plan ends, nothing changes during the seven days of grace. After that Tuvima stops publishing the address and refuses new certificates, and the name stays reserved: renewing the plan brings back the same address.
+
+If Tuvima's address service is not answering, the card says so and that home use is unaffected.
+
 ## When it does not work
 
 | What you see | What it means and what to do |
