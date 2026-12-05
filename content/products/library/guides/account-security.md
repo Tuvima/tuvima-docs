@@ -21,7 +21,7 @@ An account signs in. A profile holds personal history, preferences, and View Per
 4. Hand over what Tuvima shows you, through a trusted private channel. It is shown once.
 5. Set what that person may see and do on their profile, under **Settings → Household**: the administrator roles, Read, Watch, Listen and View, and the libraries. A sign-in only opens a profile; the profile holds the access.
 
-Only server administrators create sign-ins. There is no public sign-up, and Tuvima never asks for an email address or sends an email for this: you hand over the link, code or QR code yourself. If Tuvima refuses (for example a second household while the server administrator has no password yet), it says why and nothing is created.
+Only server administrators create sign-ins. There is no public sign-up, and Library never sends an email for this: you hand over the link, code or QR code yourself. While [Tuvima ID](signing-in-with-tuvima-id.md#invite-people) sign-in is on you can also ask Tuvima ID to email the invitation; that email address is used once to send it and is never kept. If Tuvima refuses (for example a second household while the server administrator has no password yet), it says why and nothing is created.
 
 A sign-in can be changed later from its row's "..." menu: **Change sign-in name** keeps the profile and everything in it exactly as it was, **Reset password** (it opens *Set a temporary password*) and **Turn off two-step codes** help someone locked out, and **Delete sign-in** removes the sign-in only; the profile stays and a new sign-in can be added to it.
 
