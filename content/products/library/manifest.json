@@ -265,6 +265,12 @@
       "section": "Set up and manage"
     },
     {
+      "source": "guides/away-access.md",
+      "slug": "guides/away-access",
+      "group": "Guides",
+      "section": "Set up and manage"
+    },
+    {
       "source": "guides/operations-and-recovery.md",
       "slug": "guides/operations-and-recovery",
       "group": "Guides",
