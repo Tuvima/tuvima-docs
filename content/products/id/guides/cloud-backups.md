@@ -37,11 +37,15 @@ This works before you link a server, and it doesn't use one of your 3 server pla
 - Up to **5 backups** for each app. When the app makes a sixth, the oldest is replaced.
 - Up to **10 MB** for each backup, and **50 MB** for all your backups together.
 
-## See and delete your backups
+## See, stop and delete your backups
 
-**Your servers** in Tuvima ID has a **Cloud backups** section showing, for each app, how many backups it keeps and how much space they use.
+**Your servers** in Tuvima ID has a **Cloud backups** section showing each app you've allowed, how many backups it keeps and how much space they use.
 
-**Delete all cloud backups** removes every backup from your Tuvima ID straight away. If the app still has backups switched on, it makes a new one at its next backup, so turn backups off in the app if you want them to stop. You can also delete single backups from the app.
+**Stop backups from this app** takes back the app's permission straight away. It can't make, list or download backups any more. Your backups stay, so you can still restore them if you allow the app again later. Use this if you sell or give away a computer.
+
+**Delete all cloud backups** removes every backup from your Tuvima ID straight away. An app you haven't stopped makes a new one at its next backup. You can also delete single backups from the app.
+
+To keep things running smoothly, each account can make about 30 backup requests an hour. Apps normally use two or three each time they back up.
 
 Deleting your Tuvima ID account deletes all your cloud backups too.
 
