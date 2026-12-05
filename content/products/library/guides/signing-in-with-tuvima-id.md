@@ -50,8 +50,10 @@ The person opens the emailed link (it ends in `/invite/` and the code), chooses 
 
 A Tuvima ID links to a **household**, not to one profile, and a household keeps one link. Linking never creates an account and never creates an administrator.
 
-1. A person in the household signs in once the usual way (a password, a passkey, or from this computer) and opens **Settings → Security**. Linking asks for a recent sign-in first, so nobody can link a Tuvima ID to someone else's profile.
-2. They choose **Tuvima ID** under their account details and approve on Tuvima ID.
+> **Not in the Dashboard yet.** The server enforces the rules below, but there is no button for a person to start a link from their own Security page yet. The invitation route above is how a person gets a Tuvima ID onto their profile today.
+
+1. A person in the household signs in once the usual way (a password, a passkey, or from this computer). Linking asks for a recent sign-in first, so nobody can link a Tuvima ID to someone else's profile.
+2. They approve on Tuvima ID.
 3. The Tuvima ID now belongs to the household. The person who linked it is the profile it opens on first, and everyone else in the home picks their own profile from the household's profile choice, with the same Kids and PIN rules as at home.
 
 Linking never sends Tuvima ID an email address or asks for one, and there is no email comparison. If the Tuvima ID is already linked to a different household on this server, the link is refused with the "already linked" message. Linking the same Tuvima ID again from another profile of the same household moves it to that profile. A Kid's profile cannot make the link.
@@ -80,8 +82,8 @@ A household with a linked Tuvima ID can sign in from outside the home without a 
 
 Tuvima ID sign-in keeps working for 7 days after the plan ends while the server keeps trying to reach Tuvima, then pauses. Nothing is deleted.
 
-- The **Tuvima ID** card shows an amber line: **Premium ended on (date). ID sign-in pauses on (date).** After the grace period it says it is paused. Renewing brings Tuvima ID sign-in back.
-- Each person who signs in only with Tuvima ID is told once, on their own **Security** page, that it is ending, with an offer to **Add a password** so they can keep signing in. They can choose **Got it** instead. The card tells you how many people are in this position.
+- The **Tuvima ID** card shows an amber line: **Your plan ended on (date). Tuvima ID sign-in pauses on (date).** After the grace period it says sign-in is paused. Renewing brings Tuvima ID sign-in back with the same people.
+- Each time someone who has no password or passkey signs in with Tuvima ID while the plan is ending, a banner under the top bar says **Tuvima ID sign-in is ending. Add a password or passkey of your own so you can keep signing in.** with a **Secure account** button. It comes back at every Tuvima ID sign-in until they have set one. The card tells you how many people are in this position.
 - Everyone with a Library password or passkey carries on as normal.
 
 If Tuvima ID cannot be reached, the **Sign in with Tuvima ID** button is shown switched off with a sentence saying so, and existing sessions stay signed in.
