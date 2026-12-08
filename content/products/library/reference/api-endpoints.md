@@ -1115,7 +1115,7 @@ Two or more people who can use the same Library play the same film or episode in
 | POST | `/api/v1/watch-together/sessions` | Start a room for one title with the caller as host. Body: `assetId`, optional `workId`, `hostOnlyControl` and `inviteProfileIds`. Answers `session`, `invited` and `notInvited` (each with a `reason` and a plain `message`). | Required (playback write) |
 | GET | `/api/v1/watch-together/sessions/{sessionId}` | The room as a member sees it: `assetId`, `workId`, `state` (`playing`, `paused` or `waiting`), `positionSeconds`, `rate`, `serverTimeUtc`, `version`, `hostOnlyControl`, `members` and `lastAction`. Members only. Apps that cannot hold the live channel poll this and the report action. | Required (playback read) |
 | POST | `/api/v1/watch-together/sessions/{sessionId}/invite` | Invite more people (body `profileIds`). The host only in a host-only room. | Required (playback write) |
-| POST | `/api/v1/watch-together/sessions/{sessionId}/join` | Join a room the caller was invited to. Refused with a plain reason when the profile may not watch the title, is a Kids profile without a parent's yes, or is away without being set up for it (`409` for a full room). | Required (playback write) |
+| POST | `/api/v1/watch-together/sessions/{sessionId}/join` | Join a room the caller was invited to. Refused with a plain reason when the profile may not watch the title, is a Kids profile without a parent's yes, or is away without being set up for it (a password, a passkey or a Tuvima ID; `409` for a full room). | Required (playback write) |
 | POST | `/api/v1/watch-together/sessions/{sessionId}/decline` | Turn down an invitation. `204`. | Required (playback write) |
 | POST | `/api/v1/watch-together/sessions/{sessionId}/leave` | Leave a room. It carries on, or ends when nobody is left or the host left a host-only room. `204`. | Required (playback write) |
 | POST | `/api/v1/watch-together/sessions/{sessionId}/control` | Play, pause, seek, change speed or change the title for everyone. Body: `action` (`play`, `pause`, `seek`, `speed` or `changeTitle`) and, as the action needs, `positionSeconds`, `rate` (0.5 to 3) or `assetId` with `workId`. Any member may, unless the room is host-only; the room records who did it in `lastAction`. A member who may not watch a new title is taken out of the room, never shown it. | Required (playback write) |
@@ -1129,6 +1129,29 @@ Two or more people who can use the same Library play the same film or episode in
 Refusals carry a short `reason` (`no-access-to-title`, `kid-not-allowed`, `invites-off`, `not-invited`, `not-member`, `host-only`, `full`, `not-set-up-for-away` and others) and a plain sentence in `message` that an app may show as it is.
 
 **Live channel.** The Engine pushes room changes over `/intercom` to the connections that subscribed. A client invokes `WatchTogetherSubscribe(sessionId)` and `WatchTogetherUnsubscribe(sessionId)` (only a member of the room may subscribe) and receives `WatchTogetherSessionChanged` (the room, with a rising `version` so an older push is ignored), `WatchTogetherSessionEnded` (`sessionId`, `reason` of `everyone-left`, `host-left` or `idle`, and a plain `message`) and, on the invited person's own connections only, `WatchTogetherInvited`. Apps without the channel poll the session and report actions instead.
+
+### Watch Together chat
+
+Chat text never passes through the Engine and is never stored by it. The Engine opens one room on Tuvima Social for a session, signs a short-lived seat ticket for each member, and closes the room when the session ends; apps then connect to Tuvima Social directly. Nothing here carries a person's private Tuvima ID. The room, the pass and the tickets are explained in [Watch Together](../explanation/watch-together.md#chat). Chat needs `social_url` in [`config/tuvima-id.json`](configuration.md#configtuvima-idjson).
+
+| Method | Path | Description | Auth |
+|---|---|---|---|
+| GET | `/api/v1/watch-together/sessions/{sessionId}/chat` | Whether chat is available and on for the session: `available`, `on`, `reason` when the caller cannot chat right now (`not_in_plan`, `unavailable`, `needs_tuvima_id` or `off`; null when they can), `heading` (the server's name as the owner set it on Tuvima ID) and `caps` (`people` 25, `chars` 500, `rooms` 3). Members only. | Required (playback read) |
+| POST | `/api/v1/watch-together/sessions/{sessionId}/chat` | Body `{ "on": true }` or `false`. Any member turns chat on or off for the session; off closes the room and leaves playback alone. Answers the same status. `409` `chat_room_limit` when the server already has 3 rooms open; `503` `chat_unavailable` when Tuvima Social cannot be asked. | Required (playback write) |
+| POST | `/api/v1/watch-together/sessions/{sessionId}/chat/seat` | A fresh seat ticket for the caller's own profile: `ticket` (valid 2 minutes, works once; ask again for every reconnect), `address` (the room connection address on Tuvima Social), `heading`, `seat` (the caller's own seat in the room), `expiresAtUtc` and `caps`. One seat per profile, under its own profile name. Only for a member who may watch the title, with chat on, whose profile sits under a Tuvima ID (`403` `needs_tuvima_id` otherwise). `409` `chat_off` when chat is off for the session, `403` `chat_not_in_plan` when the plan has no chat, `503` `chat_unavailable` (with `Retry-After` when Tuvima Social said when). | Required (playback write) |
+| POST | `/api/v1/watch-together/chat/removals` | Body `{ "profileId" }`. An administrator removes the Tuvima ID that profile sits under from this server's chat: every profile under it, in every room, now and later. `204`; `404` when that person has never signed in to chat here. | Effective administrator |
+| POST | `/api/v1/watch-together/chat/removals/undo` | Same body. Lets them back. `204`. A removal made by Tuvima staff cannot be undone this way. | Effective administrator |
+
+Refusals use the usual problem answer with a `code` (`chat_not_in_plan`, `chat_unavailable`, `chat_room_limit`, `needs_tuvima_id`, `chat_off`) and a plain sentence.
+
+**What Tuvima Social holds.** Caps are fixed per server: 3 open rooms, 25 seats per room and 500 characters per message. A late joiner sees no earlier messages. Messages are kept only while the room is open and deleted within 10 minutes after it closes. Chat is not end-to-end encrypted.
+
+**The chat pass (Dashboard).** A 6-hour pass for Tuvima Social comes from Tuvima ID when someone signs in to the Dashboard with Tuvima ID, or from an app's own chat sign-in. The Dashboard keeps it only for that browser session, in memory. Its own two small actions are read by the Dashboard's pages only: requests from another site are refused (`403`), a request with no sign-in gets `401`, and answers are never cached (`Cache-Control: no-store`).
+
+| Method | Path | Description | Auth |
+|---|---|---|---|
+| GET | `/api/chat/pass` | The pass this browser session holds (`pass`, `expiresAt`), or `204` when it holds none. Never logged and never put in an address. | The signed-in browser session |
+| GET | `/api/chat/pass/status` | No secret: `hasPass` (this session holds a pass) and `canOffer` (whether "Sign in with Tuvima ID to chat" could be offered: the person signed in with a Library sign-in and Tuvima ID sign-in is available on this server). | The signed-in browser session |
 
 ### Watch Together announcement events
 

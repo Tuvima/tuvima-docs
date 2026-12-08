@@ -407,6 +407,7 @@ Where this Library finds Tuvima ID (Early Access). Edit and save: no rebuild or 
 | `issuer_url` | string | `""` (off) | The Tuvima ID address exactly as Tuvima ID publishes it: `https`, ending with a slash, with no sign-in details, query or fragment. `http` is accepted only to this computer, for testing. An address that is not usable is treated as empty. |
 | `client_id` | string | `"tuvima-library"` | The id Library is registered under on Tuvima Developers. This is the app's id, not an individual server's. Tuvima ID is on only while both this and `issuer_url` are set. |
 | `show_owner_name` | bool | `true` | Whether Tuvima ID's sign-in screens may name this server's owner ("Owner: name"). |
+| `social_url` | string | `""` (chat off) | The address of Tuvima Social, where Watch Together chat rooms live: `https`, ending with a slash (`http://localhost:5230/` for a test run on this computer). Chat is on only while this is set, the server is linked to Tuvima ID and the plan covers chat. With it empty the Engine sends nothing to Tuvima Social and chat stays off; watching together is unaffected. Edit and save: no rebuild or restart is needed. See [Watch Together](../explanation/watch-together.md#chat). |
 
 ---
 
