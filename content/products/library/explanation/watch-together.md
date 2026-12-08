@@ -10,6 +10,7 @@ tags:
   - "privacy"
   - "playback"
   - "notifications"
+  - "chat"
 ---
 
 # Watch Together: how it works and what it shares
@@ -36,7 +37,7 @@ An invited person gets a notification with **Join**. Joining opens the title alr
 Friends on your home network and friends away from home use the same feature.
 
 - **At home.** Everyone streams from your computer as they normally would.
-- **Away.** A friend who is away can join only if they are already set up for Remote access with a password or passkey. If they are not, the window says **Set up Remote access to invite them**, with a link for administrators. Library never opens outside access just because of Watch Together. See [Remote access](../guides/remote-access.md).
+- **Away.** A friend who is away can join only if they are already set up for Remote access with a password, a passkey or a Tuvima ID. If they are not, the window says **Set up Remote access to invite them**, with a link for administrators. Library never opens outside access just because of Watch Together. See [Remote access](../guides/remote-access.md).
 - **Your upload speed.** Away friends stream from your internet connection, so the window shows a plain estimate first, such as "About 4 Mbps per person at 1080p".
 - **Slow connections.** If one person's connection cannot keep up, the room waits for them for at most 10 seconds. After that they are told, get a lower quality, and no longer hold anyone back. Someone who falls more than 3 seconds behind sees **Catching up**.
 
@@ -57,11 +58,26 @@ Administrators can have Library announce sessions to a chat or phone channel, or
 
 A parent can also keep a Kids profile's sessions out of announcements: on that profile's Watch together settings, turn off **Announce this profile's sessions**. They are announced unless a parent turns it off.
 
-Announcements say what happened and who did it. They never carry anything anyone typed, and no outside service can send anything into a session.
+Announcements say what happened and who did it. They never carry anything anyone typed in chat, and no outside service can send anything into a session.
 
-## Chat is part of Tuvima and is not built yet
+## Chat
 
-Watch Together has no chat or reactions today. Chat and reactions are planned as part of Tuvima's own subscription service, not as a general connection for other apps, so no tool can post messages into a session. Settings > Playback > Watch together shows a **Chat** card with only the line "Chat is part of Tuvima." Watch Together never depends on chat: sessions work the same with it absent.
+Chat and reactions are part of Tuvima's own subscription service, not a general connection for other apps, so no tool can post messages into a session. Watch Together never depends on chat: if chat is off, unavailable or paused, the film plays and stays in step exactly the same.
+
+- **Chat goes through Tuvima, not through your Library.** Your Library never carries or keeps what anyone types. It only opens a chat room for the session, gives each person a short-lived pass to take a seat, and closes the room when the session ends. The film and your Library's details are never sent.
+- **Who can chat.** A person who is signed in to your Library with Tuvima ID, and who has access to the title, gets a seat. Someone signed in with a Library password or passkey is offered **Sign in with Tuvima ID to chat**. The first time, Tuvima ID asks once: "Chat in Watch Together rooms through Tuvima". Chat is never switched on silently.
+- **One seat per profile, under its own name.** Two profiles in one household share a Tuvima ID but each takes its own seat and shows under its own profile name. There are no separate seats for kids: a Kids profile chats like any other profile that can watch the title.
+- **The room's heading is your server's name,** as the owner set it on Tuvima ID, for example "Faruqi Library".
+- **Limits.** Each server can have 3 chat rooms open, each room holds 25 seats, and a message is at most 500 characters. Library shows these as quiet notes when a limit is reached.
+- **No history.** Someone who joins late sees an empty room, not what was said before.
+- **Kept only while the session lasts.** Chat is kept only while the session lasts and is deleted within 10 minutes after it ends. While it is kept, Tuvima can read it: it is **not end-to-end encrypted**.
+- **Turning chat on or off.** Any member can turn chat on or off for a session with **Chat for this session**. Off closes the room and leaves playback alone.
+- **Mute, block and report.** Anyone can mute a person (only on their own screen, and nobody is told) or block them (you hide each other, in every room on this server). **Report** sends the message and a few before it to Tuvima staff.
+- **Removing someone.** An administrator can choose **Remove from chat** for a person. This removes the Tuvima ID they sit under, so every profile under it loses its seat in every room, now and later. **Undo** lets them back. A removal made by Tuvima staff cannot be undone by your Library.
+- **If chat cannot be reached,** the player says "Chat is unavailable" and carries on. If the plan that covers chat ends, Library shows "Chat is paused" and watching together carries on as before.
+- **Server setting.** Chat needs the Tuvima Social address in `config/tuvima-id.json` (`social_url`, see [Configuration](../reference/configuration.md#configtuvima-idjson)). While it is empty, chat stays off and nothing is sent to Tuvima Social.
+
+The actions behind chat are in the [Engine API reference](../reference/api-endpoints.md#watch-together-chat).
 
 ## Related
 

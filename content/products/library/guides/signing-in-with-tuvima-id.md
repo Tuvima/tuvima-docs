@@ -78,6 +78,10 @@ Linking never makes anyone an administrator. A profile that is already an admini
 
 A household with a linked Tuvima ID can sign in from outside the home without a local password for each person, as long as away-from-home access is on for the server. For someone who is not an administrator, a Tuvima ID sign-in counts as secure by itself: a profile with no password or passkey is not turned away from outside the home when it signs in, or accepts an invitation, with Tuvima ID. It never counts for an administrator or for an account that works only on this computer. People who sign in the usual way (on a port you opened yourself, a reverse proxy or Tailscale) need their own sign-in name and a password or passkey away from home, and the sign-in limiter slows repeated wrong tries from one address. Administrators still need two-step, as above. Away-from-home access is set up separately; see [Away from home](away-from-home/overview.md).
 
+## Chat in Watch Together
+
+When someone signs in with Tuvima ID, the server also asks Tuvima ID for a 6-hour **chat pass**, which Tuvima ID offers the person to agree to once ("Chat in Watch Together rooms through Tuvima"). The server hands the pass to that person's browser or app and does not keep it. Chat needs the Tuvima Social address, `social_url` in `config/tuvima-id.json`; while it is empty, chat stays off and nothing is sent to Tuvima Social. Each profile takes one chat seat under its own profile name; the chat itself goes through Tuvima, not through your server, and is kept only while the session lasts. To remove a person from chat, use **Remove from chat** in the session's chat panel (it removes the whole Tuvima ID, so every profile under it), and **Undo** to let them back. See [Watch Together](../explanation/watch-together.md#chat).
+
 ## When the plan ends
 
 Tuvima ID sign-in keeps working for 7 days after the plan ends while the server keeps trying to reach Tuvima, then pauses. Nothing is deleted.
