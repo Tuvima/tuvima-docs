@@ -1,6 +1,6 @@
 ---
 title: Watch Together chat
-description: Chat and react with friends during a Tuvima Library Watch Together session, who can see the chat, how long it lasts, and how to mute, block or report someone.
+description: Chat and react with friends during a Tuvima Library Watch Together session, who can see the chat, how long it lasts, how to mute or block someone, and how the server's owner keeps it friendly.
 audience: user
 category: guide
 product_area: tuvima
@@ -27,8 +27,7 @@ status: early-access
 ## Chat lasts only as long as the session
 
 - Each Watch Together session gets its own room. When the session ends, or after 6 hours at most, the room closes and its messages are deleted within 10 minutes.
-- There is no history. Someone who joins late does not see earlier messages, and nothing is kept for later.
-- The only copy that outlives a room is a message someone reported to Tuvima staff (see below).
+- There is no history. Someone who joins late does not see earlier messages, and nothing is kept for later, not even a copy for Tuvima staff.
 
 ## Privacy
 
@@ -36,20 +35,21 @@ status: early-access
 - **Tuvima never learns what you watch.** The server sends no titles, files, pictures or watching history to Tuvima. A room is only a number.
 - **Your account stays private.** The chat sees only your Library profile name. Tuvima ID answers the chat's question "may this profile sit here?" with yes or no, and the chat never learns your account or your email. Tuvima ID never learns which room you sat in or who else was there.
 
-## Mute, block and report
+## Mute and block
 
 - **Mute** hides one profile's messages on your screen for this session. Nobody is told.
 - **Block** hides you from each other in every room on that server, for every profile under both Tuvima IDs, until the server stops using chat.
-- **Report** sends a message that threatens someone, puts someone in danger, is illegal, or harms a child to Tuvima staff. The report copies that message and up to five messages before it. Only Tuvima staff see reports. Staff keep a report until a year after they close it.
+
+There is no Report button in Watch Together chat. If someone is causing trouble, tell the server's owner.
 
 ## What the server's owner can do
 
-The owner runs their own chat:
+The owner runs their own chat, and is the only one who does. Tuvima staff don't review Watch Together chat. The owner can:
 
 - take one profile out of a room, for example when it leaves the session;
 - remove a Tuvima ID from the server's chat altogether, which removes every profile under it from every room until the owner lets them back.
 
-Tuvima staff can also remove someone from a server's chat after a report. The owner can't undo that.
+The owner can also stop inviting someone to the server in Tuvima Library.
 
 ## When the owner's plan ends
 
