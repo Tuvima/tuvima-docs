@@ -38,6 +38,8 @@ Up to 10 photos fit in one post. Your community may allow fewer.
 - **Sizes for every screen.** Tuvima keeps a few sizes of each photo, so phones load a small one and large screens a sharp one.
 - **Members-only stays members-only.** A photo in a private community, or in an area only some members can open, can only be opened by people who can read the post. Its addresses stop working after a few minutes, so a copied link doesn't let anyone else in.
 - **Taken down means taken down.** When a post is deleted, or a moderator hides or removes it, its photos stop being public straight away. A photo waiting for a moderator is never public. Deleted photos are erased.
+- **How long removed photos are kept.** A photo a moderator removes is kept for 30 days, in case the post is restored, then erased for good. A photo you delete is gone for everyone at once. Tuvima's storage keeps a hidden safety copy for 14 days so staff can recover from a mistake, then that goes too.
+- **Older photos cost less to keep.** A photo nobody has opened for 90 days moves to cheaper storage. Nothing changes for you: it still opens the same way, sometimes a moment slower the first time.
 
 Tuvima doesn't use end-to-end encryption. Tuvima staff can see photos when they need to, for example to deal with a report.
 
@@ -51,6 +53,16 @@ To keep spam away, newcomers start slowly:
 - An account that joins more than 10 communities in one day stays at the newcomer numbers for a week.
 
 If you reach a limit, Tuvima says so and when you can add more.
+
+## Download my media
+
+You can download a copy of every photo one of your personas added, across every community it is in.
+
+1. In a community, open your own persona page there, choose **Persona settings**, then **Download my media**.
+2. Choose **Prepare download**. Tuvima gathers your photos, in the largest size it keeps, into one file. You can leave the page while it works; it usually takes a few minutes.
+3. When it says **Ready**, choose **Download**. The file stays ready for 7 days.
+
+The file holds only that persona's own photos, sorted by community. Other members' photos are never included, and nor is anything a moderator took down. Each persona has its own download, so your personas stay separate. You can ask for a new download once a day. The download address is private and stops working after a few minutes, so sharing a link doesn't share your photos.
 
 ## Viewing photos
 
@@ -72,7 +84,9 @@ Every community has a **Photos** tab next to **Forums**. It shows the photos in 
 
 ## For owners and admins
 
-Open **Settings › Photos** in your community to choose:
+Open **Settings › Photos** in your community. At the top, **This month** shows how many photos members added, how much space your community's photos use, and how many were covered or held for a moderator, with the same numbers for each kind of media. The numbers never say who uploaded what, and members never see a storage meter. There is no storage limit to manage: photos are free.
+
+Below the numbers you can choose:
 
 - **Whether members can add photos at all.**
 - **What happens to photos that may be adult or violent:** cover them behind **Show photo** (recommended), hold them until a moderator looks, or show them as they are. Tuvima's own rules still apply either way.
