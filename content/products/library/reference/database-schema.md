@@ -1248,11 +1248,11 @@ An administrator unlock held by one signed-in session. `session_id` (primary key
 
 ### client_devices
 
-Paired phones and TVs, listed under **Settings > Security & Devices > Devices**. `id`, `application_id`, `account_id`, `profile_id`, `device_name`, `device_class` (`web`, `mobile`, `television` or `automotive`), `client_id`, `client_name`, `client_version`, `scopes`, `capabilities_json`, `created_at`, `last_seen_at`, `revoked_at` and `revoked_reason`. `backup_profile_id` is the profile a phone backs its photos up to (NULL means not chosen; it is cleared if that profile is deleted).
+Paired phones and TVs, listed under **Settings > Security & Devices > Devices**. `id`, `application_id`, `account_id`, `profile_id`, `device_name`, `device_class` (`web`, `mobile`, `television` or `automotive`), `client_id`, `client_name`, `client_version`, `scopes`, `capabilities_json`, `created_at`, `last_seen_at`, `revoked_at` and `revoked_reason`. `backup_profile_id` is the profile a phone backs its photos up to (NULL means not chosen; it is cleared if that profile is deleted). `paired_with_tuvima_id` is 1 when the person who approved the pairing was signed in with Tuvima ID (added by upgrade step `0112_watch_together_chat_card`); Watch Together chat is offered to that app only then.
 
 ### device_pairing_requests
 
-An app's request to pair, waiting for approval or already decided. `id`, `application_id`, `device_code_hash` and `user_code_hash` (both unique; only hashes are stored), `client_id`, `client_name`, `client_version`, `device_name`, `device_class`, `requested_scopes`, `approved_scopes`, `capabilities_json`, `status` (`pending`, `approved`, `denied`, `consumed` or `expired`), `poll_interval_seconds`, `last_polled_at`, `profile_id`, `account_id`, `approved_by_profile_id`, `created_at`, `expires_at`, `decided_at` and `consumed_at`.
+An app's request to pair, waiting for approval or already decided. `id`, `application_id`, `device_code_hash` and `user_code_hash` (both unique; only hashes are stored), `client_id`, `client_name`, `client_version`, `device_name`, `device_class`, `requested_scopes`, `approved_scopes`, `capabilities_json`, `status` (`pending`, `approved`, `denied`, `consumed` or `expired`), `poll_interval_seconds`, `last_polled_at`, `profile_id`, `account_id`, `approved_by_profile_id`, `created_at`, `expires_at`, `decided_at`, `consumed_at` and `approved_with_tuvima_id` (1 when the approving person was signed in with Tuvima ID; copied to the device when the pairing is used).
 
 ### device_downloads
 
@@ -2021,6 +2021,7 @@ What a person chose about Watch Together. Added by upgrade step `0097_profile_wa
 | `profile_id` | BLOB | The profile. References `profiles(id)` with `ON DELETE CASCADE`. Primary key. |
 | `allow_invites` | INTEGER | 1 lets other people invite this person to watch together, 0 stops invitations. Default 1. |
 | `kids_may_join` | INTEGER | 1 is a parent's yes for a Kids profile to join a session; read only for a Kids profile. Default 0. |
+| `chat_card_agreed` | INTEGER | 1 once the profile has agreed to the chat first-use card (added by upgrade step `0112_watch_together_chat_card`), so the card is shown once for each profile on every device; 0 shows it again. Default 0. Holds one yes or no, never any chat. |
 | `updated_at` | TEXT | ISO 8601 UTC. |
 
 Whether a Kids profile's sessions are announced to Notifications and webhooks is not a column here. It is kept with the other announcement choices under the `watch_together_announcements` key of [`notification_settings`](#notification_settings), and is exposed on the wire as `announceSessions`.
