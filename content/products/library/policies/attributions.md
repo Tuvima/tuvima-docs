@@ -42,6 +42,7 @@ The authoritative package version list is `Directory.Packages.props`; the projec
 | Swashbuckle | Swagger/OpenAPI UI |
 | Cronos | Cron schedule parsing |
 | xUnit, bUnit, coverlet | Automated tests |
+| OkHttp 4.12.0 (Apache 2.0) | Connects the Android apps to Watch Together chat rooms (WebSocket). Shipped in the Android apps |
 | JUnit 4 and android-json (Apache 2.0, Android's own `org.json`) | Android app tests only; not shipped in the apps |
 | Astro and Starlight | GitHub Pages documentation site; exact versions and licenses below |
 
