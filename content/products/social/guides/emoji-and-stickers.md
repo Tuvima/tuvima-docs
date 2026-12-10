@@ -24,7 +24,9 @@ Owners and admins can add emoji and stickers, and so can any role the owner give
 2. Give each one a name: 2 to 32 lowercase letters, numbers or `_`. Each name can be used once in a community, and some words are not allowed.
 3. Press **Save**. Each picture shows **Checking…** until Tuvima's safety checks have looked at it, which usually takes a few seconds. Members can use it once the checks pass.
 
-Pictures are shrunk for you: emoji to 128 pixels and stickers to 320 pixels. Emoji can be up to 256 KB and stickers up to 512 KB. Moving pictures can't be added yet.
+Pictures are shrunk for you: emoji to 128 pixels and stickers to 320 pixels. Emoji can be up to 256 KB and stickers up to 512 KB.
+
+Emoji and stickers can move. Add a moving GIF of up to 10 seconds and it keeps moving, at both sizes. The safety checks look at several moments of it, not just the first.
 
 To rename or delete one, press it in the list. When you delete one, posts and messages that used it show its name as words instead.
 
