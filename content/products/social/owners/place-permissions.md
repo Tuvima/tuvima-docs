@@ -34,6 +34,7 @@ Open **Manage**, then **Roles and permissions**, and choose a role. Its page has
 | **Post messages in chat** | Write in a chat channel. |
 | **Add reactions and votes** | React to and vote on posts, and react to chat messages. |
 | **Post photos** | Add photos to posts and messages. |
+| **Send voice messages** | Record and send voice messages in chat channels. It is on for every role to start with. Turning it off for a role hides the microphone in your channels; it never affects private messages between people. Voice messages are not available yet, so this switch has no effect until they arrive. |
 | **Add links** | Put links in posts and messages. |
 | **Make polls** | Add a poll to a conversation. |
 | **Use looking for group** | Post and answer looking for group requests. |
