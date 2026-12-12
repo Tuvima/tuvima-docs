@@ -49,6 +49,8 @@ Retail providers are a **rich data source for matching** - descriptions, narrato
 |---|---|---|---|---|---|
 | Apple API | Books, Audiobooks, Music | None | 500ms throttle | Localized (user language) | Active |
 | TMDB | Movies, TV | API key query parameter | 500ms throttle, max 1 concurrent | Localized (user language) | Active (requires key) |
+| Fanart.tv | Movies, TV, music | Project key and optional personal key in separate headers | At most one request per second | Supplementary art | Skipped without approved project access |
+| Audnexus | Audiobooks | No key | One request per second | ASIN and marketplace | Disabled by default |
 | TheTVDB | TV | Project or administrator key (an administrator-set key override is used in place of the project key) | Configured provider throttle | Localized (user language) | First TV identity source when connected |
 | MusicBrainz | Music | None | 1 request/sec, max 1 concurrent | Source (English only) | Active music identity |
 | Comic Vine | Comics | API key | 500ms, max 1 concurrent | Source (English only) | Active (requires key) |
