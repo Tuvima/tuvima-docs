@@ -16,11 +16,11 @@ Choose the folders you want to add. Tuvima reads the files and looks for details
 | What you add | What to expect | When to act |
 | --- | --- | --- |
 | Movies | TMDB supplies film details and posters. | Connect TMDB for movie matching. |
-| TV shows and anime | Tuvima checks local NFO hints, then TheTVDB or TMDB for show and episode details. | Check the season order for specials, anime and DVD releases. A combined episode file may need review. |
+| TV shows and anime | Tuvima checks NFO hints, then TheTVDB or TMDB. It can fill missing pictures when both catalogues confirm the same show and episode. | Put the premiere year in the show folder to distinguish remakes. For a first episode in MP4 format, a matching show tag and release date can also help. Check the order for anime, specials and DVD releases. |
 | Books | Tuvima uses book details and identifiers to look up editions with Apple. | Check the author and edition if two results look alike. |
 | Audiobooks | Apple can supply book details. Your audio files carry the tracks. | Check the narrator and running time if there are several recordings. |
 | Music | MusicBrainz and Apple help identify songs and albums. LRCLIB can supply lyrics without a login. | Choose another cover on the album if needed. |
-| Comics and manga | Comic Vine can identify the series and issue. | Connect Comic Vine for online matching. |
+| Comics and manga | Comic Vine can identify a run and its issues. Each issue keeps its own writers, illustrators and character appearances. | Connect Comic Vine for online matching. |
 | YouTube | A saved video ID can supply basic details online. | A personal key is optional for [extra details](library-settings.md#add-your-own-youtube-key). |
 | Other videos, other audio and other reading | Tuvima uses local file and folder information. | Choose the right library for the files. |
 | Photos, personal videos and documents | View handles them locally. | Choose folders and who can open them. |

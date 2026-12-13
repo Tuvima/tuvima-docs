@@ -48,7 +48,7 @@ Real people and fictional characters have separate identities. The primary credi
 
 The normal music bridge resolves the album. The TV bridge resolves the show. A shared performer can connect an album to a film even if neither belongs to a narrative universe. Sharing an actor does not join the two stories.
 
-An appearance belongs to a particular work. The Wikidata graph uses work QIDs. An issue without a work QID can retain its own ComicInfo character names and direct Comic Vine character IDs. A name alone cannot connect two issues. A link requires the same verified identifier on both items, access to both files and the viewer’s spoiler preferences. A series-level match cannot establish an appearance.
+An appearance belongs to a particular Work. An issue without a Work QID can retain ComicInfo character names and direct Comic Vine character IDs. A series match, a cover reference or a name alone cannot establish a shared appearance. Library can link direct observations across sources when an unambiguous Wikidata character record confirms the Comic Vine ID. The viewer still needs access to both files, and spoiler preferences still apply.
 
 ## Narrative Root Resolution
 

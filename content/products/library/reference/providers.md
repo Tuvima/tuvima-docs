@@ -53,7 +53,7 @@ Retail providers are a **rich data source for matching** - descriptions, narrato
 | Audnexus | Audiobooks | No key | One request per second | ASIN and marketplace | Disabled by default |
 | TheTVDB | TV | Project or administrator key (an administrator-set key override is used in place of the project key) | Configured provider throttle | Localized (user language) | First TV identity source when connected |
 | MusicBrainz | Music | None | 1 request/sec, max 1 concurrent | Source (English only) | Active music identity |
-| Comic Vine | Comics | API key | 500ms, max 1 concurrent | Source (English only) | Active (requires key) |
+| Comic Vine | Comics | API key | 5 per minute, one at a time. The Engine also tracks up to 200 requests per resource over the last hour while running. | Source (English only) | Active (requires key) |
 | LRCLIB | Music | None | Configured provider throttle | Source | Text-track provider |
 | SubDL | Movies, TV | Personal API key | Configured provider throttle | Source | Optional text-track provider |
 | MDBList | Movies, TV (lists) | Free MDBList key | Configured provider throttle | Source | List source only; off until switched on |
@@ -131,7 +131,7 @@ For MusicBrainz and Apple Music matches, a track keeps its tagged album. A relea
 | Issue Search | 1 | `title` | `/search/?query={title}&resources=issue&limit={limit}` | Comics |
 | Volume Search | 2 | `series` | `/search/?query={series}&resources=volume&limit={limit}` | Comics |
 
-**Notes:** Comic Vine supplies comic issue and volume metadata, including cover art and Comic Vine bridge identifiers. Series and issue hints are used for search and post-search ranking. Exact series + issue number + volume context is authoritative for comics; issue title wording is not allowed to reject an otherwise exact run/issue match. Accepted issue matches write issue-scoped fields (`issue_title`, `issue_description`, and `issue_source_url`) so issue detail pages do not reuse the parent series description as an issue synopsis.
+Comic Vine supplies issue and volume metadata and cover art. Library compares the run, issue number and volume before using an issue match. Each issue keeps its own title, synopsis, source link, writers, illustrators and characters. When the search result lacks credits, Library requests details for just the matched issue and verifies its ID, volume and number. A provider person ID can preserve a credit when Wikidata has no match.
 
 When an accepted issue match includes a volume ID, the Engine performs a volume
 lookup and records volume-scoped sequence facts such as issue count, start year,
