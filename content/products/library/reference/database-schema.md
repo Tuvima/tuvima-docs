@@ -1951,9 +1951,17 @@ Ordered log of all database writes, used for debugging and rollback analysis.
 | `new_values` | TEXT | JSON snapshot after change. NULL for DELETE. |
 | `created_at` | TEXT | Timestamp |
 
+### delivery_history_policy
+
+One local setting holds the retention period in days (0, 1, 7 or 30) and the earliest eligible collection time in UTC milliseconds. Off clears playback diagnostic intervals.
+
+### delivery_intervals
+
+The session ID and end time identify a credited interval. Start and end times are UTC milliseconds. A marker with equal start and end records an attempt. The first credited interval carries the start flag. The method records confirmed stream work or unknown. Deleting a related personal activity row cascades to these intervals. Backups exclude them.
+
 ### personal_activity
 
-Each person's own record of what they watched, listened to and read, and what they added to My list (Settings > Personal > Activity). Added by upgrade step `0009_personal_activity`. Every row keeps a **snapshot** of the item as it was at the time, so history still reads correctly after the media file or the work is deleted; for that reason `work_id` and `asset_id` have no foreign keys. Rows are **kept forever**: nothing prunes them, and only a server administrator removes history, by hand (**Delete history...**, which is logged). Photos and the View area are never recorded.
+Each person's own record of what they watched, listened to and read, and what they added to My list (Settings > My profile > Activity). Added by upgrade step `0009_personal_activity`. Every row keeps a **snapshot** of the item as it was at the time, so history still reads correctly after the media file or the work is deleted; for that reason `work_id` and `asset_id` have no foreign keys. Rows are **kept forever**: nothing prunes them, and only a server administrator removes history, by hand (**Delete history...**, which is logged). Photos and the View area are never recorded.
 
 | Column | Type | Notes |
 |---|---|---|

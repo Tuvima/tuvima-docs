@@ -126,10 +126,11 @@ When a backup is restored onto a Library that already holds a fixed file, every 
 
 See "What a backup file holds" above. The restore screens come in the next step.
 
-## Configuration tables (84)
+## Configuration tables (85)
 
 | Table | Why | Points at the catalogue | Left out | Only rows where |
 |---|---|---|---|---|
+| `delivery_history_policy` | Administrator choice of playback diagnostic retention. | none | none |
 | `accounts` | Sign-in accounts (each with a sign-in name) and their administrator and household settings. | none | none | all rows |
 | `account_credentials` | Password hashes, needed to sign in after a restore. | none | none | all rows |
 | `account_external_logins` | Links between an account and an outside sign-in provider. | none | none | all rows |
@@ -330,7 +331,7 @@ The rows a rescan rebuilds are not kept; the tables below say where a person's o
 | `song_fingerprints` | Each song's small fingerprint (tags, and a sound vector when an analyser exists) used for similar songs and radio; rebuilt from the library in the background. |
 | `media_versions` | The smaller mobile and High copies made beside each film; found again by name after a rescan. |
 
-## Transient tables (77)
+## Transient tables (78)
 
 None of these are kept.
 
@@ -373,6 +374,7 @@ None of these are kept.
 | `offline_variants` | Offline copies prepared for devices. |
 | `device_downloads` | What each device has downloaded. |
 | `device_photo_downloads` | Which photos each device has downloaded. |
+| `delivery_intervals` | Local playback diagnostics. Excluded from backups. |
 | `playback_telemetry_sessions` | Playback telemetry. |
 | `audiobook_listen_active_segments` | Audiobook listening in progress. |
 | `music_play_active_segments` | Music playing in progress. |

@@ -45,11 +45,15 @@ Use SQLite for records created or changed by product workflows:
 
 ## Library Admin Pages
 
-The Settings menu is flat: every row is a page, in three groups. **Personal** holds My profile (tabs Profile, Preferences, Activity, Taste, Linked accounts and, for administrators, Access & safety), Household (administrators only; one plain row per person) and Security & Devices. **Library** holds Libraries and Playback. **Server** holds General, Users & Households, Network & Remote Access, Tools, Local AI, Plugins, Integrations, Backups and System. There is no separate Library & Ingestion overview: Libraries is one page with five tabs (Libraries, Activity, Needs Review with its count, Matching and Rules), each at its own address (`/settings/libraries` and its tab addresses), with the live state as one status line above the table. Matching is the former Ingestion Flow, with the same content. A page's tabs may belong to different sections of the Dashboard; the menu model (`SettingsNav.MenuGroups`) names which section and sub-page each tab opens, and the row stays lit on every one of them. Retired addresses are not found and do not redirect. The shared tab style is the same one every other page uses.
+**Personal** contains My profile, Security & Devices and Household when you manage people. Preferences follow the active profile. This device applies to the current browser. Security & Devices starts with the account you used to sign in. Choose **People I manage** to inspect someone else’s sessions. In Household, open a person’s **Access & safety** tab to manage roles.
 
-Every page that has advanced settings (for example Playback, Users & Households, Network & Remote Access, Local AI, Backups and System) ends with the same last tab, **Advanced**: right-aligned, drawn with a gear icon and an amber tint, and opening on one warning line ("These settings are for experienced administrators. Everyday use never needs them."). Nothing advanced is shown outside that tab, so a setting stays next to the thing it changes and there is no single Advanced page.
+**Library** contains Libraries, Playback and Live TV. **Playback > Streaming** groups quality and conversion limits. Advanced contains hardware acceleration, optimized copies and checks.
 
-The Libraries status line and Activity tab are a read-heavy operational view, not a configuration editor and not a raw background-job log. Its Engine views (`GET /ingestion/queue-progress` and `GET /ingestion/presentation`) combine JSON-owned configuration with SQLite-owned state:
+**Server** includes Activity, General, Sign-ins & households, Network & Remote Access, Local AI, Plugins, Integrations, Backups and System. Availability depends on your role and installed features.
+
+Every page that has advanced settings (for example Playback, Sign-ins & households, Network & Remote Access, Local AI, Backups and System) ends with the same last tab, **Advanced**: right-aligned, drawn with a gear icon and an amber tint, and opening on one warning line ("These settings are for experienced administrators. Everyday use never needs them."). Nothing advanced is shown outside that tab, so a setting stays next to the thing it changes and there is no single Advanced page.
+
+The Libraries status line and Library jobs tab are a read-heavy operational view, not a configuration editor and not a raw background-job log. Its Engine views (`GET /ingestion/queue-progress` and `GET /ingestion/presentation`) combine JSON-owned configuration with SQLite-owned state:
 
 - JSON supplies configured source folders, provider definitions, and organization templates.
 - SQLite supplies lifecycle counts, the groups in flight and recently added, review reasons, provider health records, and pipeline progress.

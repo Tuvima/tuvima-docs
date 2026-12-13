@@ -1,6 +1,6 @@
 ---
 title: "Library activity"
-description: "See what Tuvima Library is doing right now and what each past import added, from Library activity and Playing now, two tabs under Server > General."
+description: "Use Server Activity to inspect playback, monitor performance, review local usage and check library jobs."
 audience: "user"
 category: "guide"
 product_area: "library"
@@ -9,9 +9,9 @@ status: early-access
 
 # Library activity
 
-Activity is the one place an administrator can answer two questions: "what is Library doing right now?" and "what did that import add?" It replaces the old Recently Added page and the single line of text on the Libraries page.
+Open **Settings > Server > Activity** as a server administrator. Use **Now** for active players, **History** to inspect sessions, **Usage** to compare days, **Performance** for server load and **Library jobs** to follow imports.
 
-Library activity is a tab under **Settings > Server > General** (General, Notifications, Library activity, Playing now). It used to be a tab on the Libraries page; Libraries is now only for managing your libraries. Open it by pressing the spinner in the top bar while library work runs. The spinner is blue while Library is scanning, identifying or fetching details, and green when everything is up to date. It appears only for administrators.
+Choose **Library jobs** or use the top-bar activity indicator during an import. The Activity tab inside a single library shows just its own jobs.
 
 ## Working now
 
@@ -51,10 +51,18 @@ Every library on the Libraries page has an Activity tab. It is the same timeline
 
 ## Playing now
 
-The **Playing now** tab beside Library activity lists everything being watched or prepared for playback, for every account and profile on the server. It is for administrators only. Each row has the cover, the title ("Show · S2E4" for an episode), who is watching and on which device, a plain label (Playing directly, Repackaging, Converting sound, Encoding picture, Waiting for a free slot), how far along it is, and how heavy it is on the computer. A title from a Vault library shows as "Vault title" with no cover or name.
+**Now** separates playing, paused and starting sessions from preparation work. Two players can share one conversion. A download or offline copy uses resources without adding a viewer. Narrow the list by person, device or delivery method. Expand a row to compare its source, conversion target and confirmed delivery. Unavailable measurements are left unknown.
 
-The **People** and **Device** filters narrow the list and are remembered on this device only. **Stop** ends one encode; if someone is watching it, a small dialog asks once and offers **Keep going**. **Stop all unwatched** ends every encode nobody is watching.
+**Stop** cancels one conversion. Check the affected players before confirming. If the viewers change, refresh and review them again. Direct playback has no conversion to cancel. Clear all filters before using **Stop all unwatched**. Set the paused allowance and automatic stop delay in **Settings > Playback > Streaming**.
 
-The Engine also stops an encode by itself two minutes after the last viewer leaves (a paused player counts as watching for ten minutes), and the Streaming limit now covers playback and offline copies together. Change both times under Settings > Playback > Advanced. The top-bar spinner also turns while an encode runs and opens Playing now when no library work is running.
+## History and usage
 
-The **General** tab starts with a **Right now** snapshot: two cards, "Adding to your library" and "Playing now", each linking to its tab.
+Select Watch or Listen, the number of days and an optional end date. Usage counts a play when the player first confirms forward motion. Viewer time excludes pauses, seeks and long reporting gaps. Two people playing for ten minutes together contribute twenty viewer-minutes and a peak of two. Days follow the server clock. A play that spans midnight starts once. Select a day or delivery method to see matching sessions.
+
+History separates the last position from the time actually played. A session can use several delivery methods. Usage counts it under the highest confirmed conversion cost in the period. Some clients, offline playback and live TV can leave gaps.
+
+The server stores up to **30 days** of new diagnostic intervals locally. Under **History > Local diagnostic history**, select 1 day, 7 days, 30 days or Off and apply the change. Shortening the period deletes expired intervals immediately. Off clears all intervals. Personal activity has separate controls. Deleting an entry there also removes its diagnostic intervals. Vault and personal-space items are excluded from reports.
+
+## Performance
+
+Choose a one-, five- or fifteen-minute window and a measurement. Compare Engine CPU and memory with conversion CPU, workers, occupied slots and queue length. Outgoing traffic is estimated from completed responses, so a large request can appear as a burst. Samples live in memory and start over after a restart. Expand **Recent samples** for exact values.

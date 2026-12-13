@@ -268,7 +268,7 @@ On a library's page you can drop files from your computer onto it (not on phones
 
 ## Set up View storage
 
-Use **Settings > Libraries** to choose the single managed View root. Use **Settings > Users & Households** for each enabled profile's Personal Space sources and devices.
+Use **Settings > Libraries** to choose the single managed View root. Use **Settings > Sign-ins & households** for each enabled profile's Personal Space sources and devices.
 
 **Import folder** copies files into managed storage. **Link existing folder** scans an outside folder read-only. Detaching a source does not delete files. Reconcile is an admin repair action.
 
@@ -285,9 +285,9 @@ Photos and Personal videos have an Import area, a Rejected area, an Activity tab
 
 How the reading and filing work is in [Documents in View](../explanation/documents-in-view.md).
 
-## Follow work in Operations
+## Follow library jobs
 
-Open **Settings > Libraries** and its **Activity** tab, or select the header activity icon. The status line above the table and the tab update on their own. They show what is being added now, what was added recently, and anything waiting on a provider or a missing tool.
+Open **Settings > Server > Activity > Library jobs**, or select the header activity icon. The status line above the table and the tab update on their own. They show what is being added now, what was added recently, and anything waiting on a provider or a missing tool.
 
 A checked or visible file does not mean the whole run is done. Matching, richer details, and file moves may still be in progress. Counts come from saved Engine state. Unknown values stay unknown.
 
@@ -309,7 +309,11 @@ These pages do not show secret values. [Set up providers](configuring-providers.
 
 ## Find other admin tools
 
-Settings has three groups. **Personal** holds My profile (tabs Profile, Preferences, Activity, Taste, Linked accounts and, for administrators, Access & safety), Household (administrators only) and Security & Devices. **Library** holds Libraries and Playback. **Server** holds General, Users & Households, Network & Remote Access, Tools, Local AI, [Plugins](using-plugins.md), Integrations, Backups and System. Every page with advanced settings keeps them on one last tab named **Advanced** (gear icon, amber, with the line "These settings are for experienced administrators. Everyday use never needs them."); nothing advanced appears anywhere else. Your role and the Engine's supported actions control which tools you can use.
+**Personal** contains My profile, Security & Devices and Household when you manage people. Preferences follow the active profile. This device applies to the current browser. Security & Devices starts with the account you used to sign in. Choose **People I manage** to inspect someone else’s sessions. In Household, open a person’s **Access & safety** tab to manage roles.
+
+**Library** contains Libraries, Playback and Live TV. **Playback > Streaming** groups quality and conversion limits. Advanced contains hardware acceleration, optimized copies and checks.
+
+**Server** includes Activity, General, Sign-ins & households, Network & Remote Access, Local AI, Plugins, Integrations, Backups and System. Availability depends on your role and installed features.
 
 Developer Tools is for admin use on a development library, when enabled. Reset & Seed clears the catalog and derived intake state, then queues known test files. It keeps users, sources, and access rules. Advanced resets need a separate confirm step.
 
