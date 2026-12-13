@@ -15,7 +15,7 @@ Use Settings in Tuvima Library to create libraries, add folders and check backgr
 
 Libraries is **Settings > Libraries** (in the Library group of the Settings menu), in two levels. Each has its own address, so Back and a reload keep your place, and the page title above it shows where you are; a library or area page has one link back to the level above.
 
-1. **The Libraries page** opens on a status line (what is being added now, what is waiting and what needs you) above the table, and has five tabs: **Libraries**, **Activity**, **Needs Review** (with its count), **Matching** and **Rules**. There is no separate overview page. The **Libraries** tab is one table under a row of area chips. The chips are **All**, **Watch**, **Listen**, **Read** and **View** (and **Vault** for an administrator who may open it), each in its area's color with a count. Press one to narrow the table to that area; Library remembers your choice for your profile, and `?area=listen` in the address opens it on Listen. Under the chips, an **In your collection** card counts what you own by kind, as a grid of equal cells (icon, count and name), each kind in its own color. In the table, a row has the library's name with its icon in the kind's color and content type, an area tag, what it holds ("3 folders · 1,284 titles", or "Nothing added yet"), a **folder count** and a status: **Healthy**, **N files not identified**, **N need review**, **Folder offline** or **Scanning**. A library with no folders is not listed at all. The folder count ("3 folders") is a button: press it to see the library's real paths. Each folder has small status icons: a green check when Library can reach it, an amber triangle when it cannot (with the reason in words), a grey lock for Read-only, a purple pencil for Managed, and a **Copy** button. A long path is shortened in the middle, and its tooltip shows the whole path. Every row has one **Edit** button. The **Import folder** is always the first row, under every chip (see [Import folder](#import-folder)). Files that Library could not identify and items in Needs Review are two different counts and two separate links. The whole row opens the library. An area with nothing in it says "No {Area} libraries yet" with one **Add a {Area} library** button, and with no libraries at all the page says "No libraries yet" with **Add library**. Vault libraries are listed only under the Vault chip, with a small lock beside the name. The **Rules** tab holds **Rules for every library** (see [Rules for every library](#rules-for-every-library)). On a phone the chips scroll sideways and the rows become cards; the page is view-only there.
+1. **The Libraries page** opens on a status line (what is being added now, what is waiting and what needs you) above the table, and has three tabs. Use **Libraries** to manage folders and **Needs Review** for decisions. Manage identification services under **Settings → Server → Connections**. **Rules** controls how Library handles your files. There is no separate overview page. The **Libraries** tab is one table under a row of area chips. The chips are **All**, **Watch**, **Listen**, **Read** and **View** (and **Vault** for an administrator who may open it), each in its area's color with a count. Press one to narrow the table to that area; Library remembers your choice for your profile, and `?area=listen` in the address opens it on Listen. Under the chips, an **In your collection** card counts what you own by kind, as a grid of equal cells (icon, count and name), each kind in its own color. In the table, a row has the library's name with its icon in the kind's color and content type, an area tag, what it holds ("3 folders · 1,284 titles", or "Nothing added yet"), a **folder count** and a status: **Healthy**, **N files not identified**, **N need review**, **Folder offline** or **Scanning**. A library with no folders is not listed at all. The folder count ("3 folders") is a button: press it to see the library's real paths. Each folder has small status icons: a green check when Library can reach it, an amber triangle when it cannot (with the reason in words), a grey lock for Read-only, a purple pencil for Managed, and a **Copy** button. A long path is shortened in the middle, and its tooltip shows the whole path. Every row has one **Edit** button. The **Import folder** is always the first row, under every chip (see [Import folder](#import-folder)). Files that Library could not identify and items in Needs Review are two different counts and two separate links. The whole row opens the library. An area with nothing in it says "No {Area} libraries yet" with one **Add a {Area} library** button, and with no libraries at all the page says "No libraries yet" with **Add library**. Vault libraries are listed only under the Vault chip, with a small lock beside the name. The **Rules** tab holds **Rules for every library** (see [Rules for every library](#rules-for-every-library)). On a phone the chips scroll sideways and the rows become cards; the page is view-only there.
 
 **Why chips instead of a side list.** The old two-pane layout made you pick an area before you could see anything, and it hid how much you own. One table with chips lets you scan everything at once and narrow only when you want to, and it is the same table on the Home page, in setup and on a phone.
 
@@ -169,20 +169,18 @@ Open the library and pick its **Activity** tab. It lists what has happened in th
 
 ## Add your own YouTube key
 
-A library of the YouTube kind also has a **Lookup** tab. YouTube lookup works without a key: it finds a video's title, channel and thumbnail from the video ID, and the tab says **Using the shared key**. A free key of your own adds the description and upload date, and then says **Using your key**. Only video IDs are sent to YouTube, never your files.
-
-To get a key, open **How do I get a key?** on the tab:
+Open the YouTube library’s **Lookup** tab. Basic lookup uses a video ID to get the title, channel and thumbnail without a key. Your own key adds the description and publication date. YouTube receives the video ID. Your files stay on your server. To get a key, open **How do I get a key?** on the tab.
 
 1. Sign in to the [Google Cloud console](https://console.cloud.google.com/apis/credentials) with a Google account and create a project. Any name will do.
 2. Open YouTube Data API v3 for that project and choose **Enable**.
 3. Open Credentials, choose **Create credentials**, then **API key**.
 4. Copy the key, paste it into the field on the Lookup tab and choose **Save**.
 
-**Save** checks the key with YouTube before keeping it, and **Test key** checks it without saving. The key is kept on your server in the secrets store, never in the data store, and is never shown again or written to a log: the field only says that a key is saved. **Remove** deletes it and goes back to the shared key. Only administrators can change the key, and on a phone the tab shows the state and the steps but cannot change anything.
+**Save** checks the key with YouTube before keeping it, and **Test key** checks it without saving. The key is kept on your server in the secrets store, never in the data store, and is never shown again or written to a log: the field only says that a key is saved. **Remove** deletes it and restores basic lookup without a key. Only administrators can change the key, and on a phone the tab shows the state and the steps but cannot change anything.
 
 ## Rules for every library
 
-The **Rules for every library** card sits under the table on the Libraries page. It holds **When the same file arrives twice** (**Keep one copy** or **Keep both**), **Embed artwork in files** and the write schedule. A library's own naming and file rules are on its **File handling** tab, two cards across on a wide window; there is no separate Advanced section any more.
+Open **Settings → Libraries → Rules** to find **Rules for every library**. It holds **When the same file arrives twice** (**Keep one copy** or **Keep both**), **Embed artwork in files** and the write schedule. A library's own naming and file rules are on its **File handling** tab, two cards across on a wide window; there is no separate Advanced section any more.
 
 ### When changes reach your files
 
@@ -287,7 +285,7 @@ How the reading and filing work is in [Documents in View](../explanation/documen
 
 ## Follow library jobs
 
-Open **Settings > Server > Activity > Library jobs**, or select the header activity icon. The status line above the table and the tab update on their own. They show what is being added now, what was added recently, and anything waiting on a provider or a missing tool.
+Follow the activity link above the libraries table, select the header activity icon, or open **Settings → Server → Activity → Library jobs**. The status line and tab update automatically. They show current work, recent additions and anything waiting on a service or missing tool.
 
 A checked or visible file does not mean the whole run is done. Matching, richer details, and file moves may still be in progress. Counts come from saved Engine state. Unknown values stay unknown.
 
@@ -301,11 +299,9 @@ Items are listed under the day they first became Ready. There are no batches to 
 
 ## Fix review and provider problems
 
-[Needs Review](resolving-reviews.md) holds items that need a human decision. Work still waiting or retrying shows on the Activity tab. The **Needs Review** tab of Libraries lists the same items with a count. Review reasons include weak matches, duplicates, failed lookups, naming issues, and conflicting details.
+Open **Settings → Libraries → [Needs Review](resolving-reviews.md)** for items that need a decision, such as a duplicate or two likely matches. Check **Library activity** for work still in progress.
 
-**Plugins** lists metadata sources beside plugins and shows setup, key state, health and tests on each source's page; the **Matching** tab of Libraries keeps the order in which sources are tried, where source priorities are set. Healthy, Degraded, Offline, Disabled, Missing Configuration, and Unknown mean different things. No health result does not mean a provider is healthy.
-
-These pages do not show secret values. [Set up providers](configuring-providers.md) before retrying a lookup that failed because of setup.
+If several items need the same connection, [connect the service](configuring-providers.md) once under **Settings → Connections**. Verify the saved account if a key was rejected. A temporary outage can clear on its own. For one incorrect result, open the item to correct it. Tuvima chooses the source order automatically.
 
 ## Find other admin tools
 
@@ -313,7 +309,7 @@ These pages do not show secret values. [Set up providers](configuring-providers.
 
 **Library** contains Libraries, Playback and Live TV. **Playback > Streaming** groups quality and conversion limits. Advanced contains hardware acceleration, optimized copies and checks.
 
-**Server** includes Activity, General, Sign-ins & households, Network & Remote Access, Local AI, Plugins, Integrations, Backups and System. Availability depends on your role and installed features.
+**Server** includes Activity, General, Sign-ins & households, Network & Remote Access, Local AI, Connections, Plugins, Integrations, Backups and System. Availability depends on your role and installed features.
 
 Developer Tools is for admin use on a development library, when enabled. Reset & Seed clears the catalog and derived intake state, then queues known test files. It keeps users, sources, and access rules. Advanced resets need a separate confirm step.
 

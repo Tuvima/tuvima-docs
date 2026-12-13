@@ -42,6 +42,14 @@ Universe page Connections (`/universe/{qid}/overview`, built by `UniverseConnect
 
 ---
 
+## Credits and story connections
+
+Real people and fictional characters have separate identities. The primary credit query looks at contributor arrays and falls back to claims or single values. A person’s page lists eligible credits on accessible works. The broader person enrichment table can include other associations, so it is unsuitable as a filmography.
+
+The normal music bridge resolves the album. The TV bridge resolves the show. A shared performer can connect an album to a film even if neither belongs to a narrative universe. Sharing an actor does not join the two stories.
+
+An appearance belongs to a particular Work. An issue without a Work QID can retain ComicInfo character names and direct Comic Vine character IDs. A series match, a cover reference or a name alone cannot establish a shared appearance. Library can link direct observations across sources when an unambiguous Wikidata character record confirms the Comic Vine ID. The viewer still needs access to both files, and spoiler preferences still apply.
+
 ## Narrative Root Resolution
 
 Before the graph can be built, the Engine determines which Universe a work belongs to. There is one Universe record per Wikidata ID: the `narrative_roots` row. The Universe shelf the Library shows (`collections.universe_qid` on a Universe collection) and the graph root are the same record, chosen by one rule, `UniverseIdentityRule` (Domain), which both `ParentCollectionResolver` (Series shelves) and `NarrativeRootResolver` (works) use:

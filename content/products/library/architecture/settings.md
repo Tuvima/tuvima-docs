@@ -49,7 +49,7 @@ Use SQLite for records created or changed by product workflows:
 
 **Library** contains Libraries, Playback and Live TV. **Playback > Streaming** groups quality and conversion limits. Advanced contains hardware acceleration, optimized copies and checks.
 
-**Server** includes Activity, General, Sign-ins & households, Network & Remote Access, Local AI, Plugins, Integrations, Backups and System. Availability depends on your role and installed features.
+**Server** includes Activity, General, Sign-ins & households, Network & Remote Access, Local AI, Connections, Plugins, Integrations, Backups and System. Availability depends on your role and installed features.
 
 Every page that has advanced settings (for example Playback, Sign-ins & households, Network & Remote Access, Local AI, Backups and System) ends with the same last tab, **Advanced**: right-aligned, drawn with a gear icon and an amber tint, and opening on one warning line ("These settings are for experienced administrators. Everyday use never needs them."). Nothing advanced is shown outside that tab, so a setting stays next to the thing it changes and there is no single Advanced page.
 

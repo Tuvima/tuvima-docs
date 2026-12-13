@@ -13,7 +13,7 @@ tags:
 
 # Wikidata Property Map
 
-This table describes properties actually requested by `config/providers/wikidata_reconciliation.json`. Entity-valued properties retain both a localized display label and a QID in `canonical_value_arrays`; Smart Collection rules persist the QID as identity.
+This reference lists identifiers and relationships. Check the active scopes and property groups in `config/providers/wikidata_reconciliation.json` to see which ones are requested. A property listed here may have no value for a particular work.
 
 ---
 
@@ -41,7 +41,7 @@ This table describes properties actually requested by `config/providers/wikidata
 | P57 | `director` | Work | 0.9 | Entity-valued |
 | P161 | `cast_member` | Work | 0.9 | Entity-valued, capped at 20 |
 | P987 | `narrator` | Work | 0.9 | Entity-valued |
-| P725 | `voice_actor` | Work | 0.9 | Entity-valued |
+| P725 | Voice actor | Work | — | Requested as a voice credit. Pairing it with a particular character requires evidence for that role. |
 | P58 | `screenwriter` | Work | 0.9 | Entity-valued |
 | P86 | `composer` | Work | 0.9 | Entity-valued |
 
@@ -151,6 +151,8 @@ Bridge identifiers are external IDs used to cross-reference Wikidata entities wi
 
 ### Comics & Anime
 
+Use the issue and series identifiers separately. Universal Decimal Classification (P1190) cannot establish a comic match. A series match cannot prove that a specific character appears in an issue.
+
 | P-code | Identifier | Notes |
 |--------|-----------|-------|
 | P3589 | GCD Series ID | Grand Comics Database |
@@ -163,7 +165,11 @@ Bridge identifiers are external IDs used to cross-reference Wikidata entities wi
 
 | P-code | Identifier | Notes |
 |--------|-----------|-------|
-| P434 | MusicBrainz ID | Used for music identity bridging |
+| P434 | MusicBrainz artist ID | Identifies an artist or group |
+| P436 | MusicBrainz release group ID | Album |
+| P5813 | MusicBrainz release ID | Particular edition |
+| P4404 | MusicBrainz recording ID | Individual recording |
+| P435 | MusicBrainz work ID | Composition |
 | P1902 | Spotify ID | |
 | P1953 | Discogs ID | |
 | P3398 | Audible ID | |

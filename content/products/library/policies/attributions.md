@@ -102,7 +102,13 @@ Model weights are downloaded separately according to configured model URLs and t
 | Wikimedia Commons | Public media assets such as images when linked through Wikimedia data |
 | Tuvima.Wikidata | Tuvima's .NET integration library for Wikidata/Wikipedia reconciliation and graph behavior |
 | MusicBrainz | Music metadata and identifiers |
-| TMDB | Movie and TV metadata, identifiers, images, and ratings where configured |
+| [TMDB](https://www.themoviedb.org/) | This product uses the TMDB API but is not endorsed or certified by TMDB. |
+| [TheTVDB](https://thetvdb.com/) | Metadata provided by TheTVDB. |
+| [Fanart.tv](https://fanart.tv/) | Selected backgrounds and logos on supported releases |
+| [Cover Art Archive](https://coverartarchive.org/) | Music cover images supplied through MusicBrainz and the Internet Archive. Rights in the images remain with their owners. |
+| [YouTube](https://www.youtube.com/) | Public video details and thumbnails for saved videos |
+| [Open Library](https://openlibrary.org/) | Book records and reading lists |
+| [Audnexus](https://audnex.us/) | Optional audiobook edition checks in test builds, disabled by default |
 | Apple APIs | Book, audiobook, and music metadata where configured |
 | Comic Vine identifiers | Comics metadata and bridge identifiers where configured |
 | LRCLIB | Lyrics where configured |
