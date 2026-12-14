@@ -1,6 +1,6 @@
 ---
 title: "Passwords and who can sign in from outside"
-description: "Learn why every sign-in from outside your home needs a password or passkey, how Library decides what counts as outside, and what the Passwords step does."
+description: "Check who can use a password, passkey or linked household Tuvima ID away from home and what administrators need to set up."
 audience: administrator
 category: guide
 product_area: networking
@@ -9,13 +9,9 @@ status: early-access
 
 # Passwords and who can sign in from outside
 
-Library has one rule for away-from-home access, and it is the same on every route:
+Use a password or passkey to sign in from outside, or use a linked household Tuvima ID when available. An account set up for this computer only must first be secured. Kids limits and profile PINs still apply.
 
-> **Anyone signing in from outside your home needs a password or a passkey. A profile with neither stays home only.**
-
-This page explains the rule, how Library decides what counts as "outside", what the **Passwords** step shows you, and what to do about each profile.
-
-> **Exception: your Tuvima address.** While the secure connection and your Tuvima address are in use and your server is linked to Tuvima ID, a visit from outside signs in with Tuvima ID only. A local password or passkey is not accepted on that address, so there is nothing to guess from the internet. See [Open the door](open-the-door.md). The password rule on this page still applies to your own port, tunnel, proxy or Tailscale route, and to a server that is not linked.
+**Using your linked Tuvima address** requires Tuvima ID from outside. A local password alone cannot sign you in on that route. An administrator using Tuvima ID also needs a local password or passkey on the account and two-step verification at Tuvima ID. Switching profiles never transfers the linked person's administrator permissions. See [Open the door](open-the-door.md).
 
 ## Why the rule exists
 
@@ -64,25 +60,21 @@ Three consequences are worth knowing.
 
 ## What the Passwords step shows
 
-In the guided flow, step 3 is **Passwords**. It reads the sentence "Away from home, every sign-in needs a password or passkey. Profiles without one will keep working at home but cannot sign in from outside." and lists every profile with its state:
+Step 3 checks the sign-in options saved on your server. It never signs anyone in. Use the **Test** step to verify the connection.
 
-| What you see | What it means | What you can do |
-|---|---|---|
-| Password set, reachable away from home | The profile has a password or passkey and a sign-in name to sign in with. | Nothing. |
-| No password, home only | The profile works at home, and an outside sign-in is refused. | **Set a password**, or leave it as home only. |
-| No password, home only (for example a living-room TV profile) | Same. A shared TV profile often should stay this way. | **Keep home only**. |
+| What you see | What to check |
+|---|---|
+| Sign-in options are set up | People have local credentials or an eligible household Tuvima ID. Check which method your connection requires. |
+| Home only | Choose **Set a password** to open user settings. If you expect a household Tuvima ID to work, check the household link and whether Tuvima ID sign-in is currently available. |
+| The server administrator has no password | Set a password or passkey for an enabled server administrator, then choose **Check again**. |
 
-Choosing **Set a password** opens the same dialog used elsewhere in Library, in **Settings → Security & Devices** and **Users & Households**. A sign-in that works away from home is a sign-in name plus a password or passkey; no email address is asked for. See [Account security](../account-security.md).
+## The administrator requirement
 
-Nothing is forced on anyone except the administrator below. Profiles you leave alone simply stay home only.
-
-## The administrator needs a password to continue
-
-The **Continue** button stays disabled until the administrator doing the setup has a password. Reason: if you set up outside access and the only administrator profile has no password, that profile cannot sign in from outside, and you would be locked out of Library's settings exactly when you are away from home and want to fix something.
+**Continue** stays disabled until at least one enabled server administrator has a local password or passkey. A household link cannot satisfy this requirement. When pairing a phone or TV, leave the approval screen open while you confirm the device. If the server asks the app to wait, the app can check again while the code is valid.
 
 If you began with **Use Tuvima on this computer** (no password, name only), secure the account first: **Settings → Security & Devices → Password**, then **Secure your account**. See [Account security](../account-security.md#secure-a-this-computer-account). The Passwords step offers the same.
 
-## What happens to someone without a password who tries from outside
+## What happens when someone has no eligible sign-in from outside
 
 - They are refused at sign-in with a plain message.
 - The attempt shows in **Recent sign-ins from outside** on the Test step, marked as blocked and why, for example "blocked, no password".
