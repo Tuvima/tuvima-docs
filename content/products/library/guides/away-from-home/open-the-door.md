@@ -11,7 +11,7 @@ status: early-access
 
 Library can open one door in your router by itself and answer on it with its own secure (HTTPS) connection, so your phone can reach your Library from anywhere without Tailscale, a tunnel or a proxy. Nothing is opened until you press **Open the door** on Settings > Network & Remote Access > Remote access. No video ever passes through Tuvima: your phone connects straight to your home.
 
-> **Early Access.** The secure address and its certificate come from Tuvima ID, which is not available yet. Until it is, the card says "The secure connection is not available yet" and opens nothing. Development builds use a stand-in test certificate so the card can be tried end to end.
+> **Early Access.** If the certificate source is unavailable, Library will not ask your router to open a port. The secure address and certificate require Tuvima ID in a production build.
 
 ## What you will see
 
@@ -21,7 +21,7 @@ Press **Open the door**. Three steps tick off one by one:
 2. **Port opened.** The router agreed. Library says "Library opened port 29443 on your router".
 3. **Secure connection ready.** Library's own secure connection answers with its certificate. After the first time you may be asked to restart Library once so the secure connection can start.
 
-The default port is 29443, a high number that common software does not use. You can change it in Advanced.
+The default port is 29443. Use the Remote access guide to choose an available port. Opening the port, choosing another port and retrying a mapping all require an enabled server administrator with a password or passkey. Library checks these requirements again at startup and before renewing the mapping. If your router reports a shared internet address, Library warns you. If it learns this only after opening the port, it asks the router to remove the mapping.
 
 ## Your Tuvima address and the outside check
 

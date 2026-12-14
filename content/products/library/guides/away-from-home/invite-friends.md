@@ -1,31 +1,21 @@
 ---
-title: "Invite friends to your Library through the apps"
-description: "Create a one-time invitation as a link and QR code, choose what a friend can see, and learn how it opens the Library app or the app store, with a browser fallback."
+title: "Invite friends to your Library"
+description: "Create a one-time link or QR code, choose what a friend can see and help them accept an invitation in their browser."
 audience: administrator
 category: guide
 product_area: networking
 status: early-access
 ---
 
-# Invite friends to your Library through the apps
+# Invite friends to your Library
 
-Once your Library can be reached from outside, you can let a friend or relative in without giving them your password or doing anything on their device. You create an **invitation**, which is a link and a QR code. They scan it with their phone. It opens the Library app already pointed at your server, they choose a password or a passkey, and they are in. Nobody types an address.
-
-## The idea, and why it goes through the apps
-
-The route is the Library **app** on their phone, tablet or TV, not a web page, for three reasons:
-
-- The app already holds the connection to your server and the sign-in, so your friend does not have to bookmark an address or keep a browser tab.
-- The app switches addresses by itself when your friend is on your home network or away from it (the Android app does this today; see [Native clients](../../product/native-clients.md)).
-- A mobile browser is the fallback, not the route.
-
-An invitation uses the same system as adding someone in **Settings → Users & Households**. It is not a separate, weaker kind of account.
+Create an invitation so someone can sign in to your Library with their own account and use only the profiles you select. They can open a link or scan a QR code to finish in their browser. They can then pair a phone or TV app.
 
 ## What a friend needs
 
 - Away-from-home access that works. Run the **Test** step first. See [Testing and troubleshooting](testing-and-troubleshooting.md).
 - With **Tailscale**, the friend must also be able to reach your private address, so they need Tailscale too, and you must share your server with them or invite them to your Tailscale network. Then the invitation works as below. This is the extra effort Tailscale asks of every person. See [Tailscale](tailscale.md).
-- With an **own address** (tunnel, Caddy, nginx, router door), the friend needs nothing but the Library app.
+- With an **own address** (tunnel, Caddy, nginx or router door), the friend can accept the invitation in a browser.
 
 ## Create an invitation
 
@@ -44,7 +34,7 @@ The guided flow offers a **Share with friends** card in the **Choose** step, and
    - **Copy** buttons,
    - when it expires.
 
-Library does not send email for you, and it never asks for an email address. You send the link or show the QR yourself, in a private message or in person.
+Share the link or QR code privately. If your server offers delivery through Tuvima ID, you can also send an invitation by email.
 
 ## What the invitation can and cannot do
 
@@ -62,16 +52,10 @@ Treat the link like a password until it is used. Send it privately, and do not p
 ## What your friend does
 
 1. **Scan the QR code** with their phone's camera, or open the link.
-2. **If the Library app is installed**, it opens with your server's address and the invitation already filled in, using the same pairing the app uses for any device.
-3. **If it is not installed**, the link's page sends them to their phone's app store (Apple App Store or Google Play) to install the Library app. Afterwards the invitation carries on where it left off.
-4. They see the sign-in name the invitation was made for and **choose a password**, or set up a **passkey**.
-5. They are signed in, and see only what you chose.
+2. **Finish in the browser.** Check the sign-in name and choose a password. If the invitation offers Tuvima ID, your friend can use that option instead.
+3. Once signed in, they can use the profiles you selected. They can also pair the Library app or a TV using its device code.
 
-For a TV, the friend signs in on their phone and pairs the TV with the usual device code. Apps that exist today are listed on [Native clients](../../product/native-clients.md).
-
-## If the app is not an option
-
-A mobile web browser still works. The link opens a page in the browser, they choose a password there, and they sign in on that page afterwards. Use it for a device with no app. Passkeys in a browser need the address to be your secure address. See [HTTPS and certificates](https-and-certificates.md).
+The one-time invitation stays in the browser. Store links, when available, open the app listing without the invitation code. See [Native clients](../../product/native-clients.md) for supported devices.
 
 ## If it does not work
 
@@ -79,7 +63,6 @@ A mobile web browser still works. The link opens a page in the browser, they cho
 |---|---|
 | "This invitation is not valid" | It was already used or has passed 7 days. Make a new one. |
 | The page does not load | Your outside address is not reachable from their network. Run the Test step. With Tailscale, they must be connected to Tailscale. |
-| The app store opens, but the app is not there for their device | Use the browser fallback. |
 | They can sign in but see nothing | Check the household and libraries in **Settings → Household**. |
 
 ## Taking it back
