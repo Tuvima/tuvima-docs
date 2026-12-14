@@ -192,9 +192,9 @@ The Engine deletes the whole group as one action under one preview fingerprint. 
 
 ## Recycle bin
 
-Library types with the Recycle bin switched on keep deleted files in the bin until they are put back or removed for good. A small **Recycle bin · 38 items · 24 GB** entry sits at the foot of a library page when the bin holds something for that type, and **Recycle bin** is in the profile menu for everyone except Kids profiles. The bin opens narrowed to the page you came from, with **Show all** one tap away.
+Library types with the Recycle bin switched on keep deleted files in the bin until they are put back or removed for good. Adult profiles see **Recycle bin** in the profile menu and a **Recycle bin · 38 items · 24 GB** link at the foot of a library page when the bin holds something for that type. Kids profiles see neither link. The bin opens narrowed to the page you came from, with **Show all** one tap away.
 
-Administrators see every item with who deleted it, when, and how many days it has left, and can **Put back**, **Delete now** or **Empty recycle bin** (always after a confirmation with the size). Other adult profiles see the items and can **Ask to keep**, which tells the administrators. Anything a profile may not see is one line, "Other media: 12 items, 9.1 GB", with no names or kinds, and a Kids profile sees only the totals.
+Administrators see every item with who deleted it, when, and how many days it has left, and can **Put back**, **Delete now** or **Empty recycle bin** (always after a confirmation with the size). Other adult profiles see the items and can **Ask to keep**, which tells the administrators. Anything a profile may not see is one line, "Other media: 12 items, 9.1 GB", with no names or kinds. A Kids profile that opens the Recycle bin address goes Home before the Dashboard requests any bin contents.
 
 The bin empties itself after 90 days (the number of days is `recycle_bin_retention_days` in `maintenance.json`; 0 means never). Administrators are told when items are within 7 days of leaving, with a card on Overview, and can **Review** or **Keep them**.
 
