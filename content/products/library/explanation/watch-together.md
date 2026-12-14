@@ -73,10 +73,10 @@ Chat and reactions are part of Tuvima's own subscription service, not a general 
 - **The room's heading is your server's name,** as the owner set it on Tuvima ID, for example "Faruqi Library".
 - **Limits.** Each server can have 3 chat rooms open, each room holds 25 seats, and a message is at most 500 characters. Library shows these as quiet notes when a limit is reached.
 - **No history.** Someone who joins late sees an empty room, not what was said before.
-- **Kept only while the session lasts.** Chat is kept only while the session lasts and is deleted within 10 minutes after it ends. While it is kept, Tuvima can read it: it is **not end-to-end encrypted**.
+- **Kept only while the session lasts.** Chat is **not end-to-end encrypted**. Tuvima’s service can read messages during the session. The room and its messages are deleted when the session ends.
 - **Turning chat on or off.** Any member can turn chat on or off for a session with **Chat for this session**. Off closes the room and leaves playback alone.
-- **Mute and block.** Anyone can mute a person (only on their own screen, and nobody is told) or block them (you hide each other, in every room on this server). There is no Report button: the server's administrators look after their own chat, and Tuvima staff don't review it.
-- **Removing someone.** An administrator can choose **Remove from chat** for a person. This removes the Tuvima ID they sit under, so every profile under it loses its seat in every room, now and later. **Undo** lets them back.
+- **Mute and block.** Anyone can mute a person (only on their own screen, and nobody is told) or block them (you hide each other, in every room on this server). Only the server owner moderates chat. Tell the owner if you need help. Tuvima staff never review chat.
+- **Removing someone.** The server owner can choose **Remove from chat** for a person. This removes the Tuvima ID they sit under, so every profile under it loses its seat in every room, now and later. **Undo** lets them back.
 - **If chat cannot be reached,** the player says "Chat is unavailable" and carries on. If the plan that covers chat ends, Library shows "Chat is paused" and watching together carries on as before.
 - **Server setting.** Chat needs the Tuvima Social address in `config/tuvima-id.json` (`social_url`, see [Configuration](../reference/configuration.md#configtuvima-idjson)). While it is empty, chat stays off and nothing is sent to Tuvima Social.
 

@@ -1142,11 +1142,11 @@ Chat text never passes through the Engine and is never stored by it. The Engine 
 | GET | `/api/v1/watch-together/chat/card` | The first-use card, one wording for every app: `title`, `points` (six lines), `accept`, `decline`, and `agreed`, whether the caller's profile has agreed. | Required (playback read) |
 | PUT | `/api/v1/watch-together/chat/card` | Body `{ "agreed": true }` when the person chooses Chat, or `false` for "Show it again" in Settings. Kept once for each profile, on every device. Answers the card. | Required (playback write) |
 | POST | `/api/v1/watch-together/chat/removals` | Body `{ "profileId" }`. An administrator removes the Tuvima ID that profile sits under from this server's chat: every profile under it, in every room, now and later. `204`; `404` when that person has never signed in to chat here. | Effective administrator |
-| POST | `/api/v1/watch-together/chat/removals/undo` | Same body. Lets them back. `204`. A removal made by Tuvima staff cannot be undone this way. | Effective administrator |
+| POST | `/api/v1/watch-together/chat/removals/undo` | Same body. Lets them back. `204`. | Effective administrator |
 
 Refusals use the usual problem answer with a `code` (`chat_not_in_plan`, `chat_unavailable`, `chat_room_limit`, `needs_tuvima_id`, `chat_off`) and a plain sentence.
 
-**What Tuvima Social holds.** Caps are fixed per server: 3 open rooms, 25 seats per room and 500 characters per message. A late joiner sees no earlier messages. Messages are kept only while the room is open and deleted within 10 minutes after it closes. Chat is not end-to-end encrypted.
+**What Tuvima Social holds.** Caps are fixed per server: 3 open rooms, 25 seats per room and 500 characters per message. A late joiner sees no earlier messages. Messages are deleted when the session ends. Chat is not end-to-end encrypted. Only the server owner moderates chat. Tuvima staff never review it.
 
 **The chat pass (Dashboard).** A 6-hour pass for Tuvima Social comes from Tuvima ID when someone signs in to the Dashboard with Tuvima ID, or from an app's own chat sign-in. The Dashboard keeps it only for that browser session, in memory. Its own two small actions are read by the Dashboard's pages only: requests from another site are refused (`403`), a request with no sign-in gets `401`, and answers are never cached (`Cache-Control: no-store`).
 
