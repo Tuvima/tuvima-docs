@@ -223,7 +223,11 @@ See "What a backup file holds" above. The restore screens come in the next step.
 | `profile_radio_settings` | A person's Familiar, Mixed or Adventurous choice for radio. | none | none | all rows |
 | `internet_radio_settings` | Whether an administrator turned the optional internet radio directory on (it is off until then). | none | none | all rows |
 
-## Personal state tables (20)
+## Personal state tables (21)
+
+Private document tags belong to the profile that added them. To include a tag in a portable backup, the Library needs a fingerprint from an original media file in the document’s folder or a subfolder. It skips tags without that fingerprint and tags on Vault documents.
+
+After a scan, the Library looks for that fingerprint and a digest of the document’s relative path and size. A unique match can restore the tag even if the document ID changed. A missing or ambiguous match waits under the usual retention rules. Moving or resizing the document can prevent a match. A replacement of the same size at the same relative path under the same media fingerprint can receive the original tag.
 
 | Table | Why | Owner column | Points at the catalogue | Left out |
 |---|---|---|---|---|
@@ -239,6 +243,7 @@ See "What a backup file holds" above. The restore screens come in the next step.
 | `user_taste_profiles` | A person's taste profile. | `user_id` | none | none |
 | `profile_reactions` | A person's reactions (likes and dislikes) to titles and other items. | `profile_id` | `entity_id` (other) | none |
 | `profile_saved_items` | Items a person saved (favourites and watch later). | `profile_id` | `entity_id` (other) | none |
+| `profile_document_tags` | Private tags a person added to supporting documents. | `profile_id` | `extra_id` (document extra) | Tags without a usable media fingerprint and tags on Vault documents |
 | `profile_taste_overrides` | Genres and tastes a person switched on or off. | `profile_id` | none | none |
 | `profile_work_preferences` | A person's own tags and preferences for a title. | `profile_id` | `work_id` (work) | none |
 | `profile_person_preferences` | A person's own tags and preferences for a creator or performer. | `profile_id` | `person_id` (person) | none |
