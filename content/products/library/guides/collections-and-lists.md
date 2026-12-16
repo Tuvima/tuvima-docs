@@ -19,7 +19,7 @@ Formats of one title (the ebook and the audiobook of Dune) are variants of that 
 - Administrators can also make a collection for everyone, or share one with selected profiles. The last step of the builder asks who the collection belongs to (**Owner** and **Audience**).
 - Kids profiles do not see New collection.
 - Adding a title to a collection or playlist you may edit works on a computer, a tablet and a phone. TVs show collections and rows but do not change them.
-- Making or editing a collection or playlist works on a phone too. On a phone or an upright tablet the builder is a full-screen sheet, like the editor: the title, a **...** menu (with **Delete collection**) and Close on one line, the tabs in one row that scrolls sideways, and Cancel and Save fixed at the bottom above the keyboard. Rule groups have **Move up** and **Move down** buttons, so nothing needs dragging. It is the same builder with the same rules, arranged to fit the screen, because most people use only their phones and one builder is one thing to learn.
+- Making or editing a collection or playlist works on a phone too. On a phone or an upright tablet the builder is a full-screen sheet, like the editor: the title, a **...** menu (with **Delete collection**) and Close on one line, a section selector, and Cancel and Save fixed at the bottom above the keyboard. Rule groups have **Move up** and **Move down** buttons, so nothing needs dragging. It is the same builder with the same rules, arranged to fit the screen, because most people use only their phones and one builder is one thing to learn.
 - Putting a title from the Vault into a private collection works. Putting it into a shared one is refused.
 
 ## Start a new collection
@@ -49,6 +49,14 @@ Pick the media types (Movies, TV, Books, Audiobooks, Music, Comics, Videos), the
 - You can also filter on release date relative to today ("in the last 2 years"), age rating, length (runtime or pages), tags, and whether a title is in or not in another collection.
 
 The preview sits beside the rules on a wide screen and below them on a narrower one. It shows the count, a count per media type and sample covers. Rules that match nothing yet are allowed: the preview says so and names the strictest rule. A hand-picked collection cannot be saved empty.
+
+## Group and order titles
+
+In a hand-picked collection, add your titles first. In a rule collection, open the rules preview and choose **Show all** to see more results. Select two or more positions and choose the link icon (**Group selected items**). A book and its audiobook can share a number while keeping their own tiles and progress. Drag the grip to move the entire position. The **…** menu also lets you choose a destination.
+
+Choose **Split group** to give each title its own position, or separate one title from a larger group. Save the collection to keep the arrangement.
+
+Rules still decide which titles belong. New matches follow the rule order. When a book and an audiobook have the same confirmed work identity and only one of each format is present, they can share a number automatically. A saved split stays separate. **Return to rule order** releases a single position. **Use rule order** clears all manual positions. Browsing filters only change what you see.
 
 ## Start from a list
 

@@ -286,6 +286,7 @@ The rows a rescan rebuilds are not kept; the tables below say where a person's o
 | `ai_feature_artifacts` | Results of optional AI features. |
 | `review_queue` | Needs Review items; a rescan raises them again. |
 | `artwork_assets` | Artwork files known to the Library. |
+| `artwork_hidden_logos` | Items whose logo overlay is switched off. The selected artwork stays linked. |
 | `artwork_asset_context` | Where each artwork file is used. |
 | `artwork_asset_search` | Search index over artwork. |
 | `entity_artwork_links` | Which artwork belongs to which title or person. A cover a person picked from a provider is kept as a correction (`is_user_override = 1`): `entity_id` is a reference to the title or person, and `artwork_asset_id` is a reference to the artwork, found again by its provider, source address and provider reference (never its content hash, because artwork files are not in a backup). A link to an uploaded artwork, or one with no source address and no provider reference, cannot be found again, so the correction condition leaves it out (it is simply absent, not counted as dropped). |

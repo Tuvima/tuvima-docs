@@ -69,7 +69,7 @@ On Match the header is one line, and Media providers and Wikidata are tabs. The 
 
 ## Artwork
 
-The Artwork tool (`EditorArtworkTool`, `ArtworkPickerSession`, `ArtworkCandidateFilter`) shows a card per role from the roles the Engine declares for the item, a large zoomable preview at the role's real shape, file facts, a versions strip where clicking a version makes it Preferred (staged like any change), and Add artwork with Provider (filtered by language and size), Upload and Link. A line under the preview says which items the change reaches. Episode stills keep Fetch all for a season.
+The Artwork tool (`EditorArtworkTool`, `ArtworkPickerSession`, `ArtworkCandidateFilter`) opens the requested role or the first available one. The Add Artwork menu separates the matched gallery from independent provider search. `ProviderImageSearch` requests bounded previews and applies the chosen URL through the artwork import path. It writes no match fields. Logo visibility lives in `artwork_hidden_logos`, independently of preferred artwork. Episode stills keep Fetch all for a season.
 
 Deleting provider artwork removes the item association but keeps shared provider and image cache data when another work, edition, collection, or descendant still references it. Deleting user-uploaded artwork can also clean up the owned local file. Artwork type behavior is documented for users in [Artwork Types](../reference/artwork-types.md).
 

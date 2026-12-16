@@ -25,7 +25,7 @@ Fix a title, cover, or wrong match in Tuvima Library from the item's own page. M
 From top to bottom the window has three parts, and the top and bottom never scroll away:
 
 - **The header.** It looks like the thing you are editing. On the left is the item's cover, a picture only (it is not a link). Beside it, the show's or album's name as a plain label, then the item's own title and one line of facts with its match state. Top right, left of the close button, is a small match badge: **Retail** (a provider such as TheTVDB or Apple Books) and **Canonical** (Wikidata), each with a green check when matched and a red X when not. The links to those pages are on the **Match** tab. The badge is left out for items that never use a provider, such as personal videos and photos. On **Match** the header shrinks to one line, so the search and the chosen result have room ([see Match](#match)). The header's background is a soft gradient taken from the cover's two main colors; a cover with no colors yet gets a plain dark window.
-- **Tabs.** **Details**, **Artwork**, **Match** and **History**. A supporting file has **Details**, **Preview** and **History**. A Series has **Details**, **Artwork** and **History**; only its own artwork, tags and sort title can be changed. Administrators also see **Bookmarks** on a film, episode, video, audiobook or book ([see below](#bookmarks-administrators-only)). There is no Contents tab and no Files tab: getting around is the header's job, and a file's facts sit in Quick facts.
+- **Tabs.** On a wide screen choose a section on the left. On a phone use the section selector above the form. **Details**, **Artwork**, **Match** and **History**. A supporting file has **Details**, **Preview** and **History**. A Series has **Details**, **Artwork** and **History**; only its own artwork, tags and sort title can be changed. Administrators also see **Bookmarks** on a film, episode, video, audiobook or book ([see below](#bookmarks-administrators-only)). There is no Contents tab and no Files tab: getting around is the header's job, and a file's facts sit in Quick facts.
 - **A footer.** A red **Delete** at the left; then plain words about your files, "File write-back off: Edits save in Library. Original files stay unchanged." (or "File write-back on: Edits save in Library and are written into the file's own tags."); how many changes are waiting; **Discard**; and **Save changes**. When a match will move a file in a Managed folder, the file line is replaced by an amber warning showing where it goes, until you save or discard.
 
 **Why the footer says it.** Editing in Library never rewrites your original files unless you have turned write-back on for that library, and people want to know that before they press Save, not after.
@@ -163,13 +163,21 @@ Library guesses from the file name ("Season 1 trailer.mkv" becomes a Trailer for
 
 **Why four choices.** A person looking at a stray file is not thinking "match" or "Extra"; they are thinking "what is this, and where does it go?". Four plain answers cover every case, and Ignore leaves the file on disk, so the choice can always be undone.
 
+### Matching TV shows
+
+At show level, choose **TheTVDB** or **TMDB** for a manual match. Automatic TV ingestion, season matching and episode matching use TheTVDB. **Check episode numbering** previews how a different TheTVDB order would line up with your files. Review the changes before applying them.
+
+The comparison treats accented and unaccented spellings such as *Shōgun* and *Shogun* as the same title. Check the year to distinguish remakes.
+
 ## Artwork
 
-**Artwork** has a tab for each kind of picture (Background, Cover or Poster, Logo, and Season or Episode pictures where they apply), each with a count, with **Add artwork** and **Refresh** on the right. One large preview shows the picture in use (marked **Current**) with its source, size and place in the list. Below it a strip of every picture scrolls sideways; click one and it is used at once, with no Undo. Each picture has a "..." menu with **Magnify** and **Delete** (a picture from your own folder offers **Hide** instead). [Artwork types](../reference/artwork-types.md) explains each role.
+**Artwork** opens on the first available tab, usually **Background**. If you open a specific picture from another screen, the editor goes straight to that tab. Each tab shows how many pictures you have. Choosing a saved picture makes it current immediately. Open its **…** menu to magnify or delete it. Pictures from your own folder offer **Hide** instead. See [Artwork types](../reference/artwork-types.md) for the roles.
 
-Choose a card to see its picture large, at its real shape (a tall poster, a wide background, a logo), with zoom, and its file facts: size in pixels, file size, type and source. A line under the picture says exactly what changes ("Only this episode's still changes"). Below it a strip shows every version; **click a version to make it Preferred**, and it moves to the front. **Add artwork** offers three ways: the provider's choices (filtered by language, with your app's language first, and by size, with a quiet **Small** mark on pictures too small to look good), an upload, or a pasted link. For a season, **Fetch all** gets every episode still.
+For shelves that support edits, you can keep the stack of member artwork. Choosing a shelf cover leaves the individual member covers unchanged.
 
-For shelves that support edits, you can also keep the stack of member art that Tuvima builds. A shelf cover belongs to the shelf. It does not replace the covers of its members.
+Open **Add Artwork** to choose a source. **Search providers** lets you search a different title or media catalogue, even for an unmatched item. When several providers return pictures, filter by provider, select an image and choose **Use artwork**. This changes only the picture. **Browse matched artwork** opens the existing gallery with language and size filters where available. You can also upload a file, paste a URL or choose a picture from the library. On a phone you can take a photo.
+
+If a background already has the title printed on it, turn off **Show logo over background** on the Background or Logo tab. Turn it on again to restore the same logo. A season can still fetch all its episode stills.
 
 **Why large and real-shaped.** The first Artwork tool drew every picture as a small square, so you could not tell a good poster from a poor one, and a wide logo looked cropped. Showing each at its true shape and size, with the file facts, lets you judge before you choose. One click for Preferred replaces a separate "set preferred" button because it is what people tried first. Like every change except Delete, it waits for Save.
 
@@ -222,7 +230,7 @@ The editor works on a phone and a tablet as it does on a computer. **Edit** is i
 |---|---|
 | Window | A full-screen sheet with Close at the top right. Swiping down never discards; leaving with changes asks first, as on a computer. |
 | Header | Always one line: a small cover, the title and the state. Tap the line to open the navigation as a sheet: home, Season or Section, the item list with pictures, the supporting files and the folder button. |
-| Tabs | The same tabs in one row that scrolls sideways when they do not fit. |
+| Tabs | Pick the active section from the selector above the form. |
 | Details | One column. Each field keeps its label above and its lock at the right. Tap the lock to unlock; tap it again to see where the value came from and to **Revert**. Quick facts sit under the form, closed until you open them. |
 | Artwork | Two pictures per row. You can add a picture from the phone's photos or camera, as well as from providers. |
 | Match | The two tabs, then Provider, each field and **Search** stacked one per line. Results fill the width, and tapping one opens the Match card as a full-screen sheet with **Apply match** fixed at the bottom. TV and music take one step per screen: the show, then the season and episode; the release, then the track. |
