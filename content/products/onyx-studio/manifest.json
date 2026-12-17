@@ -1,0 +1,11 @@
+{
+  "pages": [
+    { "source": "index.mdx", "slug": "" },
+    { "source": "start/what-is-onyx-studio.md", "slug": "start/what-is-onyx-studio", "group": "Guides", "section": "Start here" },
+    { "source": "start/getting-started.md", "slug": "start/getting-started", "group": "Guides", "section": "Start here" },
+    { "source": "develop/contributing.md", "slug": "develop/contributing", "group": "Develop", "section": "Contribute", "fetch": { "repo": "Tuvima/onyx-studio", "path": "CONTRIBUTING.md" } },
+    { "source": "reference/requirements.md", "slug": "reference/requirements", "group": "Reference", "section": "Look something up" },
+    { "source": "policies/license.md", "slug": "policies/license", "group": "Reference", "section": "Legal and policies" },
+    { "source": "policies/third-party-notices.md", "slug": "policies/third-party-notices", "group": "Reference", "section": "Legal and policies", "fetch": { "repo": "Tuvima/onyx-studio", "path": "THIRD-PARTY-NOTICES.md" } }
+  ]
+}
