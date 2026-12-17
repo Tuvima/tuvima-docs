@@ -27,7 +27,7 @@ Basalt is built only for NVIDIA RTX 50-series graphics cards, and that focus mak
 
 ## Which devices it works on
 
-Only a Windows or Linux PC with an NVIDIA RTX 50-series card can run the models. A Mac app and phone apps are planned later: they will use a Basalt PC on your home network after you pair them with a code.
+Only a Windows or Linux PC with an NVIDIA RTX 50-series card can run the models; Onyx Studio calls it a host. Any other Windows, Mac or Linux computer installs as a client: it uses a host on your home network after you pair it with a code, or cloud AI. Onyx Studio checks your computer when it first opens and picks the right role. Phone apps are planned later.
 
 ## How it relates to Basalt
 
