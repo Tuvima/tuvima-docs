@@ -11,7 +11,7 @@ status: target-state
 Onyx Studio is not available yet. This page describes the planned first run so you can check whether your PC is ready.
 :::
 
-The first run is planned to take about 10 minutes plus the model download, which depends on your internet speed (a 34 GB model takes about 6 minutes at 100 MB/s).
+The first run is planned to take about 10 minutes plus the model download, which depends on your internet speed (a 34 GB model takes about 6 minutes at 100 MB/s). You don't need any technical knowledge.
 
 ## Before you start
 
@@ -22,26 +22,26 @@ The first run is planned to take about 10 minutes plus the model download, which
 
 1. Download the installer for Windows or Linux from the project's releases page.
 2. Run it. No admin rights are needed.
-3. Open Onyx Studio. The setup screen starts on its own.
+3. Open Onyx Studio. A short setup guide starts on its own. You can close it at any point and carry on later.
 
-## Let setup check your PC
+## Follow the setup guide
 
-Setup runs each check in turn and shows a green tick or a clear fix:
+Each screen asks one question in everyday words and recommends an answer.
 
-1. **Graphics card.** It looks for an RTX 50-series card. With any other card, setup stops and explains that Basalt can't run on it.
-2. **Driver.** It needs NVIDIA driver 580 or newer. If yours is older, setup links to NVIDIA's driver page; update, then select **Re-check**.
-3. **Linux only: system libraries.** Basalt needs a recent Linux (for example Ubuntu 24.04). On older systems, setup explains the options.
-4. **Basalt.** It downloads the latest Basalt release and checks its signature, so a tampered file is refused.
-5. **Supporting tools.** It sets up Python and NVIDIA's cuBLAS math library, which Basalt needs.
-6. **Health check.** It runs Basalt's own checks and shows the results as a checklist.
-
-## Download your first model
-
-When the checks pass, Onyx Studio suggests a model that fits your PC. For a 16 GB card, that is Qwen4-35B-A3B. Select **Download and start**. You can pause the download, close the app, and resume later.
+1. **Welcome.** Onyx Studio explains what it will do, how long it takes and how much it will download.
+2. **Check this PC.** It checks your graphics card, driver, memory and disk, and tells you the result in plain words. If something needs fixing, such as an old NVIDIA driver, it says what to do and gives you a button to start, then **Check again**.
+3. **Choose where to keep your models.** It lists your drives with their free space and speed, and suggests the fastest one with enough room. Each model is one large file of 25 to 35 GB, about the size of a big video game.
+4. **Choose what you want to do.** Tick one or more: *Chat and write*, *Help with code*, *Understand pictures and screenshots*, *Understand videos*, *Read long documents and PDFs*.
+5. **Get your recommended model.** Onyx Studio suggests the model that does everything you ticked and fits your PC best, with its size and download time. Select **Download and set up**.
+6. **Wait for setup to finish.** One progress bar covers Basalt, the tools it needs and the model. Onyx Studio chooses all the technical settings for you.
 
 ## Check the result
 
-When the model has loaded, the status dot turns green and the Chat screen opens. Type a message; the reply streams in, with its speed shown underneath.
+When the model has loaded, the status dot turns orange and the Chat screen opens with a few suggested first messages, such as asking about a photo you drag in. Type a message; the reply streams in, with its speed shown underneath.
+
+## Change settings later
+
+You never have to change a setting. If you want to, **Settings** has a **Simple** view with three everyday choices (how much of a conversation the AI remembers, how hard it thinks, and a memory saver) and an **Advanced** view with every Basalt option. Onyx Studio checks that a change will fit your PC before saving it, and **Use recommended settings** puts everything back.
 
 ## Next steps
 

@@ -18,7 +18,8 @@ Onyx Studio runs the Basalt engine, so its requirements are Basalt's. They are p
 | Driver | NVIDIA 580 or newer | Use a current driver on Windows. |
 | Windows | Windows 10 version 1903 or later, or Windows 11, 64-bit (x64) | Windows on Arm is planned later. |
 | Linux | 64-bit (x64) with glibc 2.38 or newer, for example Ubuntu 24.04 | Ubuntu 22.04 is too old for Basalt's ready-made builds. Arm64 is planned later. |
-| macOS | Not supported | Basalt needs an NVIDIA RTX 50-series card. |
+| macOS | Planned as a remote app | A Mac can't run Basalt models, but a planned Mac app will use a Basalt PC on your home network. |
+| Phones and tablets | Planned as remote apps | iPhone, iPad and Android apps are planned later, also using a Basalt PC on your home network. |
 | System memory | 32 GB recommended | Onyx Studio adjusts Basalt's settings when memory is short. |
 | Disk | 60 GB free or more | Each model is 25 to 35 GB. A fast NVMe SSD is recommended, because Basalt reads part of some models from disk. |
 | Internet | Needed for setup and model downloads | After that, everything runs offline. |
