@@ -22,7 +22,7 @@ Onyx Studio runs the Basalt engine, so its requirements are Basalt's. They are p
 | Phones and tablets | Planned as remote apps | iPhone, iPad and Android apps are planned later, also using a Basalt PC on your home network. |
 | System memory | 32 GB recommended | Onyx Studio adjusts Basalt's settings when memory is short. |
 | Disk | 60 GB free or more | Each model is 25 to 35 GB. A fast NVMe SSD is recommended, because Basalt reads part of some models from disk. |
-| Internet | Needed for setup and model downloads | After that, everything runs offline. |
+| Internet | Needed for setup and model downloads | After that, models on your PC run offline. Cloud models need internet and an API key from their provider. |
 
 ## What you don't need
 
@@ -32,4 +32,10 @@ Onyx Studio runs the Basalt engine, so its requirements are Basalt's. They are p
 
 ## Models
 
+### On your PC
+
 Onyx Studio lists the models published in Basalt's format, including Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4, DeepSeek-V4.1-Flash and others. Each model's own page on Hugging Face shows its licence. Models in other formats, such as GGUF files used by LM Studio, do not run in Basalt.
+
+### Cloud models (optional)
+
+You can also connect OpenAI (ChatGPT models), Anthropic (Claude), Google (Gemini), OpenRouter, or any server that works like OpenAI's, such as LM Studio. Each needs an API key from that provider, which is usually billed per use and separate from a ChatGPT Plus or Claude Pro subscription.

@@ -21,6 +21,7 @@ Basalt is built only for NVIDIA RTX 50-series graphics cards, and that focus mak
 - **Download reliably.** Models are 25 to 35 GB. Downloads show progress and pick up where they left off if interrupted.
 - **Choose the settings for you.** Onyx Studio picks fast, safe settings for your PC and your goals. Power users can open an **Advanced** view and change any Basalt setting, with a check that the change will fit before it is saved.
 - **Chat about text, pictures, videos and documents.** Streaming replies, saved conversations, and a choice of how hard the model thinks.
+- **Use cloud AI too, if you want.** Connect ChatGPT, Claude, Gemini or other cloud models with your own API key. They appear next to your PC's models, and you can switch a conversation between them without starting over.
 - **Show what's happening.** A dashboard shows speed and where the model sits across your graphics card, memory and SSD.
 - **Connect your other apps.** Basalt speaks the same language as OpenAI's and Anthropic's services, so coding tools and your own apps can use the models on your PC.
 
@@ -34,7 +35,9 @@ Onyx Studio is an independent project. It uses Basalt exactly as published, with
 
 ## Privacy
 
-Onyx Studio is planned to run entirely on your PC. It sends no usage data. It contacts only GitHub (for Basalt releases), Hugging Face (for models) and the Python package index (for Basalt's own tools), and only when it is installing or downloading.
+Onyx Studio is planned to run entirely on your PC. It sends no usage data, and models on your PC never send your conversations anywhere. It contacts GitHub (for Basalt releases), Hugging Face (for models) and the Python package index (for Basalt's own tools) only while installing or downloading.
+
+Cloud models are different, and labelled that way: they are off until you add an API key, and the first time you send a message to one, Onyx Studio reminds you that the conversation will go to that company. Your keys stay in your computer's secure storage.
 
 ## Next steps
 
