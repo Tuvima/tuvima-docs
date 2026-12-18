@@ -15,7 +15,7 @@ export function transformRootFile(text) {
     .replace(/<(https:\/\/[^>\s]+)>|\((https:\/\/[^)\s]+)\)/g, (match, angle, paren) => { const swap = outsideLinkSwaps[angle ?? paren]; return swap ? (angle ? `<${swap}>` : `(${swap})`) : match; })
     .replace(/\]\((?:\.\.\/)*CODE_OF_CONDUCT\.md\)/g, '](/products/library/policies/code-of-conduct.md)')
     .replace(/\]\((?:\.\.\/)*SECURITY\.md\)/g, '](/products/library/policies/security.md)')
-    .replace(/\]\((?:\.\.\/)*(LICENSE|AGENTS\.md|CLAUDE\.md)\)/g, `](${blob}/$1)`)
+    .replace(/\]\((?:\.\.\/)*(LICENSE|\.github\/workflows\/provider-integration\.yml|AGENTS\.md|CLAUDE\.md)\)/g, `](${blob}/$1)`)
     .replace(/https:\/\/tuvima\.github\.io\/tuvima-library\/([^\s)"']*)/g, (_, rest) => `/${legacyMoves[rest.split('#')[0]] ? legacyMoves[rest.split('#')[0]] + (rest.includes('#') ? '#' + rest.split('#')[1] : '') : `products/library/${rest}`}`);
 }
 /** Body of the file as published by its repository, or null when offline or not found. */

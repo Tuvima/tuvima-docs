@@ -47,3 +47,8 @@ test('front matter splits from the body, and retired addresses are found', () =>
   assert.equal(splitFrontMatter('no front matter'), null);
   assert.deepEqual(findOldUrls('see https://tuvima.github.io/tuvima-library/guides/x/ and https://docs.tuvima.com/'), ['https://tuvima.github.io/tuvima-library/guides/x/']);
 });
+
+test('Mirrored Library workflow links open the source repository', () => {
+  const link = '[workflow](.github/workflows/provider-integration.yml)';
+  assert.equal(transformRootFile(link), '[workflow](https://github.com/Tuvima/tuvima-library/blob/main/.github/workflows/provider-integration.yml)');
+});
