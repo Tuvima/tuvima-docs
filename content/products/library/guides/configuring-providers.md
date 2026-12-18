@@ -53,7 +53,7 @@ For [collections](collections-and-lists.md#web-addresses), Open Library needs no
 2. Choose **Connect** or **Manage** beside the service. Follow its instructions and verify the connection.
 3. Check an item in that library. A successful connection can still leave a particular title unmatched.
 
-If your installation includes a Fanart.tv project key, you can add your own personal key alongside it. Fanart.tv can supply missing backgrounds and logos for matched titles. See [Fanart.tv](https://fanart.tv/) for the source of those images. An installation without project access skips this source.
+If your installation includes a Fanart.tv project key, you can add your own personal key alongside it. Fanart.tv can supply missing backgrounds and logos for matched titles. See [Fanart.tv’s guide to project and personal keys](https://github.com/fanart-tv/fanart.tv-api#readme) for technical details. An installation without project access skips this source.
 
 If a service is down or asks Tuvima to slow down, the server checks again automatically. If a key is rejected, check the saved connection. A successful connection alone cannot guarantee a match for a particular file.
 

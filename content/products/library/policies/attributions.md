@@ -104,7 +104,7 @@ Model weights are downloaded separately according to configured model URLs and t
 | MusicBrainz | Music metadata and identifiers |
 | [TMDB](https://www.themoviedb.org/) | This product uses the TMDB API but is not endorsed or certified by TMDB. |
 | [TheTVDB](https://thetvdb.com/) | Metadata provided by TheTVDB. |
-| [Fanart.tv](https://fanart.tv/) | Selected backgrounds and logos on supported releases |
+| [Fanart.tv](https://github.com/fanart-tv) | Selected backgrounds and logos on supported releases. Images belong to their respective rights holders. |
 | [Cover Art Archive](https://coverartarchive.org/) | Music cover images supplied through MusicBrainz and the Internet Archive. Rights in the images remain with their owners. |
 | [YouTube](https://www.youtube.com/) | Public video details and thumbnails for saved videos |
 | [Open Library](https://openlibrary.org/) | Book records and reading lists |
