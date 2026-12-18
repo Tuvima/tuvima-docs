@@ -32,7 +32,9 @@ npm run build       # the site, search index and a check of every link in the ou
 npm run preview     # serve the finished site
 ```
 
-The same steps run for every proposed change. Merging to `main` publishes the site to GitHub Pages; the weekly run also audits outside links.
+The same steps run for every proposed change. Merging to `main` publishes the site to GitHub Pages. Outside link checks are advisory on pull requests, pushes and manual runs. Failures block the weekly audit.
+
+When a remote check fails, read the job summary for the observed provider response, transport problem or possible regression. These are troubleshooting leads. For a link, look up the numbered entry (starting at 1) in the `docs-external-links` artifact to find the exact URL. If a GitHub source cannot be refreshed, the site uses its committed copy. An explicit snapshot update still requires the source.
 
 ## Privacy
 

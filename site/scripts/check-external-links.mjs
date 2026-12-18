@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
 import { base, origin, repoUrl } from './content-contract.mjs';
+import { diagnose, linkTarget, reportFailure } from './provider-diagnostics.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const urls = new Set();
@@ -36,26 +37,42 @@ async function collect(dir) {
     }
   }
 }
-await collect(path.join(root, 'dist'));
-const results = [];
-async function check(url) {
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+export async function check(url, fetchImpl = fetch, wait = pause) {
   let result;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const response = await fetch(url, { signal: AbortSignal.timeout(15000), redirect: 'follow', headers: { 'user-agent': 'Tuvima-Documentation-Link-Check/1.0' } });
+      const response = await fetchImpl(url, { signal: AbortSignal.timeout(15000), redirect: 'follow', headers: { 'user-agent': 'Tuvima-Documentation-Link-Check/1.0' } });
       await response.body?.cancel();
       const auth = authenticatedDestinations.get(url);
       result = { url, status: response.status, outcome: response.ok ? 'verified' : auth?.status === response.status ? auth.outcome : response.status === 429 ? 'rate-limited-unknown' : 'failed', ...(auth?.status === response.status ? { reason: auth.reason } : {}) };
       if (response.ok || (response.status < 500 && response.status !== 429)) break;
-    } catch (error) { result = { url, outcome: 'unavailable', error: error.message }; }
-    if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+    } catch (error) { result = { url, outcome: 'unavailable', diagnosis: diagnose({ error }) }; }
+    if (attempt < 2) await wait(1000 * (attempt + 1));
   }
-  results.push(result);
+  if (result.outcome === 'failed' || result.outcome === 'rate-limited-unknown') {
+    result.diagnosis = diagnose(result);
+  }
+  return result;
 }
-const queue = [...urls];
-await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await check(queue.shift()); }));
-results.sort((a, b) => a.url.localeCompare(b.url));
-await fs.writeFile(path.join(root, 'external-links-report.json'), `${JSON.stringify(results, null, 2)}\n`);
-const failures = results.filter(result => !['verified', 'authentication-required', 'bot-blocked'].includes(result.outcome));
-console.log(`External links: ${results.filter(r => r.outcome === 'verified').length} verified; ${results.filter(r => r.outcome === 'authentication-required').length} requires sign-in; ${results.filter(r => r.outcome === 'bot-blocked').length} blocks automated checks; ${failures.length} failed or unknown.`);
-if (failures.length) { console.error(failures); process.exitCode = 1; }
+
+export function reportResults(results) {
+  let failures = 0;
+  for (const [index, result] of results.entries()) {
+    if (['verified', 'authentication-required', 'bot-blocked'].includes(result.outcome)) continue;
+    failures++;
+    reportFailure(linkTarget(result.url, index), result.diagnosis);
+  }
+  console.log(`External links: ${results.filter(r => r.outcome === 'verified').length} verified; ${results.filter(r => r.outcome === 'authentication-required').length} requires sign-in; ${results.filter(r => r.outcome === 'bot-blocked').length} blocks automated checks; ${failures} failed or unknown.`);
+  return failures;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  await collect(path.join(root, 'dist'));
+  const results = [];
+  const queue = [...urls];
+  await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) results.push(await check(queue.shift())); }));
+  results.sort((a, b) => a.url.localeCompare(b.url));
+  await fs.writeFile(path.join(root, 'external-links-report.json'), `${JSON.stringify(results, null, 2)}\n`);
+  if (reportResults(results)) process.exitCode = 1;
+}
