@@ -18,13 +18,19 @@ The launch catalogue contains Qwen3 text models and one optional Whisper audio m
 ### Using a cloud API key
 
 1. Under **Connections**, choose **Add cloud service**, select OpenAI, Claude or Gemini and enter your API key. Checking access contacts the provider without generating content. Review its data policy and billing terms first. The server keeps the protected key. Only use a server you trust.
-2. In **Server → AI**, set daily and monthly USD limits. Both start at zero. Advanced limits cover each request, hourly requests, daily tokens and backfills.
-3. Return to the connection and approve a fictional sample. This can incur a charge. Library reserves enough for a full model context, so even a short sample needs the displayed amount available.
-4. Choose a default or select the service inside a plugin. Approve the data and spending for each task. You can keep your local default and use a cloud service for one task. A failed request never switches providers automatically.
+2. Set a monthly allowance in USD during setup. It starts at zero. New accounts use the monthly allowance without a separate daily cap. Upgrading preserves any previous daily limit, including zero. You can adjust it in **Advanced limits** along with per-request spending, hourly requests, daily tokens and backfills.
+3. Review and approve the fictional sample. It can incur a charge. The amount shown is an estimated hold for that request. The sample never turns on a feature.
+4. Choose a default in **Server → AI** or override it in a plugin. You can keep your local default and use a cloud service for one task. Changing the default pauses inherited tasks that need permission to send data to the new destination. Approve the data and payment inside each affected plugin, including mood tags. Failed requests never switch providers automatically.
 
-For personal taste summaries, use **Accounts** to add your own key, set separate limits and choose a verified service. You still approve generation separately. Your key cannot pay for other profiles or server jobs.
+For personal taste summaries, open **Linked accounts**, add your own key and select a verified service. Choose **Use Library settings** to return to the shared setting. You approve generation separately. Personal keys cannot pay for other profiles or server jobs.
 
-Usage shows estimates for Library only. Held charges count against both limits across UTC resets. If a response was lost, check your provider's records before recording the confirmed amount. Resolving a charge never retries the request. Set either limit to zero to pause new requests. Disconnecting removes the saved key. Revoke it separately at the provider.
+### Check or pause spending
+
+Open **Server → AI** to manage the same shared allowance you set during setup. Your personal allowance stays in **Linked accounts**. **Pause cloud processing** stops new requests for that payer while keeping the saved limits. A request already underway may still cost money. Use **Resume cloud processing** to allow approved tasks again.
+
+**Spent** shows estimated charges and confirmed adjustments this month. **Pending** covers outstanding requests, including uncertain charges from earlier periods. **Available** is the monthly balance after both. Daily, hourly, token and per-request limits may restrict individual requests further. Days and months reset at midnight UTC.
+
+If a response was lost, check your provider's records before entering the confirmed amount under **Recent cloud activity**. Resolving a hold never retries a request. If reported usage exceeds the estimate, Library pauses new work and uses larger holds after you resume. Check the provider's billing dashboard for actual charges, including usage outside Library. Disconnecting removes the saved key. Revoke it separately with your provider.
 
 ### Using a local server
 
