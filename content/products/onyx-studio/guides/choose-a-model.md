@@ -47,6 +47,10 @@ Select **Model card** to read the maker's own description inside Onyx Studio. Li
 
 If you're offline, Onyx Studio says Hugging Face isn't available and falls back to the description from the model list. If it shows details saved earlier, it says so.
 
+## Find more models and new versions
+
+Can't find what you want? [Search Hugging Face](search-hugging-face.md) from **Models › Discover**. When a model you downloaded has a new version, an **Update** badge appears on it; see [how updating works](search-hugging-face.md#get-new-versions).
+
 ## Next steps
 
 - [Get started](../start/getting-started.md)

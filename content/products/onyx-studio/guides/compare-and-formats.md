@@ -8,7 +8,7 @@ status: early-access
 ---
 
 :::note[Early access]
-This feature is new in Onyx Studio 0.4. Expect rough edges, and please report anything that goes wrong on the project's issues page.
+This feature is new in Onyx Studio 0.4 (comparing on one PC arrived in 0.5). Expect rough edges, and please report anything that goes wrong on the project's issues page.
 :::
 
 ## Exact answer format
@@ -35,7 +35,7 @@ Want to see how two models answer the same question?
 
 Each answer shows its model, a label (**Free · runs on this PC** or **Paid · leaves this PC**) and its speed: tokens per second, time to first words and the answer length. Cloud answers are charged by your provider. Choose **Keep this one** to make that answer the chat's answer; the other stays as another version.
 
-Comparing two models on the same PC isn't available yet. Compare a local model with a cloud model, or with a model on another PC. Tools aren't used while comparing.
+You can compare two models on the same PC when both are ready at once on separate graphics cards: turn on [Keep more than one model ready](keep-models-tidy.md#keep-more-than-one-model-ready) first. Otherwise, the chat explains this, and you can compare a local model with a cloud model or a model on another PC. Tools aren't used while comparing.
 
 ## Next steps
 
