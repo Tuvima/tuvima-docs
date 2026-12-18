@@ -154,6 +154,7 @@ See "What a backup file holds" above. The restore screens come in the next step.
 | `profile_credentials` | Profile PIN hashes, needed to switch profile after a restore. | none | none | all rows |
 | `profile_grid_preferences` | How a profile sorts each grid. | none | none | all rows |
 | `profile_hero_settings` | How a profile wants the Home hero to behave. | none | none | all rows |
+| `profile_home_exclusions` | Items a person removed from Home for their profile. | `item_id` (other) | none | all rows |
 | `profile_hero_plugin_switches` | Which plugins' Home slides a profile switched off. | none | none | all rows |
 | `profile_notice_dismissals` | Notices a profile has dismissed, so they do not return. | none | none | all rows |
 | `profile_sequence_preferences` | Whether a profile shows missing items in a series or sequence. | `container_key` (other, text) | none | all rows |
@@ -199,6 +200,7 @@ See "What a backup file holds" above. The restore screens come in the next step.
 | `doc_item_details` | Filing details a person entered for a document (machine suggestions are rebuilt). | `item_id` (local item) | `suggestions_json` | all rows |
 | `excluded_source_files` | Files a person removed from the library and chose to keep out, so a rescan does not add them back. | none | `title`, `excluded_by_name` | all rows |
 | `collections` | Collections and playlists a person built; collections built from providers (universes and series) are rebuilt, but a person's switches on them are kept: choice columns `is_enabled`, `is_featured`, `display_overrides_json`, for the rows not kept here. | `universe_id` (other), `parent_collection_id` (collection) | `cover_artwork_path`, `background_artwork_path`, `banner_artwork_path`, `logo_artwork_path` | `collection_type IN ('Custom', 'Playlist', 'PlaylistFolder', 'Smart')` |
+| `collection_presentation` | Custom display names and visibility settings for collections. | `identity_key` (other) | none | all rows |
 | `collection_items` | The titles in a person-built collection. | `work_id` (work) | none | `collection_id IN (SELECT id FROM collections WHERE collection_type IN ('Custom', 'Playlist', 'PlaylistFolder', 'Smart'))` |
 | `collection_list_sources` | Where an imported list collection came from (file name, refresh choice, sync mode) and how many titles it matched. | none | none | `collection_id IN (SELECT id FROM collections WHERE collection_type IN ('Custom', 'Playlist', 'PlaylistFolder', 'Smart'))` |
 | `collection_list_entries` | Every entry of an imported list and which title in the library it matched. | `matched_work_id` (work) | none | `collection_id IN (SELECT id FROM collections WHERE collection_type IN ('Custom', 'Playlist', 'PlaylistFolder', 'Smart'))` |
