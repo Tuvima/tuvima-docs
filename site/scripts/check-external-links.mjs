@@ -3,18 +3,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
 import { base, origin, repoUrl } from './content-contract.mjs';
+import { check, reportResults } from './external-link-check.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const urls = new Set();
-// These destinations answer automated checkers with a known non-success status
-// even though they work for readers. Accept only that exact status for that exact
-// URL, not other errors or other paths on the same host.
-const authenticatedDestinations = new Map([
-  ['https://www.themoviedb.org/settings/api', { status: 401, outcome: 'authentication-required', reason: 'TMDB API settings requires a signed-in account.' }],
-  ['https://github.com/Tuvima/tuvima-library/security/advisories/new', { status: 429, outcome: 'bot-blocked', reason: 'GitHub answers anonymous automated requests to its sign-in-only advisory form with 429.' }],
-  ['https://www.qnap.com/en-us/how-to/tutorial/article/how-to-use-container-station-3', { status: 405, outcome: 'bot-blocked', reason: 'QNAP refuses automated link checkers with 405; the Container Station 3 guide opens normally in a browser.' }],
-  ['https://subdl.com/developers', { status: 403, outcome: 'bot-blocked', reason: 'SubDL refuses automated link checkers; the page opens normally in a browser.' }],
-]);
 async function collect(dir) {
   for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
     const file = path.join(dir, entry.name);
@@ -36,26 +28,11 @@ async function collect(dir) {
     }
   }
 }
+
 await collect(path.join(root, 'dist'));
 const results = [];
-async function check(url) {
-  let result;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      const response = await fetch(url, { signal: AbortSignal.timeout(15000), redirect: 'follow', headers: { 'user-agent': 'Tuvima-Documentation-Link-Check/1.0' } });
-      await response.body?.cancel();
-      const auth = authenticatedDestinations.get(url);
-      result = { url, status: response.status, outcome: response.ok ? 'verified' : auth?.status === response.status ? auth.outcome : response.status === 429 ? 'rate-limited-unknown' : 'failed', ...(auth?.status === response.status ? { reason: auth.reason } : {}) };
-      if (response.ok || (response.status < 500 && response.status !== 429)) break;
-    } catch (error) { result = { url, outcome: 'unavailable', error: error.message }; }
-    if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
-  }
-  results.push(result);
-}
 const queue = [...urls];
-await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await check(queue.shift()); }));
+await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) results.push(await check(queue.shift())); }));
 results.sort((a, b) => a.url.localeCompare(b.url));
 await fs.writeFile(path.join(root, 'external-links-report.json'), `${JSON.stringify(results, null, 2)}\n`);
-const failures = results.filter(result => !['verified', 'authentication-required', 'bot-blocked'].includes(result.outcome));
-console.log(`External links: ${results.filter(r => r.outcome === 'verified').length} verified; ${results.filter(r => r.outcome === 'authentication-required').length} requires sign-in; ${results.filter(r => r.outcome === 'bot-blocked').length} blocks automated checks; ${failures.length} failed or unknown.`);
-if (failures.length) { console.error(failures); process.exitCode = 1; }
+if (reportResults(results)) process.exitCode = 1;

@@ -1,6 +1,8 @@
 // Pages that mirror files which must stay at the root of a product repository
 // (CONTRIBUTING.md, SECURITY.md, ...). The site rebuilds weekly, so these are fetched
 // when the site is built; the committed copy is the fallback when GitHub cannot be reached.
+import { diagnose, reportFailure, rootTarget } from './provider-diagnostics.mjs';
+
 const blob = 'https://github.com/Tuvima/tuvima-library/blob/main';
 // Outside links in root files that the docs link check cannot reach, pointed at the same
 // project's own site. Library's file is read-only from here, so the swap happens on the way in.
@@ -21,8 +23,12 @@ export async function fetchRootFile(spec, fetchImpl = globalThis.fetch) {
   if (process.env.DOCS_OFFLINE) return null;
   try {
     const response = await fetchImpl(`https://raw.githubusercontent.com/${spec.repo}/main/${spec.path}`, { signal: AbortSignal.timeout(15000) });
-    return response.ok ? await response.text() : null;
-  } catch { return null; }
+    if (response.ok) return await response.text();
+    reportFailure(rootTarget(spec), diagnose(response));
+  } catch (error) {
+    reportFailure(rootTarget(spec), diagnose({ error }));
+  }
+  return null;
 }
 /** Split a staged page into its front matter text and body. */
 export function splitFrontMatter(text) {
