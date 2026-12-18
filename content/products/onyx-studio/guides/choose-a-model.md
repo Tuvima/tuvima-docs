@@ -1,6 +1,6 @@
 ---
 title: Choose a model
-description: "Read a model's page: what it can do, which version fits your PC (green, amber or red dots), and the facts and model card from Hugging Face."
+description: "Read a model's page: what it can do, which version fits your PC (green, amber or red dots), and the facts and model card from Hugging Face, shown by default."
 audience: user
 category: guide
 product_area: onyx-studio
@@ -39,13 +39,17 @@ Most models come in several versions. Each version is a different size: bigger v
 
 The version marked **Recommended** is the one Onyx Studio suggests for your PC. Select a row to choose it; the **Download** button shows that version's size. While Onyx Studio is still checking your PC, the dots pulse grey.
 
-## Check the facts on Hugging Face
+## Read the summary and the model card
 
-The **On Hugging Face** section shows facts about the model from its public page: **Downloads**, **Likes**, **Last updated**, **Licence**, **Size** (number of parameters) and **Base model**. Select **Open on Hugging Face** to read more there.
+A model's page opens with a short summary: its name, tags, a compact row of facts from its public Hugging Face page (**Downloads**, **Likes**, **Updated**, **Licence**, **Size** and **Base model**) and a sentence on what it is for. The **Download** card follows, then the maker's own **Model card**, which is shown in full by default so you can read it without opening anything. **Technical details** stay closed until you open them.
 
-Select **Model card** to read the maker's own description inside Onyx Studio. Links in the card also ask before they open.
+Links in the model card ask before they open, and select **Open on Hugging Face** to read more there. See [links that leave the app](links-leaving-the-app.md).
 
 If you're offline, Onyx Studio says Hugging Face isn't available and falls back to the description from the model list. If it shows details saved earlier, it says so.
+
+## Models that are too big
+
+A version far larger than your graphics card and RAM together is marked **Too big for this PC** straight away, without Onyx Studio asking the engine to check it. When several community uploads share a title, each row says who uploaded it and which version it is, so you can tell them apart.
 
 ## Find more models and new versions
 

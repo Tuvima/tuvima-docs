@@ -18,6 +18,12 @@ This page describes Onyx Studio 0.3. Onyx Studio is new, so some details may cha
 
 Nothing is lost. The message then shows **‹ 2 of 3 ›**: use **Previous version** and **Next version** to move between your versions, and the chat follows the one you pick. These buttons are turned off while the AI is writing.
 
+## If an answer doesn't arrive
+
+When the AI can't answer, the chat says why in plain words, under your message, and keeps saying so after you reopen the chat. If your PC is almost out of free memory, you see how much is free and two buttons: **Use less memory** (turns on **Save memory**, chooses the **Standard** conversation length and restarts the AI) and **Retry**. Closing other programs also helps. Other problems show one **Try again** button.
+
+When little memory is free at start, the recommended settings already begin with **Standard** length and **Save memory**, and the settings card says so. A choice you make yourself is never changed.
+
 ## Find words in one chat
 
 Press **Ctrl+F** (**Cmd+F** on a Mac), or choose **Chat options › Find in chat**. Type to mark every match. Press **Enter** or the arrow buttons for the next or **Previous match**, and **Esc** to close. It shows how many matches there are, for example "2 of 5", or **No matches**.
