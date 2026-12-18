@@ -15,6 +15,19 @@ The launch catalogue contains Qwen3 text models and one optional Whisper audio m
 
 ## Connect a model server
 
+### Using a cloud API key
+
+1. Under **Connections**, choose **Add cloud service**, select OpenAI, Claude or Gemini and enter your API key. Checking access contacts the provider without generating content. Review its data policy and billing terms first. The server keeps the protected key. Only use a server you trust.
+2. In **Server → AI**, set daily and monthly USD limits. Both start at zero. Advanced limits cover each request, hourly requests, daily tokens and backfills.
+3. Return to the connection and approve a fictional sample. This can incur a charge. Library reserves enough for a full model context, so even a short sample needs the displayed amount available.
+4. Choose a default or select the service inside a plugin. Approve the data and spending for each task. You can keep your local default and use a cloud service for one task. A failed request never switches providers automatically.
+
+For personal taste summaries, use **Accounts** to add your own key, set separate limits and choose a verified service. You still approve generation separately. Your key cannot pay for other profiles or server jobs.
+
+Usage shows estimates for Library only. Held charges count against both limits across UTC resets. If a response was lost, check your provider's records before recording the confirmed amount. Resolving a charge never retries the request. Set either limit to zero to pause new requests. Disconnecting removes the saved key. Revoke it separately at the provider.
+
+### Using a local server
+
 On builds with **Settings → Server → AI**, supported plugins can use an existing LM Studio server or a single-model llama.cpp server. This is optional. Leave the default at **None** to keep inherited tasks inactive.
 
 1. Load a model that supports structured output. Use a direct inference service with agent tools, automatic model loading and paid forwarding disabled.

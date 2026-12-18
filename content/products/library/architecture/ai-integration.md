@@ -25,6 +25,12 @@ Understand how local inference, model lifecycle, prompts, and hardware limits su
 - `src/MediaEngine.AI/Configuration/AiModelCatalogDefaults.cs`
 - `config/ai.json`
 
+## Optional cloud processing
+
+The Engine checks model access separately from generation. A successful fictional sample verifies that connection for 30 days. Shared tasks need destination, data and payment approval. A personal connection is scoped to the active eligible profile's taste summary. The Engine protects keys locally and checks their binding to the owner, account and provider before sending. Changing the shared key invalidates affected approvals.
+
+The Engine uses fixed provider addresses and structured text requests. It reserves the full input context plus bounded output in a local transaction before sending. It counts reported tokens even when the answer fails validation. Missing usage leaves a hold across restarts. The price table expires on 18 March 2027 UTC. Paid requests pause if pricing is unavailable. Restoring a transferable backup requires fresh credentials, limits and approval. Check outstanding charges with your provider before resuming.
+
 ## Role in the System
 
 Local AI is the engine room: it runs the models and keeps the machine fair, and **plugins are how AI is used**. The AI features that ship with the Library (Smart labelling, Type helper, Series order, Vibe tags, Description insights and Taste summary) are Official plugins, each off until an administrator approves what it uses and switches it on on **Settings > Plugins**. The committed configuration leaves the optional audio pack off. `ModelAutoDownloadService` skips downloads when no AI plugin that needs a text model is on and the audio pack is off; basic setup does not require downloading every model.

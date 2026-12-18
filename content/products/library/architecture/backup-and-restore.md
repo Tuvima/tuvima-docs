@@ -396,6 +396,9 @@ None of these are kept.
 | `personal_status_commands` | Recent status changes kept for undo. |
 | `ai_usage_records` | AI usage telemetry. |
 | `ai_mood_attempts` | Attempt identifiers and usage for external mood tagging. |
+| `ai_cloud_accounts` | Protected provider keys and verification on this server. |
+| `ai_cloud_payers` | Spending limits and personal selections. |
+| `ai_cloud_charges` | Local usage, holds and protected personal results. |
 | `ai_service_access` | Machine-protected model server credentials and expiring verification. |
 | `provider_health` | Provider health telemetry. |
 | `provider_connection_checks` | Provider connection checks. |
