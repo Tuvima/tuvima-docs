@@ -23,6 +23,6 @@ Owners and admins open **Manage**, then **Address**. The page shows the permanen
 
 ## Short names
 
-**Planned.** Short names are not available yet. Either Tuvima+ plan will include one short name across all your personas. A community can also qualify at community support level 3. Your community needs at least 10 members and must be 14 days old. Check **Manage → Address** for eligibility. [Short names and community support](../money/short-names-and-community-support.md) explains what happens if eligibility ends.
+**Planned.** Short names are not available yet. Either Tuvima+ plan will include one short name across all your personas. A community can also qualify at community support level 3. Your community needs at least 10 members and must be 14 days old. Check **Manage → Address** for eligibility. [Short names and community support](../money/short-names-and-watchfire.md) explains what happens if eligibility ends.
 
 Share the permanent address when a link needs to last: a short name can, in time, go to another community.

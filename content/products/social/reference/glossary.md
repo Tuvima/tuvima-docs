@@ -15,7 +15,7 @@ status: early-access
 | **Always shown** | A place the owner wants everyone to see, such as Announcements. Members can't hide it or take it off their menu. |
 | **Category** | A broad subject on the front page, such as Gaming. Communities also have their own categories, headings that group their forums. |
 | **Coins** | A balance for gifts. See [Plus Points and Coins](../money/points-and-coins.md). |
-| **Community support** | Progress toward benefits shared by the whole community. See [how it works](../money/short-names-and-community-support.md). |
+| **Community support** | Progress toward benefits shared by the whole community. See [how it works](../money/short-names-and-watchfire.md). |
 | **Community** | A space on Tuvima for a group with something specific in common, with its own members, rules and look. |
 | **Concern** | On the front page, what you raise when a post needs tidying or may be harmful. It can open a case for a second look. |
 | **Content warning** | A label that blurs a post until the reader chooses to see it. |

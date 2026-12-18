@@ -27,7 +27,7 @@ The number of communities you can support is the only difference between paid pl
 
 - Link up to three home servers, use away access and Watch Together, and keep encrypted app backups. The enhanced TV guide is included when available. Individual features depend on app availability.
 - Use larger uploads, profile styles, an optional membership mark and early previews.
-- If you run a community, claim [one eligible short address](short-names-and-community-support.md) across your personas and use a standalone website view for one community.
+- If you run a community, claim [one eligible short address](short-names-and-watchfire.md) across your personas and use a standalone website view for one community.
 
 Both plans offer the same personal rewards. [Plus Points](points-and-coins.md) let you redeem items for your profile. Choosing a community leaves your points untouched.
 
@@ -39,7 +39,7 @@ Both plans offer the same personal rewards. [Plus Points](points-and-coins.md) l
 
 For example, with Support 3 you could choose a newsroom for a weekly letter and a photography group for emoji. You still have one choice. The newsroom’s paid archive stays locked unless your offer includes it or you have separate access.
 
-You can choose each participating community once per membership month. To support an individual creator, send a gift or a tip. You cannot choose your own community or an 18+ community. [Shared community benefits](short-names-and-community-support.md) are separate from what you personally receive.
+You can choose each participating community once per membership month. To support an individual creator, send a gift or a tip. You cannot choose your own community or an 18+ community. [Shared community benefits](short-names-and-watchfire.md) are separate from what you personally receive.
 
 ## What renews and what ends
 
