@@ -13,9 +13,21 @@ Choose a supported model profile in Tuvima Library and check it before enabling 
 
 The launch catalogue contains Qwen3 text models and one optional Whisper audio model. These artifacts are defined by the application. Server configuration selects a profile; it cannot add arbitrary models.
 
+## Connect a model server
+
+On builds with **Settings → Server → AI**, Mood tags can use an existing LM Studio server or a single-model llama.cpp server. This is optional. Leave the default at **None** to keep inherited tasks inactive.
+
+1. Load a model that supports structured output. Use a direct inference service with agent tools, automatic model loading and paid forwarding disabled.
+2. Open **Settings → Server → Connections → AI services**. Select **Add AI service** and give the server a name. Use the address reachable from the Engine. Loopback refers to the Engine's own computer or container. Keyless HTTP is limited to loopback. A private network service requires HTTPS and an access token.
+3. Select **Check access**, choose a loaded model and review the fictional sample before testing and saving. Saving leaves your default unchanged.
+4. Open **AI → Default and usage**. Choose the service and review which tasks follow the default. The server can retain what it receives.
+5. In **Plugins → Description insights → Customize**, choose the Library default or a specific service for Mood tags. Review the summary, category and mood vocabulary disclosure. Existing titles require a separate selection. Leave built-in description analysis off to run only remote mood tagging. Save and enable the plugin.
+
+The scheduled task handles eligible Wikipedia descriptions in small batches. Private libraries, Vault items and locked edits are excluded. Check **Default and usage** for results. If the model goes offline, load it again and check the service. Library never substitutes a different server. Verify again after a restore or when the 30-day verification expires.
+
 ## Choose a text profile
 
-1. Open **Settings → Tools** and find the **Local AI models** card, then open **Settings → Local AI → Models** for the resource profile and benchmark.
+1. Open **Settings → Server → AI → Models and hardware** for the built-in profile and benchmark. Older builds list these controls under **Local AI**.
 2. Choose **Use Essential**, **Use Standard**, or **Use Advanced**.
 3. Check the effective profile shown for this machine.
 4. Download the selected text model if needed, from the **Local AI models** card on the same page, where every model file shows whether it is ready, downloading or missing.

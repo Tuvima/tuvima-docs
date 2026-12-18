@@ -29,7 +29,9 @@ Understand how local inference, model lifecycle, prompts, and hardware limits su
 
 Local AI is the engine room: it runs the models and keeps the machine fair, and **plugins are how AI is used**. The AI features that ship with the Library (Smart labelling, Type helper, Series order, Vibe tags, Description insights and Taste summary) are Official plugins, each off until an administrator approves what it uses and switches it on on **Settings > Plugins**. The committed configuration leaves the optional audio pack off. `ModelAutoDownloadService` skips downloads when no AI plugin that needs a text model is on and the audio pack is off; basic setup does not require downloading every model.
 
-Inference runs on the local machine. Model downloads and configured metadata-provider requests still use the network; local inference is not a claim that the whole Engine never makes outbound requests.
+Built-in inference runs on the Library machine. On builds with **AI services**, an administrator can also authorize Mood tags to use a direct model server. The Engine checks the selected model, plugin permission, library scope and winning Wikipedia claim. It sends a bounded summary, category and controlled vocabulary. It checks the source and destination again before publishing results. Other features keep their existing built-in execution paths.
+
+The service record and Library default survive backup. The protected token and verification expire independently of those settings and are excluded from backups. A missing or expired service pauses external processing. See [Connect a model server](../guides/local-ai-model-rollout.md#connect-a-model-server).
 
 ---
 
