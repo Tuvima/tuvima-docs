@@ -257,7 +257,7 @@ After a scan, the Library looks for that fingerprint and a digest of the documen
 | `profile_track_names` | A person's own names for the audio and subtitle tracks of one file. | `profile_id` | `asset_id` (media asset) | none |
 | `internet_radio_favourites` | A person's favourite internet radio stations, kept as the directory described them. | `profile_id` | none | none |
 
-## Catalogue tables (75)
+## Catalogue tables (77)
 
 The rows a rescan rebuilds are not kept; the tables below say where a person's own choices or corrections on them are. The search indexes (`search_index`, `local_item_search`, `artwork_asset_search`) are listed; their hidden storage tables are not.
 
@@ -271,6 +271,8 @@ The rows a rescan rebuilds are not kept; the tables below say where a person's o
 | `media_artwork_writeback` | Artwork write-back state for files. |
 | `media_inspection_holds` | Inspection holds on files. |
 | `playback_inspection_cache` | Cached file inspection results. |
+| `reading_sync_pairs` | Library rediscovers matching ebook and audiobook files after a scan. |
+| `reading_sync_windows` | Library rebuilds passage matches locally when speech checks are enabled. Backups omit these matches and pending checks. |
 | `playback_segments` | Intro, credits and recap segments found in files. |
 | `file_hash_cache` | Cached file hashes. |
 | `canonical_values` | Winning metadata values, rebuilt from claims. |
