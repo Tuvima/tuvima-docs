@@ -15,11 +15,11 @@ Basalt is built only for NVIDIA RTX 50-series graphics cards, and that focus mak
 
 ## What it does
 
-- **Guide you step by step.** Setup asks plain questions, such as where to keep your models and what you want to do, and recommends an answer each time.
+- **Get you going without a setup wizard.** It opens straight into the app, gets the Basalt engine ready in the background, marks the best model for your PC, and reuses a Basalt or models you already have.
 - **Install Basalt for you.** It checks your graphics card, driver, memory and disk, downloads the official Basalt release, checks that the download is genuine, and sets up everything Basalt needs. You won't need a terminal, admin rights or NVIDIA's full CUDA toolkit.
 - **Show models that fit.** Each model gets a plain label: *Fits on GPU*, *Runs with RAM help* or *Won't run*. The label comes from Basalt's own memory planner, so it reflects your actual hardware.
 - **Download reliably.** Models are 25 to 35 GB. Downloads show progress and pick up where they left off if interrupted.
-- **Choose the settings for you.** Onyx Studio picks fast, safe settings for your PC and your goals. Power users can open an **Advanced** view and change any Basalt setting, with a check that the change will fit before it is saved.
+- **Choose the settings for you.** Onyx Studio picks fast, safe settings for your PC and your model. Power users can open an **Advanced** view and change any Basalt setting, with a check that the change will fit before it is saved.
 - **Chat about text, pictures, videos and documents.** Streaming replies, saved conversations, and a choice of how hard the model thinks.
 - **Use cloud AI too, if you want.** Connect ChatGPT, Claude, Gemini or other cloud models with your own API key. They appear next to your PC's models, and you can switch a conversation between them without starting over.
 - **Show what's happening.** A dashboard shows speed and where the model sits across your graphics card, memory and SSD.
