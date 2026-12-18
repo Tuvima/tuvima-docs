@@ -15,13 +15,22 @@ The launch catalogue contains Qwen3 text models and one optional Whisper audio m
 
 ## Connect a model server
 
-On builds with **Settings → Server → AI**, Mood tags can use an existing LM Studio server or a single-model llama.cpp server. This is optional. Leave the default at **None** to keep inherited tasks inactive.
+On builds with **Settings → Server → AI**, supported plugins can use an existing LM Studio server or a single-model llama.cpp server. This is optional. Leave the default at **None** to keep inherited tasks inactive.
 
 1. Load a model that supports structured output. Use a direct inference service with agent tools, automatic model loading and paid forwarding disabled.
 2. Open **Settings → Server → Connections → AI services**. Select **Add AI service** and give the server a name. Use the address reachable from the Engine. Loopback refers to the Engine's own computer or container. Keyless HTTP is limited to loopback. A private network service requires HTTPS and an access token.
 3. Select **Check access**, choose a loaded model and review the fictional sample before testing and saving. Saving leaves your default unchanged.
 4. Open **AI → Default and usage**. Choose the service and review which tasks follow the default. The server can retain what it receives.
-5. In **Plugins → Description insights → Customize**, choose the Library default or a specific service for Mood tags. Review the summary, category and mood vocabulary disclosure. Existing titles require a separate selection. Leave built-in description analysis off to run only remote mood tagging. Save and enable the plugin.
+5. In **Plugins → Description insights → Customize**, choose the Library default or a specific service for Mood tags. Review the summary, category and mood vocabulary disclosure. Existing titles require a separate selection. Save and enable the plugin.
+
+### Choose a connection for each task
+
+Open a plugin and expand the task you want to change. Choose **Library default** to follow the server selection, a specific connection to keep that choice, **Built into Library** for local processing where supported, or **Off**. Review the information the service will receive before saving. Changing the default can require fresh approval. Turning a plugin off preserves the choices.
+
+- **Description insights** can analyze an eligible Wikipedia description for themes, mood, warnings and a short summary. Contributor suggestions require a separate choice and never establish verified credits.
+- **Series order** may share work and series titles. Review any proposed position before relying on it.
+- **Taste summary** lets each eligible person preview broad preferences on their own Taste page. **Send and generate** requests wording from the service. Opening the page does not send activity or generate an external summary.
+- **Smart filing** needs a selected catalogued library for each external task. Cleaned filename text can still contain personal information. Leave title identification off for sensitive names. The media type helper uses technical facts without directory names. An unavailable server leaves normal file processing in place.
 
 The scheduled task handles eligible Wikipedia descriptions in small batches. Private libraries, Vault items and locked edits are excluded. Check **Default and usage** for results. If the model goes offline, load it again and check the service. Library never substitutes a different server. Verify again after a restore or when the 30-day verification expires.
 
