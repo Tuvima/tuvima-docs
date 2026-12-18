@@ -4,10 +4,10 @@ description: The graphics card, driver, operating system, memory and disk that O
 audience: user
 category: reference
 product_area: onyx-studio
-status: target-state
+status: early-access
 ---
 
-Onyx Studio runs the Basalt engine, so its requirements are Basalt's. They are planned requirements until the first release.
+Onyx Studio runs the Basalt engine, so its requirements are Basalt's.
 
 ## Host or client
 

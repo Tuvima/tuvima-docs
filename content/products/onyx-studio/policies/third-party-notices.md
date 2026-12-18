@@ -4,7 +4,7 @@ description: "The software Onyx Studio downloads or ships, who makes it, and the
 audience: user
 category: policy
 product_area: onyx-studio
-status: target-state
+status: early-access
 ---
 
 # Third-party notices

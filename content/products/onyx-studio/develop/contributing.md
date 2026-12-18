@@ -4,7 +4,7 @@ description: "How to help build Onyx Studio: pick a work packet, follow the grou
 audience: developer
 category: guide
 product_area: onyx-studio
-status: target-state
+status: early-access
 ---
 
 # Contributing to Onyx Studio

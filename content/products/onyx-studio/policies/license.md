@@ -4,7 +4,7 @@ description: Onyx Studio is free and open-source software under the MIT License,
 audience: user
 category: policy
 product_area: onyx-studio
-status: target-state
+status: early-access
 ---
 
 Onyx Studio is free and open-source software under the MIT License. Read the [full licence](https://github.com/Tuvima/onyx-studio/blob/main/LICENSE).

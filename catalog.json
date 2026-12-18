@@ -87,7 +87,7 @@
       "logo": "/brand/onyx-studio.svg",
       "description": "A planned one-click installer and app for the Basalt AI engine on NVIDIA RTX 50-series PCs: pick, download and chat with models.",
       "path": "products/onyx-studio",
-      "status": "target-state",
+      "status": "early-access",
       "startPage": "start/what-is-onyx-studio",
       "repo": "https://github.com/Tuvima/onyx-studio",
       "docsDir": "docs",

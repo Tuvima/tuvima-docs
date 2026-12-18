@@ -1,58 +1,62 @@
 ---
 title: Get started
-description: How the planned one-click install of Onyx Studio will check your PC, set up Basalt and get you to your first chat.
+description: Install Onyx Studio, let it check your PC and set up Basalt, and get to your first chat in about 10 minutes plus the model download.
 audience: user
 category: tutorial
 product_area: onyx-studio
-status: target-state
+status: early-access
 ---
 
-:::note[Planned]
-Onyx Studio is not available yet. This page describes the planned first run so you can check whether your PC is ready.
+:::note[Early access]
+Onyx Studio is new. Expect rough edges, and please report anything that goes wrong on the project's issues page.
 :::
 
-The first run is planned to take about 10 minutes plus the model download, which depends on your internet speed (a 34 GB model takes about 6 minutes at 100 MB/s). You don't need any technical knowledge.
+The first run takes about 10 minutes plus the model download, which depends on your internet speed (a 34 GB model takes about 6 minutes at 100 MB/s). You don't need any technical knowledge.
 
 ## Before you start
 
 - To run models on this PC: a PC that meets the [host requirements](../reference/requirements.md#what-a-host-needs), especially an NVIDIA RTX 50-series graphics card. Any other computer can still use Onyx Studio as a client.
-- About 60 GB of free disk space on a fast drive
+- About 60 GB of free disk space, ideally on a fast SSD
 
 ## Install Onyx Studio
 
-1. Download the installer for Windows or Linux from the project's releases page.
-2. Run it. No admin rights are needed.
-3. Open Onyx Studio. A short setup guide starts on its own. You can close it at any point and carry on later.
+1. Download the installer for your computer from the [releases page](https://github.com/Tuvima/onyx-studio/releases): `.exe` or `.msi` for Windows, `.AppImage` or `.deb` for Linux, `.dmg` for a Mac (client only).
+2. Run it. It installs for you only, so it never asks for an admin password.
+3. The installers are not code-signed yet. On Windows, if SmartScreen says "Windows protected your PC", choose **More info**, then **Run anyway**. On a Mac, right-click the app, choose **Open**, then **Open** again.
+4. Open Onyx Studio. A short setup guide starts on its own. You can close it at any step and carry on later.
 
 ## Follow the setup guide
 
 Each screen asks one question in everyday words and recommends an answer.
 
-1. **Welcome.** Onyx Studio explains what it will do, how long it takes and how much it will download.
-2. **Check this PC.** It checks your graphics card, driver, processor, memory and disk, and tells you the result in plain words. If something needs fixing, such as an old NVIDIA driver, it says what to do and gives you a button to start, then **Check again**. If this computer can't run models itself, Onyx Studio sets it up as a client instead: see [Use Onyx Studio on another computer](#use-onyx-studio-on-another-computer).
-3. **Choose where to keep your models.** It lists your drives with their free space and speed, and suggests the fastest one with enough room. Each model is one large file of 25 to 35 GB, about the size of a big video game.
-4. **Choose what you want to do.** Tick one or more: *Chat and write*, *Help with code*, *Understand pictures and screenshots*, *Understand videos*, *Read long documents and PDFs*.
-5. **Get your recommended model.** Onyx Studio suggests the model that does everything you ticked and fits your PC best, with its size and download time. Select **Download and set up**.
-6. **Wait for setup to finish.** One progress bar covers Basalt, the tools it needs and the model. Onyx Studio chooses all the technical settings for you.
+1. **Welcome.** Onyx Studio explains what it will do. Nothing is downloaded until you say so.
+2. **Check this PC.** It checks your graphics card, driver, processor, memory and disk, and tells you the result in plain words. If something needs fixing, such as an old NVIDIA driver, it says what to do and offers **Check again**. If this computer can't run models itself, it is set up as a client instead: see [Use Onyx Studio on another computer](#use-onyx-studio-on-another-computer).
+3. **Where things go.** Onyx Studio shows where the app keeps your settings and chats, and suggests a folder for the Basalt engine and one for your models. Models are large (25 to 35 GB each) and part of each model is read from the drive while it answers, so it suggests your fastest drive with the most room and warns you if a drive is slow or nearly full. You can also choose to **start Onyx Studio with Windows**, so it waits in the system tray ready for your phone or other computers.
+4. **What would you like to do?** Tick one or more: *Chat and write*, *Help with code*, *Understand pictures*, *Understand videos*, *Read long documents*.
+5. **Your model.** Onyx Studio recommends the model that does everything you ticked and fits your PC best, with a fit label: *Fits on GPU* or *Runs with RAM help*. Select **Download and set up**.
+6. **Setting things up.** One screen shows each step: installing Basalt (checked against its official signature), video support if you asked for it, downloading your model (checked when it finishes, and resumed if interrupted) and starting the AI.
 
 ## Check the result
 
-When the model has loaded, the status dot turns orange and the Chat screen opens with a few suggested first messages, such as asking about a photo you drag in. Type a message; the reply streams in, with its speed shown underneath.
+When setup finishes, select **Start chatting**, or pick one of the suggested first messages. The reply streams in, with its speed shown underneath.
 
-## Change settings later
+## Day to day
 
-You never have to change a setting. If you want to, **Settings** has a **Simple** view with three everyday choices (how much of a conversation the AI remembers, how hard it thinks, and a memory saver) and an **Advanced** view with every Basalt option. Onyx Studio checks that a change will fit your PC before saving it, and **Use recommended settings** puts everything back.
+- **Projects** keep related chats together, with instructions every chat in the project starts with and files the AI can read.
+- The **model picker** at the top of a chat has three tabs: models on this PC, **Get models** to find and download more (or paste a Hugging Face link), and **Cloud** for ChatGPT, Claude and others if you add a key. Switching model keeps the whole conversation.
+- **Settings › When it runs** chooses whether Onyx Studio starts with your computer and how soon it frees your graphics card when nobody is using it. On Windows, the first question after a rest can take up to about 40 seconds while the model loads.
+- **Settings › General** has a **Simple** view and an **Advanced** view with every Basalt option. Onyx Studio checks that a change will fit your PC before saving it, and **Use recommended settings** puts everything back.
 
 ## Use Onyx Studio on another computer
 
 A Mac, a laptop or a PC without an RTX 50-series card installs Onyx Studio as a client:
 
-1. Install and open Onyx Studio. It explains that this computer can't run models itself, but can use them.
-2. Select **Connect to a host PC on my network**. Onyx Studio lists the host PCs it finds; pick yours, or type its address.
-3. On the host PC, Onyx Studio shows a 6-digit code. Type it on the client.
-4. Chat, browse models and change settings as if you were on the host.
+1. On the PC that runs your models, open **Settings › Devices** and turn on sharing. It shows a 6-digit code and a security fingerprint.
+2. Install and open Onyx Studio on the other computer. It explains that this computer can't run models itself, then lists the host PCs it finds on your home network. Pick yours, or type its address.
+3. Type the 6-digit code, and check that the fingerprint matches the one on the host.
+4. Chat, browse and download models as if you were on the host. Remove a device at any time in **Settings › Devices**.
 
-Prefer not to use a host? Select **Use a cloud AI** and add an API key from OpenAI, Anthropic or another provider instead.
+Prefer not to use a host? Choose **Use a cloud AI** and add an API key from OpenAI, Anthropic or another provider instead.
 
 ## Next steps
 
