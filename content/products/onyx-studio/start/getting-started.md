@@ -42,6 +42,7 @@ There's no setup wizard: Onyx Studio opens straight into the app and gets the AI
 - **Dashboard** shows live speed and memory, and **Test my speed** measures this PC. You can also [share your speed](../guides/share-your-speed.md) with the Basalt community.
 - Each model's page shows [what it can do and which version fits](../guides/choose-a-model.md). In a chat you can [edit messages, search and export](../guides/chats.md), and pick [saved instructions](../guides/saved-instructions.md).
 - Let the AI [use tools](../guides/tools.md) and [connections](../guides/connections.md), [connect a coding app](../guides/connect-a-coding-app.md), and [compare models or ask for exact answer formats](../guides/compare-and-formats.md).
+- [Search Hugging Face and update models](../guides/search-hugging-face.md), [free up space and keep more than one model ready](../guides/keep-models-tidy.md), and [get more speed](../guides/more-speed.md) with several graphics cards, several requests at once and Auto-tune.
 - Links that leave the app [ask first](../guides/links-leaving-the-app.md).
 
 ## Updates
