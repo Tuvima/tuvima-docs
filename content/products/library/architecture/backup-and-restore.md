@@ -126,13 +126,15 @@ When a backup is restored onto a Library that already holds a fixed file, every 
 
 See "What a backup file holds" above. The restore screens come in the next step.
 
-## Configuration tables (85)
+## Configuration tables (87)
 
 | Table | Why | Points at the catalogue | Left out | Only rows where |
 |---|---|---|---|---|
 | `delivery_history_policy` | Administrator choice of playback diagnostic retention. | none | none |
 | `accounts` | Sign-in accounts (each with a sign-in name) and their administrator and household settings. | none | none | all rows |
 | `account_credentials` | Password hashes, needed to sign in after a restore. | none | none | all rows |
+| `ai_services` | Saved inference server names, addresses and models. | none | none | all rows |
+| `ai_routing` | Library default and Mood tags preferences. Verify the service again after restore. | none | none | all rows |
 | `account_external_logins` | Links between an account and an outside sign-in provider. | none | none | all rows |
 | `account_passkeys` | Passkey public keys, needed to sign in after a restore. | none | none | all rows |
 | `account_two_step` | Two-step sign-in data, needed to sign in after a restore; the secret is protected with this computer's Data Protection key, so the export writes it readable (portable column `secret_protected`), or keeps it as it is when it cannot be read. | none | none | all rows |
@@ -339,7 +341,7 @@ The rows a rescan rebuilds are not kept; the tables below say where a person's o
 | `song_fingerprints` | Each song's small fingerprint (tags, and a sound vector when an analyser exists) used for similar songs and radio; rebuilt from the library in the background. |
 | `media_versions` | The smaller mobile and High copies made beside each film; found again by name after a rescan. |
 
-## Transient tables (78)
+## Transient tables (80)
 
 None of these are kept.
 
@@ -393,6 +395,8 @@ None of these are kept.
 | `companion_sessions` | Companion screen sessions. |
 | `personal_status_commands` | Recent status changes kept for undo. |
 | `ai_usage_records` | AI usage telemetry. |
+| `ai_mood_attempts` | Attempt identifiers and usage for external mood tagging. |
+| `ai_service_access` | Machine-protected model server credentials and expiring verification. |
 | `provider_health` | Provider health telemetry. |
 | `provider_connection_checks` | Provider connection checks. |
 | `application_events` | Application event outbox. |
