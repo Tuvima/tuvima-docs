@@ -44,6 +44,7 @@ There's no setup wizard: Onyx Studio opens straight into the app and gets the AI
 - Let the AI [use tools](../guides/tools.md) and [connections](../guides/connections.md), [connect a coding app](../guides/connect-a-coding-app.md), and [compare models or ask for exact answer formats](../guides/compare-and-formats.md).
 - [Search Hugging Face and update models](../guides/search-hugging-face.md), [free up space and keep more than one model ready](../guides/keep-models-tidy.md), and [get more speed](../guides/more-speed.md) with several graphics cards, several requests at once and Auto-tune.
 - Share this PC without a window with [server mode](../guides/server-mode.md), control it from a terminal with [the onyx command](../guides/onyx-command.md), choose which devices can [manage this PC](../guides/manage-this-pc.md), and let the AI [run code safely](../guides/run-code-safely.md).
+- [Speak instead of typing and read replies aloud](../guides/voice.md), and [make a picture](../guides/pictures.md) with a cloud model.
 - Links that leave the app [ask first](../guides/links-leaving-the-app.md).
 
 ## Updates
