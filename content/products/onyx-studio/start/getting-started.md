@@ -53,8 +53,8 @@ A Mac, a laptop or a PC without an RTX 50-series card installs Onyx Studio as a 
 
 1. On the PC that runs your models, open **Settings › Devices** and turn on sharing. It shows a 6-digit code and a security fingerprint.
 2. Install and open Onyx Studio on the other computer. It explains that this computer can't run models itself, then lists the host PCs it finds on your home network. Pick yours, or type its address.
-3. Type the 6-digit code, and check that the fingerprint matches the one on the host.
-4. Chat, browse and download models as if you were on the host. Remove a device at any time in **Settings › Devices**.
+3. Type the 6-digit code, and check that the fingerprint matches the one on the host. The code only works with your host, so another computer on the network can't use it. After three wrong tries, make a new code on the host.
+4. Chat, browse and download models as if you were on the host. Paired devices use only the models on your PC unless you turn on **Let paired devices use my cloud models** (cloud models are paid). Remove a device at any time in **Settings › Devices**; it is cut off within a few seconds.
 
 Prefer not to use a host? Choose **Use a cloud AI** and add an API key from OpenAI, Anthropic or another provider instead.
 
