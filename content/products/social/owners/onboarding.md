@@ -1,13 +1,13 @@
 ---
 title: Set up onboarding
-description: "Build what new members go through when they join: your rules, a few questions, the places they start in and the Trailhead, all from one page."
+description: "Build what new members go through when they join: your rules, a few questions, the places they start in and the Welcome page, all from one page."
 audience: user
 category: guide
 product_area: tuvima
 status: early-access
 ---
 
-**Onboarding** is what a new member goes through when they join your community: they answer a few questions, agree to your rules and land on your Trailhead with a tidy menu of places picked for them. You build all of it on one page: **Manage › People › Onboarding**. You need the **Manage onboarding** permission, which the Owner and Admin roles have.
+**Onboarding** is what a new member goes through when they join your community: they answer a few questions, agree to your rules and land on your Welcome page with a tidy menu of places picked for them. You build all of it on one page: **Manage › People › Onboarding**. You need the **Manage onboarding** permission, which the Owner and Admin roles have.
 
 <figure class="tv-screens">
 <img class="tv-desktop tv-light" src="../assets/screens/onboarding-hub-desktop-light.jpg" alt="The owner&#x27;s Onboarding page: four numbered parts (rules, questions, start-here places, Trailhead and Waymarks) each with a short summary and a Ready or warning label, the places no answer leads to, a switch for existing members, a Try it as a new member button and a live preview of what a new member sees." width="1600" height="1000" loading="lazy" decoding="async">
@@ -24,9 +24,9 @@ The page shows four numbered parts. Each one has a short summary, a label and an
 1. **Rules.** Your community rules. They are always on: everyone agrees to them when they join. You change them on the [Rules](run-your-community.md#rules) page.
 2. **Questions.** One short list of up to five questions, such as "What brings you here?", asked once when someone joins. An answer to a choice question can add places to the new member's menu, or nothing. **Edit** opens the **Member choices** tab. See [questions when people join](onboarding-questions.md).
 3. **Start-here places.** Places every new member gets in their menu, whatever they pick. See [how each place starts](start-here-places.md).
-4. **Trailhead and Waymarks.** Your welcome page and the first steps that tick themselves. See [Set up the Trailhead and Waymarks](trailhead.md).
+4. **Welcome page and Waymarks.** Your welcome page and the first steps that tick themselves. See [Set up the Welcome page and Waymarks](welcome.md).
 
-Next to the page title, **On** means you have set up questions or a Trailhead. **Off** means new members only see your rules when they join.
+Next to the page title, **On** means you have set up questions or a Welcome page. **Off** means new members only see your rules when they join.
 
 ## What the labels mean
 
@@ -86,7 +86,7 @@ A good order to set things up in:
 1. [Start from a template](onboarding-templates.md), or skip it and write your own.
 2. [Write your questions](onboarding-questions.md) and point answers at places.
 3. [Choose how each place starts](start-here-places.md)
-4. [Set up the Trailhead and Waymarks](trailhead.md)
+4. [Set up the Welcome page and Waymarks](welcome.md)
 5. [Try it as a new member](try-onboarding.md)
 6. [See how onboarding is going](onboarding-numbers.md)
 

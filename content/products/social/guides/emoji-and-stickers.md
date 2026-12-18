@@ -32,7 +32,7 @@ To rename or delete one, press it in the list. When you delete one, posts and me
 
 ## How many
 
-- Every community has room for **50 emoji and 10 stickers**. Lighting the community's Watchfire will open more room once Watchfire arrives.
+- Every community has room for **50 emoji and 10 stickers**. Higher levels of community support will unlock more slots.
 - A community can add up to **20 emoji and stickers in any 24 hours**.
 - If a community ever has more than its room allows, the oldest ones keep working and the rest are **paused**. Paused pictures are kept but hidden from members until there is room again.
 

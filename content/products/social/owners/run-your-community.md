@@ -58,7 +58,7 @@ Moderators can pin, feature, lock, slow, move, merge and split conversations. Se
 
 ## Add-ons
 
-Polls, Looking for group and post templates are add-ons. See [add-ons](add-ons.md). Your welcome for new members lives on the [Trailhead](trailhead.md).
+Polls, Looking for group and post templates are add-ons. See [add-ons](add-ons.md). Your welcome for new members lives on the [Welcome page](welcome.md).
 
 ## Rules
 
@@ -115,7 +115,7 @@ A moderator who can't open some areas sees the totals for the whole community, w
 
 The [admin area](admin-area.md) lists every settings page. You see the ones your roles allow.
 
-- **Profile and look** (**Community**): the **Profile** tab holds the name, description and **Category on Tuvima** (which front-page category your community belongs to). The other tabs are **Address**, **Look**, **Home page** and **Menu**. See [change your community's look](look-and-feel.md) and [your community's address](community-address.md). **Menu** sets which extra pages members see under **Pages** in the community's menu (**Photos**, **Achievements** and **Rules**), and whether **Pages** starts folded. Hiding a page only takes it out of the menu: **Rules** can always be reached from **About and rules** in the community's own menu. Trailhead and Lamplighters show by themselves when you have them.
+- **Profile and look** (**Community**): the **Profile** tab holds the name, description and **Category on Tuvima** (which front-page category your community belongs to). The other tabs are **Address**, **Look**, **Home page** and **Menu**. See [change your community's look](look-and-feel.md) and [your community's address](community-address.md). **Menu** sets which extra pages members see under **Pages** in the community's menu (**Photos**, **Achievements** and **Rules**), and whether **Pages** starts folded. Hiding a page only takes it out of the menu: **Rules** can always be reached from **About and rules** in the community's own menu. Welcome page and Lamplighters show by themselves when you have them.
 - **Forums and channels** (**Community**): how conversations are grouped, forum types, who can see and post in each, and their labels on Tuvima, on the **All places** and **Label history** tabs. See [categories, forums and the front page](categories-and-forums.md) and [choose who can see and post in each area](area-access.md).
 - **Rules** (**Community**): **Community rules** and **Forum guidelines**.
 - **Features** (**Community**): **Photos and albums**, **Polls**, **Looking for group** and **Add-ons**. See [add-ons](add-ons.md).

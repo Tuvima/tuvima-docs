@@ -22,7 +22,7 @@ Link your server to Tuvima ID, and your household can sign in to it away from ho
 Tuvima ID is the account people use across Tuvima. [What Tuvima ID is](/products/id/start/what-is-tuvima-id.md) explains it from the person's side. For your server it means:
 
 - **One Tuvima ID covers a household.** Anyone in the household signs in with it away from home, then picks who is watching from the household's own profiles. You do not invent a password for each person.
-- **It needs a Tuvima plan.** Linking a server is part of a Tuvima Trove plan. The people you invite do not need one: yours covers everyone on your server.
+- **Both Tuvima+ plans cover up to three linked servers for the owner.** The people you invite do not need one: yours covers everyone on your server.
 - **Your server still works offline and on its own.** Local accounts, passwords, passkeys and invitations all stay. If Tuvima ID cannot be reached, or the plan ends, everyone signs in with their Library sign-in as before. Linking never turns on away-from-home access either; that is a separate switch (see [Secure remote access](remote-access.md)).
 
 ## Link your server
@@ -72,7 +72,7 @@ Library sends Tuvima ID no email address for any person, except the one you type
 
 ## Administrators and two-step
 
-Linking never makes anyone an administrator. A profile that is already an administrator gets administrator powers from a Tuvima ID sign-in only when that sign-in used two-step on Tuvima ID (an authenticator app or a passkey). Without it they are refused with a plain message and can sign in with their Library password or passkey instead, or turn on [two-step sign-in](/products/id/guides/two-step-sign-in.md) on their Tuvima ID and try again. Administrator powers from a Tuvima ID sign-in go only to the profile that linked the Tuvima ID, never to another profile you pick afterwards, even an administrator profile with a PIN: to act as that administrator, sign in with that person's own Library password or passkey. Administrators should also keep a local password or passkey for the times Tuvima ID cannot be reached. When your Tuvima plan is ending, Library offers a local password or passkey each time you sign in with Tuvima ID, so you are not locked out later.
+Linking never makes anyone an administrator. A profile that is already an administrator gets administrator powers from a Tuvima ID sign-in only when that sign-in used two-step on Tuvima ID (an authenticator app or a passkey). Without it they are refused with a plain message and can sign in with their Library password or passkey instead, or turn on [two-step sign-in](/products/id/guides/two-step-sign-in.md) on their Tuvima ID and try again. Administrator powers from a Tuvima ID sign-in go only to the profile that linked the Tuvima ID, never to another profile you pick afterwards, even an administrator profile with a PIN: to act as that administrator, sign in with that person's own Library password or passkey. Administrators should also keep a local password or passkey for the times Tuvima ID cannot be reached. When your Tuvima+ plan is ending, Library offers a local password or passkey each time you sign in with Tuvima ID, so you are not locked out later.
 
 ## Signing in from outside your home
 

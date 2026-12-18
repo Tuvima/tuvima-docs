@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import YAML from 'yaml';
+import { splitFrontMatter } from './root-files.mjs';
 import { validateManifest, validateMetadata, validateCatalog, loadCatalog } from './content-contract.mjs';
 
 // The "add a product" template must always be a valid starting point, so following
@@ -16,6 +17,8 @@ test('the product template validates as a new catalog item with a complete manif
   validateManifest(manifest, entry);
   for (const page of manifest.pages) {
     const text = await fs.readFile(new URL(page.source, template), 'utf8');
-    validateMetadata(YAML.parse(text.match(/^---\n([\s\S]*?)\n---/)[1]), path.basename(page.source));
+    const metadata = splitFrontMatter(text);
+    assert.ok(metadata, 'Missing front matter in ' + page.source);
+    validateMetadata(YAML.parse(metadata.front), path.basename(page.source));
   }
 });

@@ -30,7 +30,7 @@ The menu down the side has four groups, with 14 pages in all. Each page has tabs
 | | **Features** | **Photos and albums**, **Polls**, **Looking for group**, **Add-ons** |
 | **People** | **Members** | **All**, **Removed**, **Invites** |
 | | **Joining and leaving** | **Privacy**, **How people join**, **Leaving and coming back** |
-| | **Onboarding** | **Overview**, **Member choices**, **Start here**, **Trailhead**, **Adventures**, **Lamplighters** |
+| | **Onboarding** | **Overview**, **Member choices**, **Start here**, **Welcome page**, **Adventures**, **Lamplighters** |
 | | **Newcomers** | **Limits**, **What they can use**, **Waiting for a welcome** |
 | | **Roles and permissions** | **Roles**, **Access by forum**, **Check a person** |
 | | **Levels and recognition** | **Levels**, **Achievements**, **Member tiers** |

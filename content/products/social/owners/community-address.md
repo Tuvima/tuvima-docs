@@ -23,6 +23,6 @@ Owners and admins open **Manage**, then **Address**. The page shows the permanen
 
 ## Short names
 
-A short name, such as `tuvima.com/c/DragonMasters`, will come with [Tuvima Trove](../money/tuvima-trove.md). **Manage**, **Address** already shows what a community needs for one: at least 10 members, 14 days since it started, and an owner with Trove. Trove is not on sale yet, so no community can claim a short name for now. [Short names](../money/short-names-and-watchfire.md#short-names) explains how they will work, including what happens when Trove ends.
+**Planned.** Short names are not available yet. Either Tuvima+ plan will include one short name across all your personas. A community can also qualify at community support level 3. Your community needs at least 10 members and must be 14 days old. Check **Manage → Address** for eligibility. [Short names and community support](../money/short-names-and-community-support.md) explains what happens if eligibility ends.
 
 Share the permanent address when a link needs to last: a short name can, in time, go to another community.

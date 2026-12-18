@@ -13,7 +13,7 @@ status: early-access
 
 ## Who can chat
 
-- The server's owner needs a Tuvima Trove plan that covers their server. Everyone else needs only a free Tuvima ID.
+- The server's owner needs either Tuvima+ plan for their linked server. Everyone else needs only a free Tuvima ID.
 - Every Library profile that can watch the title can chat, under its own profile name. One Tuvima ID can hold several profiles on a server, for example a family's Shy, Mary and Bob, and each one chats as itself.
 - The chat's heading is the server's name, such as "Faruqi Library", in the same way a community shows its name.
 - A room holds up to 25 profiles, and a server can have up to 3 rooms open at once.

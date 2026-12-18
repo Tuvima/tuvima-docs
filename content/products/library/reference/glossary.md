@@ -312,7 +312,7 @@ The Tools tab of System (**Settings > System > Tools**, formerly a page of its o
 
 ### Tuvima ID
 
-The account people use across Tuvima. A server administrator can link a Library to their Tuvima ID (in Early Access, with a Tuvima plan) so one Tuvima ID covers a whole household, like a streaming account: away from home it opens the household's profile choice. Tuvima ID receives names, never an email address from Library, and never titles, paths or what anyone watches. Local accounts, passwords, passkeys and invitations keep working whether or not it is linked. See [Sign in to your server with Tuvima ID](../guides/signing-in-with-tuvima-id.md).
+The account people use across Tuvima. A server administrator can link a Library to their Tuvima ID (in Early Access, with an eligible Tuvima+ plan) so one Tuvima ID covers a whole household, like a streaming account: away from home it opens the household's profile choice. Tuvima ID receives names, never an email address from Library, and never titles, paths or what anyone watches. Local accounts, passwords, passkeys and invitations keep working whether or not it is linked. See [Sign in to your server with Tuvima ID](../guides/signing-in-with-tuvima-id.md).
 
 ## U
 

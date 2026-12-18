@@ -224,7 +224,7 @@ compatibility versions.
 | POST | `/system/backups/restore` | Body `{ "file_name": "...", "keys_pin": "1234" }` (the PIN is optional and only used when the backup holds keys). Schedules the restore. The answer carries `keys_status` (`none`, `restored`, `pin_needed` or `pin_wrong`) and `restored_keys` (owner names only). A missing or wrong PIN skips only the keys. |
 | POST | `/system/backups/restore/folders` | Body `{ "moves": [{ "from": "D:\\Movies", "to": "E:\\Movies" }] }`: re-points library folders that are missing after a restore (paths only; the longest matching prefix is rewritten). The schedule and setup-confirm requests also accept `folder_moves`. |
 | GET | `/backup/cloud/` | Tuvima Cloud backup card status (`backup.read`): plan flag, on or off, passphrase state (`not_set`, `set`, `needs_again`), last and next backup time, the unreachable message, the limits, and each backup's date and size, newest first. |
-| PUT | `/backup/cloud/enabled` | Body `{ "enabled": true }`. Administrator in person. Needs the Trove plan feature `cloud_backup` to turn on. |
+| PUT | `/backup/cloud/enabled` | Body `{ "enabled": true }`. Administrator in person. Needs the Tuvima+ plan feature `cloud_backup` to turn on. |
 | PUT | `/backup/cloud/passphrase` | Body `{ "passphrase": "...", "understands_no_recovery": true }`. Administrator in person with the surface unlock. The passphrase makes a key once and is never stored or returned. |
 | POST | `/backup/cloud/passphrase-strength` | Body `{ "passphrase": "..." }`: returns `level`, `hint`, `meets_minimum`. |
 | POST | `/backup/cloud/run` | Back up now to Tuvima Cloud only (`backup.run`). |

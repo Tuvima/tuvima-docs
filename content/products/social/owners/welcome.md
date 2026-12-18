@@ -1,5 +1,5 @@
 ---
-title: Set up the Trailhead and Waymarks
+title: Set up the Welcome page and Waymarks
 description: Write your community's welcome, up to five Waymarks that tick themselves, Lore for new members to read, and the optional Wayfarer achievement.
 audience: user
 category: guide
@@ -7,7 +7,9 @@ product_area: tuvima
 status: early-access
 ---
 
-The **Trailhead** is your community's welcome page. New members land there after joining, and it stays one tap away in the community menu. You set it up on one page: open **Manage › People › Onboarding** and choose **Edit** on **Trailhead and Waymarks**. See [Set up onboarding](onboarding.md) for the whole picture. You need the **Manage onboarding** permission, which the Owner and Admin roles have.
+Your community’s **Welcome** page introduces new members to the group. New members land there after joining, and it stays one tap away in the community menu. You set it up on one page: open **Manage › People › Onboarding** and choose **Edit** on **Welcome page and Waymarks**. See [Set up onboarding](onboarding.md) for the whole picture. You need the **Manage onboarding** permission, which the Owner and Admin roles have.
+
+If your settings still say **Trailhead**, open that section to edit **Welcome**.
 
 <figure class="tv-screens">
 <img class="tv-desktop tv-light" src="../assets/screens/trailhead-settings-desktop-light.jpg" alt="The owner&#x27;s page for the Trailhead: the welcome words, up to five Waymarks, Lore links, Wayfarer, the introduction draft and highlighted achievements." width="1600" height="1000" loading="lazy" decoding="async">
@@ -17,11 +19,11 @@ The **Trailhead** is your community's welcome page. New members land there after
 <figcaption>On a computer and on a phone; select a picture to see it full size. Everyone shown is a made-up sample person.</figcaption>
 </figure>
 
-![How the Trailhead's three stretches fit together: First steps (your Waymarks), Finding your feet (the newcomer rules), and Further along (the next level and achievements you suggest).](../assets/trailhead-stretches.svg)
+![How the Welcome page's three stretches fit together: First steps (your Waymarks), Finding your feet (the newcomer rules), and Further along (the next level and achievements you suggest).](../assets/welcome-stretches.svg)
 
 ## Welcome
 
-Write a short **title** and the **words for new members**: who you are, where to start and what you're proud of. Two short paragraphs is plenty. If you leave it empty, the Trailhead shows your community's description instead. The title can be up to 80 characters and the welcome up to 1,000. Choose **Save** at the bottom when you're done.
+Write a short **title** and the **words for new members**: who you are, where to start and what you're proud of. Two short paragraphs is plenty. If you leave it empty, the Welcome page shows your community's description instead. The title can be up to 80 characters and the welcome up to 1,000. Choose **Save** at the bottom when you're done.
 
 ## Waymarks
 
@@ -69,7 +71,7 @@ To use it, first tick **Use for Introduce yourself** on one Waymark, then tick *
 
 ## Highlighted achievements
 
-Pick up to two achievements to suggest under **Further along** on every member's Trailhead, with their progress. Only achievements that are switched on can be picked.
+Pick up to two achievements to suggest under **Further along** on every member's Welcome page, with their progress. Only achievements that are switched on can be picked.
 
 ## What members see
 
@@ -81,11 +83,11 @@ Only the member sees their own progress. You don't see who has done what.
 
 ## The welcome message add-on
 
-The Trailhead replaces the old **Welcome message** add-on. The small card on your community home now shows the Trailhead's welcome and the member's Waymarks progress, and a **Trailhead** block in your home layout (under **Look and home page**) shows the same card.
+The Welcome page replaces the old **Welcome message** add-on. The small card on your community home now shows the Welcome page's welcome and the member's Waymarks progress, and a **Welcome page** block in your home layout (under **Look and home page**) shows the same card.
 
 ## Next steps
 
 - [Try it as a new member](try-onboarding.md)
 - [Path roles and what holders get](path-roles.md)
 - [Achievements](achievements.md)
-- [The Trailhead and Waymarks, for members](../guides/trailhead-and-waymarks.md)
+- [The Welcome page and Waymarks, for members](../guides/welcome-and-waymarks.md)

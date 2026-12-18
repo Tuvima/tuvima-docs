@@ -7,7 +7,7 @@ product_area: tuvima-id
 status: early-access
 ---
 
-If the owner of a home server invites you (by QR code, link or [email](server-invitations.md)), you can sign in to it with your Tuvima ID. You need a free Tuvima ID. You do not need Tuvima Trove: the owner's Trove covers everyone on their server.
+If the owner of a home server invites you (by QR code, link or [email](server-invitations.md)), you can sign in to it with your Tuvima ID. You need a free Tuvima ID. You do not need Tuvima+: the owner's Tuvima+ covers everyone on their server.
 
 > **Early Access.** Signing in to servers is being opened up step by step. Some of what follows may not be switched on for you yet.
 
@@ -49,8 +49,8 @@ Choose **Remove** next to a server. Tuvima ID stops signing you in to it, and th
 
 A removed server stays in the list, marked **Removed**. Choose **Allow again** to let it sign you in with Tuvima ID again.
 
-## If the owner's Trove ends
+## If the owner's Tuvima+ ends
 
-The owner has 7 days of grace after their Trove ends. After that, signing in with Tuvima ID stops for that server. Sign in with the email and password you have on the server instead. If you don't have one, ask the owner how to sign in. If the owner renews, signing in with Tuvima ID comes back.
+The owner has 7 days of grace after their Tuvima+ ends. After that, signing in with Tuvima ID stops for that server. Sign in with the email and password you have on the server instead. If you don't have one, ask the owner how to sign in. If the owner renews, signing in with Tuvima ID comes back.
 
 [Back to Tuvima ID](../index.mdx)

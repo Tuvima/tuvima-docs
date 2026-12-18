@@ -39,9 +39,9 @@ Members can ask others to join them, for example for a game night.
 - When the seats are taken, the post shows **Full**.
 - The author is told when someone joins and when it fills.
 
-## Welcome message (now the Trailhead)
+## Welcome message (now the Welcome page)
 
-The welcome message add-on has become your community's **Trailhead**: a welcome page with first steps that tick themselves. See [Set up the Trailhead and Waymarks](trailhead.md).
+The welcome message add-on has become your community's **Welcome** page with first steps that tick themselves. See [Set up the Welcome page and Waymarks](welcome.md).
 
 ## Post templates
 

@@ -40,7 +40,7 @@ When you see **You're all set**, Tuvima welcomes you with three short steps. Eac
 
 1. **Front page guidelines.** Read the five [front page guidelines](../guides/front-page-guidelines.md) and tick **I agree to the front page guidelines**. **Continue** works once it's ticked. If you skip, you're asked the first time you post, reply or vote on the front page instead.
 2. **What do you want to discover?** Pick a few topics. They shape your Home and the communities suggested to you, and you can change them any time. Some topics only show in a separate row, **Also on your mind? Only if you choose**. Below them, **Communities you might like** has a **Join** button that opens that community's own join steps. Choose **Done** to save your topics.
-3. **The front page's Trailhead.** Three first steps on the front page: vote on a post, join a community and set your picture. They tick themselves as you go. [The Trailhead and Waymarks](../guides/trailhead-and-waymarks.md#the-front-pages-trailhead) explains more.
+3. **The front page's Welcome page.** Three first steps on the front page: vote on a post, join a community and set your picture. They tick themselves as you go. [The Welcome page and Waymarks](../guides/welcome-and-waymarks.md#the-front-pages-welcome-page) explains more.
 
 ## Join your first community
 

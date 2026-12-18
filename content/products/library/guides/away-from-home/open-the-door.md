@@ -40,7 +40,7 @@ Tuvima only helps your friends find your server. It sees when your server is onl
 
 Certificate status shows on the card as **Secure connection ready**, **Renews on** a date, or **Expires soon** (amber, ten days before the end). Library looks daily, retries after 1 hour, 6 hours and 24 hours, and keeps the old certificate until it runs out. If it does run out the card says "Not reachable: certificate expired" and home use is untouched.
 
-If your Tuvima plan ends, nothing changes during the seven days of grace. After that Tuvima stops publishing the address and refuses new certificates, and the name stays reserved: renewing the plan brings back the same address.
+If your Tuvima+ plan ends, nothing changes during the seven days of grace. After that Tuvima stops publishing the address and refuses new certificates, and the name stays reserved: renewing the plan brings back the same address.
 
 If Tuvima's address service is not answering, the card says so and that home use is unaffected.
 
