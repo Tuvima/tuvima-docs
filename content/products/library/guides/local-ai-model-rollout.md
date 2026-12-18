@@ -32,6 +32,14 @@ Open **Server → AI** to manage the same shared allowance you set during setup.
 
 If a response was lost, check your provider's records before entering the confirmed amount under **Recent cloud activity**. Resolving a hold never retries a request. If reported usage exceeds the estimate, Library pauses new work and uses larger holds after you resume. Check the provider's billing dashboard for actual charges, including usage outside Library. Disconnecting removes the saved key. Revoke it separately with your provider.
 
+### Companion answers
+
+The first release answers questions from local Library credits. No model receives the question. You can leave **My profile → Preferences → Companion** off. A saved connection is a preference for future assisted answers. It cannot start inference or authorize a purchase.
+
+**Confirm before sending cloud questions** starts on and can be changed for a cloud selection. Choosing another connection restores confirmation. When assisted answers become available, they will need separate approval before first use. Without a second prompt, explicitly asking for assistance would send that question immediately.
+
+Plugin processing does not require household members to set up AI. Administrators with a shared cloud service can open **Server → AI → Manage shared spending for Companion** and allow a particular eligible profile. This permission starts off and applies only to Companion questions. Revoking it does not disable plugin jobs or a personal key. It never gives someone the shared key or access to shared usage records.
+
 ### Using a local server
 
 On builds with **Settings → Server → AI**, supported plugins can use an existing LM Studio server or a single-model llama.cpp server. This is optional. Leave the default at **None** to keep inherited tasks inactive.

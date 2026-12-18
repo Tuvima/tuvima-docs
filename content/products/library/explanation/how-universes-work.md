@@ -135,6 +135,14 @@ See [Universe Graph architecture](../architecture/universe-graph.md) and [the pr
 
 While something plays on a TV or another device on your profile, Home on your phone shows a **Now playing** card with a **Companion** button. The companion shows who is on screen up to where you are, where else you have met those characters in your own library, and what happened in the episode before. Reading a book or listening somewhere the Library cannot see? Open any title's ... menu, choose **Companion**, and pick the episode or chapter you are at. The small **Up to here / Everything** switch is the same spoiler setting as in Settings. When the Library has no character details for something, the companion says so rather than guessing.
 
+### Ask about this title
+
+Open Companion on your phone or tablet. Try **Who is in the cast?**, type a name, or ask “Who plays Holden?” Library checks the credits and visible characters for the title you can open. If several names match, try a full name. **View source** shows where the information came from. A cast credit alone cannot identify someone currently on screen.
+
+Use **What is this title?** to check the episode or chapter you selected. Asking a question never moves the player. Library clears the lookup when you change titles or leave the screen. **Clear question** removes it immediately. Relationship explanations, timed dialogue and model-generated answers need additional verified World information and are unavailable in this release.
+
+Local lookups work with no model or API key. [Companion preferences](../guides/local-ai-model-rollout.md#companion-answers) are optional.
+
 ## Next steps
 
 - [Tour Collections and the media lanes](../guides/dashboard-tour.md)

@@ -220,6 +220,8 @@ A Universe has its own page, `/universe/{qid}`: a page to read, not a management
 
 ## Phone companion
 
+**Credit lookup.** Questions use the active profile’s visible credits and selected title. Show an explicit gap for ambiguous, missing or unsupported details. Keep source inspection separate from playback controls. A confirmed credit establishes a role, never presence in a scene. In this release, personal connection preferences are preparatory and real questions stay in Library.
+
 The companion is a read-only screen for following a story on a phone or tablet while something plays elsewhere, or while you read, at `/companion` and `/companion/{workId}`. It is offered on phones and tablets only: on a desktop or TV the title menu item and the Home card are hidden and the page says it is for phones and tablets (`CompanionDeviceRule`). It opens with one plain sentence saying what it is, with an (i) tooltip on how to use it. It is not a menu item and the phone dock does not change. It never edits anything.
 
 **Getting there.** Home shows a **Now playing** card above the shelves only while the active profile is playing or has paused something on one of its devices ("Lanterns · S1E2, on Living Room TV") with a **Companion** button; with one device the button follows it, with several the card says "and 1 more" and the button opens the companion to choose. Nothing playing means no card. Every title's "..." menu (film, episode, book, audiobook, comic issue) has a **Companion** item that opens `/companion/{workId}`: it holds that title and opens the episode or chapter list so you can pick where you are. On a phone the "..." menu is the bottom sheet. Only the profile's own devices are ever listed; what someone else in the house is playing is never shown.
