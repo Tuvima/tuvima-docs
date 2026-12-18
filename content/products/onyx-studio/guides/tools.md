@@ -21,10 +21,11 @@ Tools let the AI do small jobs for you, like reading a file you shared or doing 
    - **See what is in a folder**: list the names of files in those folders.
    - **Calculator**: exact sums, so the AI doesn't guess at numbers.
    - **Date and time**: today's date and your time zone.
+   - **Run Python code**: small programs for sums, tables and charts, in a locked box. You see the code and approve every run. See [Run code safely](run-code-safely.md).
 3. Under **Folders the AI may look in**, choose **Add a folder**. No folder is shared by default, and the AI can't go outside the folders you add, even by following a shortcut. Reading files and listing a folder need at least one folder.
 4. Remove a folder at any time with the **×** beside it.
 
-These four are the only tools built in. None of them can write or delete a file, reach the internet, or run a command. To give the AI more, add a [connection](connections.md).
+The first four tools can't write or delete a file, reach the internet, or run a command. Python is the exception that runs code, so it has its own rules: no internet, no "always allow", and limits on time and memory. To give the AI more, add a [connection](connections.md).
 
 ## Turn tools on for a chat
 
@@ -47,7 +48,7 @@ Two limits keep things safe:
 
 ## On a phone
 
-A paired phone shows the same card and you answer on the phone, but the tool itself runs on the PC that hosts your models, using that PC's folders. The phone never gets direct access to your files.
+A paired phone shows the same card and you answer on the phone, but the tool itself (except Python, which runs on the phone) runs on the PC that hosts your models, using that PC's folders. The phone never gets direct access to your files.
 
 ## Next steps
 
