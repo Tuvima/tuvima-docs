@@ -11,6 +11,7 @@ The documentation is part of Tuvima and published under the repository's AGPLv3 
 | TypeScript | 6.0.3 | Apache-2.0 | Type checking |
 | YAML | 2.9.1 | ISC | Strict source metadata preparation |
 | Cheerio | 1.2.0 | MIT | Static HTML validation |
+| css-what override | 8.1.0 | BSD-2-Clause | Patched selector parser for HTML checks and SVG optimization |
 | PostCSS Selector Parser override | 7.1.6 | MIT | Patched transitive CSS build parser |
 | Pagefind | 1.5.2 | MIT | Same-origin search assets and index |
 | Expressive Code | 0.44.2 | MIT | Rendered code blocks and copy controls |
