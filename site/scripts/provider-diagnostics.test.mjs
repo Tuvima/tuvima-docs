@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { check, reportResults } from './check-external-links.mjs';
+import { check, reportResults } from './external-link-check.mjs';
 import { fetchRootFile } from './root-files.mjs';
 import { diagnose } from './provider-diagnostics.mjs';
 
