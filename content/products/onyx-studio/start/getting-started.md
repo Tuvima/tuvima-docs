@@ -39,7 +39,9 @@ There's no setup wizard: Onyx Studio opens straight into the app and gets the AI
 - **Settings › This computer** shows where everything is kept, lets you change the engine or models folder, and shows the Basalt engine version.
 - **Settings › When it runs** chooses whether Onyx Studio starts with your computer and how soon it frees your graphics card when nobody is using it.
 - **Settings › General** has a **Simple** and an **Advanced** view, your own saved presets, and a check that a change will fit your PC before it's saved.
-- **Dashboard** shows live speed and memory, and **Test my speed** measures this PC.
+- **Dashboard** shows live speed and memory, and **Test my speed** measures this PC. You can also [share your speed](../guides/share-your-speed.md) with the Basalt community.
+- Each model's page shows [what it can do and which version fits](../guides/choose-a-model.md). In a chat you can [edit messages, search and export](../guides/chats.md), and pick [saved instructions](../guides/saved-instructions.md).
+- Links that leave the app [ask first](../guides/links-leaving-the-app.md).
 
 ## Updates
 
