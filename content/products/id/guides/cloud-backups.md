@@ -1,6 +1,6 @@
 ---
 title: Cloud backups
-description: "How apps such as Tuvima Library keep locked backups of their settings in your Tuvima ID: what Tuvima can see, the limits, and what happens if your Trove ends."
+description: "How apps such as Tuvima Library keep locked backups of their settings in your Tuvima ID: what Tuvima can see, the limits, and what happens if your Tuvima+ ends."
 audience: user
 category: guide
 product_area: tuvima-id
@@ -11,7 +11,7 @@ An app you run yourself, starting with Tuvima Library, can keep a few backups of
 
 > **Early Access.** Cloud backups are being switched on step by step, starting with Tuvima's own apps. Some of what follows may not be switched on for you yet.
 
-Cloud backups come with Tuvima Trove, from Trove Bronze.
+Both Tuvima+ plans include cloud backups for supported apps. Turn backups on in the app to use them.
 
 ## Locked before it leaves your computer
 
@@ -49,13 +49,13 @@ To keep things running smoothly, each account can make about 30 backup requests 
 
 Deleting your Tuvima ID account deletes all your cloud backups too.
 
-## If your Trove ends
+## If your Tuvima+ ends
 
-1. **Your Trove ends.** You have 7 days of grace, and backups carry on as before.
+1. **Your Tuvima+ ends.** You have 7 days of grace, and backups carry on as before.
 2. **After the 7 days.** New backups stop. You can still **restore** (download) and delete your backups for **90 days**. Your Tuvima ID and the app show the date.
 3. **After the 90 days.** The backups are deleted.
 
-If you renew Trove before then, new backups start again and your saved ones are still there.
+If you renew Tuvima+ before then, new backups start again and your saved ones are still there.
 
 ## What Tuvima keeps and logs
 

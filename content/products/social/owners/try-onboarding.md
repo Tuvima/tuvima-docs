@@ -23,9 +23,9 @@ On **Manage › People › Onboarding**, choose **Try it as a new member** to go
 
 The tryout shows your choice questions one at a time. In a community where people ask to join, newcomers answer the whole list on their request instead, under **A few questions**. See [when each question is asked](onboarding-questions.md#when-each-question-is-asked).
 
-The owner can also choose **See the Trailhead as a new member**, which shows your Trailhead as a plain member sees it (this uses [View as a role](place-permissions.md#view-as-a-role-and-the-post-check)).
+The owner can also choose **See the Welcome page as a new member**, which shows your Welcome page as a plain member sees it (this uses [View as a role](place-permissions.md#view-as-a-role-and-the-post-check)).
 
 ## Next steps
 
 - [Set up onboarding](onboarding.md)
-- [Set up the Trailhead and Waymarks](trailhead.md)
+- [Set up the Welcome page and Waymarks](welcome.md)

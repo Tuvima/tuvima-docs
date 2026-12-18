@@ -11,7 +11,7 @@ You can link a home server you run yourself, starting with Tuvima Library, to yo
 
 > **Early Access.** Linking servers is being opened up step by step. Some of what follows may not be switched on for you yet.
 
-Linking comes with Tuvima Trove, from Trove Bronze. You can link up to 3 servers.
+Both Tuvima+ Support 1 and Support 3 cover up to 3 linked servers. The number in your plan name counts communities you can support each month.
 
 ## Link a server
 
@@ -24,11 +24,11 @@ Go back to your server. It finishes setting up by itself in a few seconds.
 
 Only link a server you set up yourself. If someone else gave you the code, choose **Don't link**.
 
-If you do not have Trove, or you have already linked 3 servers, Tuvima ID tells you so and does not link the new one. To free a place, unlink a server first.
+If you do not have Tuvima+, or you have already linked 3 servers, Tuvima ID tells you so and does not link the new one. To free a place, unlink a server first.
 
 ## Your servers
 
-**Your servers** lists every server you linked. For each one you see how many people sign in to it with Tuvima ID, and whether your Trove is paid up.
+**Your servers** lists every server you linked. For each one you see how many people sign in to it with Tuvima ID, and whether your Tuvima+ is paid up.
 
 ### Rename a server
 
@@ -46,15 +46,15 @@ Tuvima ID only handles sign-in. Nothing in your server is ever sent to Tuvima: n
 
 Your server can ask Tuvima ID to email an invitation: type the person's email address in your server's invite screen. Tuvima ID sends it from Tuvima and gives your server the same answer whether or not that address has a Tuvima ID, so you never learn who has one. Each server can send up to 20 invitations a day, have up to 100 open, and invite the same address once every 30 days. Invitations last up to 14 days, and you can cancel one from your server. People can ask not to get invitations from your server; you aren't told. See [Invitations to a home server](server-invitations.md).
 
-## If your Trove ends
+## If your Tuvima+ ends
 
 Your servers keep working. What changes, and when:
 
-1. **Your Trove ends.** You have 7 days of grace, and everything carries on as before.
+1. **Your Tuvima+ ends.** You have 7 days of grace, and everything carries on as before.
 2. **After the 7 days.** Sign-in with Tuvima ID to your servers stops, and so does help connecting to your server from away. People sign in with the email and password they have on the server instead. New [cloud backups](cloud-backups.md) stop too, but you can still restore for 90 days. Home use, local accounts and playback keep working.
-3. **You renew Trove.** Sign-in with Tuvima ID comes back, with the same names and settings.
+3. **You renew Tuvima+.** Sign-in with Tuvima ID comes back, with the same names and settings.
 
-If you cancel Trove while you have linked servers, Tuvima ID warns you first and shows the date sign-in would stop. Your servers are also listed on **Your servers** with the same dates.
+If you cancel Tuvima+ while you have linked servers, Tuvima ID warns you first and shows the date sign-in would stop. Your servers are also listed on **Your servers** with the same dates.
 
 ## Ask for two-step sign-in on your server
 

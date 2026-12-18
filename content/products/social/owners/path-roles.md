@@ -74,7 +74,7 @@ On a role's **What holders get** tab, and the same section of a level or member 
 <figcaption>On a computer and on a phone; select a picture to see it full size. Everyone shown is a made-up sample person.</figcaption>
 </figure>
 
-1. Under **Pin a conversation to the top for holders**, choose a conversation. The list shows the conversations your moderators have pinned in this community, the same list the Trailhead uses for its reading step.
+1. Under **Pin a conversation to the top for holders**, choose a conversation. The list shows the conversations your moderators have pinned in this community, the same list the Welcome page uses for its reading step.
 2. Choose **None** to take the pin away.
 
 Holders see a card marked **Pinned for** and the role's name at the top of the home, whether they're on For you or Everything. Each holder sees up to 3 pins, from the roles, levels and tiers they hold, with the most active conversation first. People who don't hold the role never see the pin and aren't told it exists. If the conversation is deleted or removed, or a holder can't open it, the pin quietly stops showing.

@@ -19,7 +19,7 @@ Away access lets friends and family open your Library from anywhere, through a p
 
 ## What you need
 
-- **A Tuvima Trove membership.** Away access is part of it. The people you invite do not need one: yours covers everyone on your server.
+- **A Tuvima+ plan with away access.** Both Support 1 and Support 3 include away access. The people you invite do not need one: yours covers everyone on your server.
 - **A server linked to Tuvima ID.** See [Sign in to your server with Tuvima ID](signing-in-with-tuvima-id.md).
 - **A router you can open one port on.** A port is a numbered door on your router. Away access needs just one open, for secure web traffic.
 

@@ -19,7 +19,7 @@ An **Adventure** is a short event a community runs, such as "Frost Week" or "Pat
 
 ## Where you'll find them
 
-- On the community's [Trailhead](trailhead-and-waymarks.md), above the Waymarks, while the Adventure is running.
+- On the community's [Welcome page](welcome-and-waymarks.md), above the Waymarks, while the Adventure is running.
 - On your Tuvima [Home](home-feed.md), as a small card near the top until you finish it or it ends. You see at most two at a time, soonest ending first. Communities you've hidden from Home don't show theirs.
 - Once in your bell, when an Adventure starts in a community you've joined. If you've muted the community's alerts, you won't get it.
 
@@ -27,7 +27,7 @@ Choose the card to open the Adventure's page.
 
 ## Taking part
 
-Each step names something to do and where, for example "Share a patch you made" in a forum. Do it while the Adventure is running and the step ticks itself the next time you open the Trailhead or the Adventure's page. Only things you do between the start and the end count; something you posted last month doesn't.
+Each step names something to do and where, for example "Share a patch you made" in a forum. Do it while the Adventure is running and the step ticks itself the next time you open the Welcome page or the Adventure's page. Only things you do between the start and the end count; something you posted last month doesn't.
 
 A few steps, such as reading the house rules or setting a picture, also tick if you've already done them.
 
@@ -41,4 +41,4 @@ If you haven't joined the community, you can see the Adventure and its steps, wi
 
 ## After it ends
 
-The Adventure leaves the Trailhead and your Home. Its page still opens for 30 days, showing when it ended and what you ticked. An achievement you earned stays yours, even if the community later deletes the Adventure.
+The Adventure leaves the Welcome page and your Home. Its page still opens for 30 days, showing when it ended and what you ticked. An achievement you earned stays yours, even if the community later deletes the Adventure.

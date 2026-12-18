@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="t d" font-family="Inter, system-ui, sans-serif">
-  <title id="t">The Trailhead's three stretches</title>
+  <title id="t">Three parts of the Welcome page</title>
   <desc id="d">Three stretches in a row, left to right. First steps: the Waymarks you write, up to five, ticked automatically, with Wayfarer as an optional achievement at the end. Finding your feet: the newcomer rules shown as progress, only while a member is new and only when newcomer limits are on. Further along: the member's next level and what it opens, plus up to two achievements you highlight. Only the member sees their own progress.</desc>
   <rect width="760" height="330" rx="16" fill="#F5F7FB"/>
-  <text x="32" y="40" fill="#14213D" font-size="18" font-weight="700">The Trailhead's three stretches</text>
+  <text x="32" y="40" fill="#14213D" font-size="18" font-weight="700">Three parts of the Welcome page</text>
 
   <g stroke="#0C5F86" stroke-width="2" fill="none">
     <path d="M254 170h22"/><path d="M270 164l8 6-8 6"/>

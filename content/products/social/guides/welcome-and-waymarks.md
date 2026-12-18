@@ -1,13 +1,15 @@
 ---
-title: The Trailhead and Waymarks
-description: Every community has a Trailhead, its welcome page. Waymarks are the community's first steps for you, and they tick themselves as you go.
+title: The Welcome page and Waymarks
+description: Find the Welcome page in any community. Waymarks are the community's first steps for you, and they tick themselves as you go.
 audience: user
 category: guide
 product_area: tuvima
 status: early-access
 ---
 
-The **Trailhead** is a community's welcome page. It holds the owner's welcome, your first steps (the **Waymarks**), and a few things worth reading first (the **Lore**). Open it any time from **Trailhead** in the community menu.
+The **Welcome** page brings together the owner's welcome, your first steps (the **Waymarks**), and a few things worth reading first (the **Lore**). Open it any time from **Welcome** in the community menu.
+
+Some early versions and screenshots label **Welcome** as **Trailhead**. Both open the same page.
 
 <figure class="tv-screens">
 <img class="tv-desktop tv-light" src="../assets/screens/trailhead-desktop-light.jpg" alt="A community&#x27;s Trailhead: a welcome from the owner, the member&#x27;s first steps (Waymarks) with ticks and a progress bar, further steps, reading to start with and the Wayfarer card." width="1600" height="1000" loading="lazy" decoding="async">
@@ -22,7 +24,7 @@ The **Trailhead** is a community's welcome page. It holds the owner's welcome, y
 Waymarks are short first steps written by the community, for example "Introduce yourself!" or "Say hi in #general". Each one points at a place, so you can go straight there.
 
 - **They tick themselves.** Do the thing and the Waymark ticks the next time you open a page in the community. You never tick them by hand.
-- **"Waymarks 2 of 4"** sits at the top of the community menu, with a small progress bar, until you've done them all. Then it goes away. The Trailhead stays.
+- **"Waymarks 2 of 4"** sits at the top of the community menu, with a small progress bar, until you've done them all. Then it goes away. The Welcome page stays.
 - **Some are just for you.** A community can add a Waymark for holders of a certain role, such as a path role, such as "Sign up for jam night" for the Jam crew. Other members don't see it, and it isn't counted for them.
 - **A tick stays.** If a post you made is later removed, the Waymark it ticked stays ticked.
 
@@ -41,7 +43,7 @@ What can tick a Waymark:
 
 ### Wayfarer
 
-Some communities give the **Wayfarer** achievement when you finish their first Waymarks. The Trailhead says so with an **Earn Wayfarer** card. It works like any other [achievement](achievements.md): it shows on your persona page and you get one notice in the bell.
+Some communities give the **Wayfarer** achievement when you finish their first Waymarks. The Welcome page says so with an **Earn Wayfarer** card. It works like any other [achievement](achievements.md): it shows on your persona page and you get one notice in the bell.
 
 ### Introduce yourself
 
@@ -49,7 +51,7 @@ If a Waymark asks you to introduce yourself, choosing it opens a new conversatio
 
 ## The road goes on
 
-Below your first steps, the Trailhead keeps going:
+Below your first steps, the Welcome page keeps going:
 
 - **Finding your feet** appears while you're a [newcomer](newcomers.md) in a community that has newcomer limits. It shows how close you are to becoming a full member, for example "Share 10 posts that stay up: 7 of 10".
 - **Further along** appears in communities that use levels. It shows your next [level](reputation.md), what it opens, what you still need, and one or two achievements the community suggests.
@@ -62,11 +64,11 @@ Below your first steps, the Trailhead keeps going:
 
 ## On the community home
 
-Until you've finished your Waymarks, the community home shows a small **Trailhead** card with your progress and **Open the Trailhead**. Choose **Dismiss** to hide the card. The Trailhead and the menu item stay.
+Until you've finished your Waymarks, the community home shows a small **Welcome page** card with your progress and **Open the Welcome page**. Choose **Dismiss** to hide the card. The Welcome page and the menu item stay.
 
-## The front page's Trailhead
+## The front page's Welcome page
 
-The front page has its own Trailhead too, with a welcome and three first steps: **Vote on a post**, **Join a community** and **Set your picture**. You see it as the last step of your first visit, and any time at the front page's **Trailhead**.
+The front page has its own Welcome page too, with a welcome and three first steps: **Vote on a post**, **Join a community** and **Set your picture**. You see it as the last step of your first visit, and any time at the front page's **Welcome page**.
 
 <figure class="tv-screens">
 <img class="tv-desktop tv-light" src="../assets/screens/portal-trailhead-desktop-light.jpg" alt="The Tuvima front page&#x27;s own Trailhead: a welcome and three first steps (vote on a post, join a community, set your picture) that tick themselves." width="1600" height="1000" loading="lazy" decoding="async">
@@ -80,15 +82,15 @@ Its Waymarks start once you've agreed to the [front page guidelines](front-page-
 
 ## Visiting before you join
 
-If you haven't joined, the Trailhead shows the welcome and the Lore, with a link to join. Waymarks start once you're a member.
+If you haven't joined, the Welcome page shows the welcome and the Lore, with a link to join. Waymarks start once you're a member.
 
 ## Adventures
 
-While a community runs an Adventure, such as "Frost Week", it shows on the Trailhead above the Waymarks. Its steps tick themselves like Waymarks, but only for what you do while it runs. See [Adventures](adventures.md).
+While a community runs an Adventure, such as "Frost Week", it shows on the Welcome page above the Waymarks. Its steps tick themselves like Waymarks, but only for what you do while it runs. See [Adventures](adventures.md).
 
 ## Fellowships on your paths
 
-If the community uses **Looking for group**, the Trailhead shows **Fellowships on your paths**: up to three groups looking for people this week, from Looking for group posts in the places your paths gave you. Each card says how many places are left and who posted it.
+If the community uses **Looking for group**, the Welcome page shows **Fellowships on your paths**: up to three groups looking for people this week, from Looking for group posts in the places your paths gave you. Each card says how many places are left and who posted it.
 
 <figure class="tv-screens">
 <img class="tv-desktop tv-light" src="../assets/screens/trailhead-fellowships-desktop-light.jpg" alt="The Trailhead with a Fellowships on your paths card: groups looking for people, each with places left and a Join button." width="1600" height="1000" loading="lazy" decoding="async">

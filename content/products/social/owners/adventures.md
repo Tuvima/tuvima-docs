@@ -24,7 +24,7 @@ status: early-access
 3. Fill in:
    - **Name** (up to 60 characters) and **What it's about** (up to 200).
    - **Starts** and **Ends**: the first and last day. An Adventure runs from the start of its first day to the end of its last, and can last up to 60 days.
-   - **Steps**: 1 to 5. Each has a short line, what ticks it (post or reply, react, open a chat channel, read a pinned conversation, read the rules, set a picture) and where, chosen the same way as [Waymarks](trailhead.md).
+   - **Steps**: 1 to 5. Each has a short line, what ticks it (post or reply, react, open a chat channel, read a pinned conversation, read the rules, set a picture) and where, chosen the same way as [Waymarks](welcome.md).
    - **Achievement** (optional): switch on **Give an achievement for finishing all the steps**, and give it a name and description.
 4. Choose **Save**.
 
@@ -34,7 +34,7 @@ Up to 2 Adventures can run at the same time, so they stay special. Tuvima refuse
 
 ## Once it has started
 
-Members see it on the Trailhead and in their Home, and every member gets one bell alert when it starts (unless they've muted your community). You can still:
+Members see it on the Welcome page and in their Home, and every member gets one bell alert when it starts (unless they've muted your community). You can still:
 
 - change the name, the description and each step's line,
 - move the end date earlier or later.

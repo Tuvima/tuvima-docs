@@ -1,6 +1,6 @@
 ---
 title: Earning on Tuvima
-description: How people earn real money on Tuvima from gifts, tips, Ember and subscriptions, what share they keep, how creator levels work and how payouts arrive.
+description: How people earn real money on Tuvima from gifts, tips and subscriptions, what share they keep, how creator levels work and how payouts arrive.
 audience: user
 category: guide
 product_area: tuvima
@@ -15,9 +15,9 @@ Anyone on Tuvima can earn from what they share. There is no follower minimum to 
 
 ## Ways to earn
 
-- **Gifts.** People give gifts, paid with [Gold Castar](castar.md#gold-castar), on your posts or your persona page.
+- **Gifts.** People give gifts, paid with [Coins](points-and-coins.md#coins), on your posts or your persona page.
 - **Tips.** People send you money directly. The smallest tip is $5. You need to confirm who you are before you can receive tips.
-- **Ember.** Trove members can support you with their monthly [Ember](castar.md#ember).
+- **Tuvima+ support.** Members can [choose a participating community](tuvima-plus.md) each month. Only communities can receive these choices. Individuals can receive gifts and tips.
 - **Subscriptions.** If you run a community, members can subscribe to its paid tiers. See [Earning for your community](community-earnings.md).
 
 ## What you keep
@@ -29,13 +29,13 @@ Anyone on Tuvima can earn from what they share. There is no follower minimum to 
 
 The community's 5% goes to the community the post belongs to, even when someone gives the gift from the Tuvima front page or a post embedded on another website. Gifts on your persona page, outside any community, give that 5% to Tuvima.
 
-A gift always pays you the same, however the giver bought their Gold: on sale, in the app or on the web.
+A gift always pays you the same whether the giver bought their Coins on sale, in an app or on the web.
 
 *Example:* someone gives your post a Phoenix, worth $10. You earn $6.50 and the community earns $0.50.
 
 ## Creator levels
 
-The more people support you, the bigger your share of gifts. Supporters are the different people who gave you a gift, a tip or Ember, or subscribed, in the last 90 days. Followers and views don't count, because they are easy to fake.
+The more people support you, the bigger your share of gifts. Supporters are the different people who gave you a gift or tip, or subscribed, in the last 90 days. Followers and views don't count, because they are easy to fake.
 
 | Level | Supporters in 90 days | Your share of gifts | Extras |
 | --- | --- | --- | --- |

@@ -7,7 +7,7 @@ product_area: tuvima
 status: early-access
 ---
 
-A **template** fills in your [onboarding](onboarding.md) in one go: a couple of questions with answers, a Trailhead welcome and three Waymarks. It's the quickest way to start; you can change every word afterwards. You need the **Manage onboarding** permission, which the Owner and Admin roles have.
+A **template** fills in your [onboarding](onboarding.md) in one go: a couple of questions with answers, a Welcome page welcome and three Waymarks. It's the quickest way to start; you can change every word afterwards. You need the **Manage onboarding** permission, which the Owner and Admin roles have.
 
 <figure class="tv-screens">
 <img class="tv-desktop tv-light" src="../assets/screens/onboarding-templates-desktop-light.jpg" alt="The Start from a template window over the Onboarding page, listing four templates (Gaming group, Product support, Creator fan club and Local club), each with an emoji, a short line and what it fills in." width="1600" height="1000" loading="lazy" decoding="async">
@@ -26,7 +26,7 @@ A **template** fills in your [onboarding](onboarding.md) in one go: a couple of 
 | ⭐ **Creator fan club** | What are you into? | Read the rules, Set your picture, Say hello |
 | 📍 **Local club** | What would you like to do? How often can you join in? | Read the rules, Set your picture, Introduce yourself! |
 
-Each template also writes a short welcome for your [Trailhead](trailhead.md). The third Waymark (**Introduce yourself!**, **Ask your first question** or **Say hello**) points at your first forum where every member can read, reply and start conversations. If you don't have one, that Waymark is left out. **Gaming group** and **Creator fan club** also switch on the [introduction draft](trailhead.md#introduce-yourself), which starts a newcomer's first post from the answers they picked.
+Each template also writes a short welcome for your [Welcome page](welcome.md). The third Waymark (**Introduce yourself!**, **Ask your first question** or **Say hello**) points at your first forum where every member can read, reply and start conversations. If you don't have one, that Waymark is left out. **Gaming group** and **Creator fan club** also switch on the [introduction draft](welcome.md#introduce-yourself), which starts a newcomer's first post from the answers they picked.
 
 ## Use a template
 

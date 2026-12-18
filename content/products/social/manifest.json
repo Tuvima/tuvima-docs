@@ -71,8 +71,8 @@
       "section": "Take part"
     },
     {
-      "source": "guides/trailhead-and-waymarks.md",
-      "slug": "guides/trailhead-and-waymarks",
+      "source": "guides/welcome-and-waymarks.md",
+      "slug": "guides/welcome-and-waymarks",
       "group": "Guides",
       "section": "Take part"
     },
@@ -365,8 +365,8 @@
       "section": "Run a community"
     },
     {
-      "source": "owners/trailhead.md",
-      "slug": "owners/trailhead",
+      "source": "owners/welcome.md",
+      "slug": "owners/welcome",
       "group": "Guides",
       "section": "Run a community"
     },
@@ -425,14 +425,14 @@
       "section": "Membership and earning"
     },
     {
-      "source": "money/tuvima-trove.md",
-      "slug": "money/tuvima-trove",
+      "source": "money/tuvima-plus.md",
+      "slug": "money/tuvima-plus",
       "group": "Guides",
       "section": "Membership and earning"
     },
     {
-      "source": "money/castar.md",
-      "slug": "money/castar",
+      "source": "money/points-and-coins.md",
+      "slug": "money/points-and-coins",
       "group": "Guides",
       "section": "Membership and earning"
     },

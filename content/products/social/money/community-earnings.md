@@ -1,6 +1,6 @@
 ---
 title: Earning for your community
-description: How a community earns from gifts, tips, Ember and paid tiers, how its share grows with its supporters, and what owners set up.
+description: How a community earns from gifts, tips, Tuvima+ support and paid tiers, how its share grows with its supporters, and what owners set up.
 audience: administrator
 category: guide
 product_area: tuvima
@@ -18,7 +18,7 @@ A community earns money in four ways. The owner sets up payouts once, in Tuvima 
 | Source | What the community gets |
 | --- | --- |
 | **Gifts and tips** on posts in the community | A share of every gift and tip, starting at 5% |
-| **Ember** from Trove members | A fixed amount for each Ember, paid by Tuvima |
+| **Tuvima+ support** | Tuvima funds eligible support when a member chooses the community |
 | **Paid tiers** ([member tiers](../owners/member-tiers.md)) that members subscribe to | 80% of the price |
 | **Add-ons** the community sells | 80% of the price |
 
@@ -26,7 +26,7 @@ Gifts on a community's posts count for the community wherever they are given: in
 
 ## The community share grows
 
-The more people support the community, the bigger its share of gifts. Supporters are the different people who gave a gift, a tip or Ember in the community, or subscribed, in the last 90 days. The extra share comes out of Tuvima's part, never the member's.
+The more people support the community, the bigger its share of gifts. Supporters are the different people who gave a gift, a tip or eligible monthly support in the community, or subscribed, in the last 90 days. The extra share comes out of Tuvima's part, never the member's.
 
 | Supporters in 90 days | Community share of gifts |
 | --- | --- |
@@ -38,11 +38,9 @@ If the number drops, the community keeps its share for 90 more days.
 
 *Example:* a member's post in your community gets a $10 gift. The member earns $6.50 and the community $0.50. Once you have 10,000 supporters, the community earns $0.80 and the member still earns $6.50.
 
-## Ember support
+## Tuvima+ support
 
-Turn on **Accept Ember** in your community settings to let Trove members support you each month. You see how many supporters you have and what you can expect to earn; members never see a money amount. Members choose where their Ember goes each month, so your supporter count can change from month to month. You can thank supporters with a supporter mark, a supporters-only chat room or a thank-you message.
-
-18+ communities can't receive Ember. If a community becomes 18+, its Ember ends that day and goes back to the givers, and the community is paid for the days before.
+Show members which benefits they get when they choose your community and which require a separate subscription. Members choose again on their membership anniversary. Only communities receive choices. For shared perks, count each direct subscriber or Tuvima+ supporter once across both sources over 30 days. The 90-day earnings calculation stays separate. Only the owner sees private earnings. Adult communities cannot participate.
 
 ## Getting paid
 

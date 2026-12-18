@@ -49,5 +49,5 @@ The guidelines have versions, like a community's rules. Small changes don't ask 
 ## Related
 
 - [Explore the front page](front-page.md)
-- [The Trailhead and Waymarks](trailhead-and-waymarks.md)
+- [The Welcome page and Waymarks](welcome-and-waymarks.md)
 - [Joining a community](join-a-community.md)

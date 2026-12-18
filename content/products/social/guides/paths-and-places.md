@@ -155,7 +155,7 @@ To show a place again, set it to **In menu** on Pick what you see. Showing a pla
 
 ## Your first steps
 
-After you join, the community's **Trailhead** welcomes you with a few first steps, called Waymarks, that tick themselves as you go. See [The Trailhead and Waymarks](trailhead-and-waymarks.md).
+After you join, the community's **Welcome page** welcomes you with a few first steps, called Waymarks, that tick themselves as you go. See [The Welcome page and Waymarks](welcome-and-waymarks.md).
 
 ## Coming back
 

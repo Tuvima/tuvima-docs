@@ -23,6 +23,10 @@ Nothing costs less than $2, so card fees never outweigh what the seller and Tuvi
 
 Nothing is charged until you choose **Pay**. Approving one purchase never allows another, and no community or app gets a spending allowance.
 
+## Tuvima+ and community subscriptions
+
+A free account can subscribe directly to a community. Tuvima+ is a separate personal membership. Support 1 and Support 3 each include 300 monthly Plus Points. You can choose one or up to three different participating communities respectively. Only the membership renews automatically. Your 300 Plus Points and community choices refresh on your monthly membership anniversary. Unused amounts expire. Choose your communities again then. Only communities can receive these choices. Neither plan includes Coins. Cancelling the membership leaves separately paid subscriptions intact.
+
 ## Subscriptions and renewals
 
 - A subscription renews on its date at the price you approved.
@@ -32,7 +36,7 @@ Nothing is charged until you choose **Pay**. Approving one purchase never allows
 
 ## Refunds
 
-If you're not happy with a subscription, you can get back the part you haven't used. If the plan included Gold you've already spent, its value comes off the refund, which never goes below zero. A refunded subscription ends on the day of the refund.
+If you're not happy with a subscription, you can get back the part you haven't used. If you spent Coins included with the plan, their value comes off the refund, which never goes below zero. A refunded subscription ends on the day of the refund.
 
 ## What sellers and apps can see
 
