@@ -43,6 +43,7 @@ There's no setup wizard: Onyx Studio opens straight into the app and gets the AI
 - Each model's page shows [what it can do and which version fits](../guides/choose-a-model.md). In a chat you can [edit messages, search and export](../guides/chats.md), and pick [saved instructions](../guides/saved-instructions.md).
 - Let the AI [use tools](../guides/tools.md) and [connections](../guides/connections.md), [connect a coding app](../guides/connect-a-coding-app.md), and [compare models or ask for exact answer formats](../guides/compare-and-formats.md).
 - [Search Hugging Face and update models](../guides/search-hugging-face.md), [free up space and keep more than one model ready](../guides/keep-models-tidy.md), and [get more speed](../guides/more-speed.md) with several graphics cards, several requests at once and Auto-tune.
+- Share this PC without a window with [server mode](../guides/server-mode.md), control it from a terminal with [the onyx command](../guides/onyx-command.md), choose which devices can [manage this PC](../guides/manage-this-pc.md), and let the AI [run code safely](../guides/run-code-safely.md).
 - Links that leave the app [ask first](../guides/links-leaving-the-app.md).
 
 ## Updates
@@ -61,7 +62,7 @@ A Mac, a laptop or a PC without an RTX 50-series card installs Onyx Studio as a 
 1. On the PC that runs your models, open **Settings › Devices** and turn on sharing. It shows a 6-digit code, a QR code and a security fingerprint.
 2. Install and open Onyx Studio on the other computer. It lists the host PCs it finds on your home network. Pick yours, or type its address.
 3. Type the 6-digit code, and check that the fingerprint matches the one on the host. The code only works with your host. After three wrong tries, make a new code on the host.
-4. Chat, browse and download models as if you were on the host. Paired devices use only the models on your PC unless you turn on **Let paired devices use my cloud models** (cloud models are paid). Remove a device at any time in **Settings › Devices**.
+4. Chat, browse and download models as if you were on the host. Paired devices use only the models on your PC unless you turn on **Let paired devices use my cloud models** (cloud models are paid). Remove a device at any time in **Settings › Devices**. A device can also change settings or delete models only if you turn on [Can manage this PC](../guides/manage-this-pc.md) for it.
 
 Prefer not to use a host? Choose **Use a cloud AI** and add an API key from OpenAI, Anthropic or another provider instead.
 
