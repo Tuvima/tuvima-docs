@@ -1,0 +1,40 @@
+---
+title: "Chats: versions, search and export"
+description: Edit a message, ask for another answer and flip between versions, find words in a chat or across all chats, and export a chat as Markdown or PDF.
+audience: user
+category: guide
+product_area: onyx-studio
+status: early-access
+---
+
+:::note[Early access]
+This page describes Onyx Studio 0.3. Onyx Studio is new, so some details may change.
+:::
+
+## Edit a message or ask again
+
+- Select **Edit message** on something you wrote, change it and save. The AI answers the new version.
+- Select **Write this answer again** on an answer to get a different one.
+
+Nothing is lost. The message then shows **‹ 2 of 3 ›**: use **Previous version** and **Next version** to move between your versions, and the chat follows the one you pick. These buttons are turned off while the AI is writing.
+
+## Find words in one chat
+
+Press **Ctrl+F** (**Cmd+F** on a Mac), or choose **Chat options › Find in chat**. Type to mark every match. Press **Enter** or the arrow buttons for the next or **Previous match**, and **Esc** to close. It shows how many matches there are, for example "2 of 5", or **No matches**.
+
+## Search all chats
+
+Type in **Search all chats** at the top of the chat list. Results show each chat's title, the matching words in context and the date. Select one to open the chat at that message. Select **Clear search** to go back to your chats.
+
+## Export a chat
+
+In a chat, choose **Chat options** and then:
+
+- **Export as Markdown** saves the chat as a text file.
+- **Export as PDF** opens your system's print window. Choose **Save as PDF**.
+
+On a phone, the Markdown file goes to the share sheet. A phone can't make a PDF itself, so **Export as PDF** saves or shares the chat as a web page (.html) that you can open and print to PDF.
+
+## Next steps
+
+- [Saved instructions](saved-instructions.md)
