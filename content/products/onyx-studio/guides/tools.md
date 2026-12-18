@@ -22,6 +22,7 @@ Tools let the AI do small jobs for you, like reading a file you shared or doing 
    - **Calculator**: exact sums, so the AI doesn't guess at numbers.
    - **Date and time**: today's date and your time zone.
    - **Run Python code**: small programs for sums, tables and charts, in a locked box. You see the code and approve every run. See [Run code safely](run-code-safely.md).
+   - **Pictures from a cloud model**: appears when OpenAI, Gemini or OpenRouter is connected. Paid, and every picture asks first. See [Make a picture](pictures.md).
 3. Under **Folders the AI may look in**, choose **Add a folder**. No folder is shared by default, and the AI can't go outside the folders you add, even by following a shortcut. Reading files and listing a folder need at least one folder.
 4. Remove a folder at any time with the **×** beside it.
 
