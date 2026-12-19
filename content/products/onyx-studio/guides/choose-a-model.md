@@ -8,10 +8,28 @@ status: early-access
 ---
 
 :::note[Early access]
-This page describes Onyx Studio 0.3. Onyx Studio is new, so some details may change.
+This page describes Onyx Studio 0.8. Onyx Studio is new, so some details may change.
 :::
 
 Select a model on the **Models** screen to open its page. Everything you need to choose is on it, and nothing is downloaded until you select **Download**.
+
+## Find your way around the list
+
+The list shows one model per row, with **Name**, **Size**, **Fits**, **Tags**, **Downloads** and **Updated**. A row reads **Full speed**, **RAM help** or **Won't run** for this PC, with a coloured dot, and may add **Best fit**, **Update** or **Community**.
+
+- **Sort.** Select a column heading to sort by it; select it again to reverse the order.
+- **Search.** Type in **Search name or maker**.
+- **Filter.** Narrow the list by **Size** (**Fits this PC**, **≤ 8 GB**, **≤ 16 GB**, **≤ 32 GB**), **Fit** (**Full speed only** or **Runs on this PC**), **Maker**, **Source** (**Onyx picks**, **Community** or **On this PC**) and what a model can do (**Vision**, **Video**, **Reasoning**, **Tools**, **Long context**).
+- **Remove a filter.** Each filter you turn on appears as a tag above the list. Select the **×** on a tag to remove just that filter, or choose **Clear filters**. The count shows how many models match, for example "12 of 40 models".
+- **Resize.** Drag the edge of a column heading to make it wider or narrower, or focus it and use the left and right arrow keys. Drag the divider between the list and the model's page to give either more room. **Double-click** an edge or the divider to put it back. Onyx Studio remembers your filters, column widths and split.
+
+## Community copies
+
+Several people sometimes upload the same files. The list shows one row for them, marked **N uploads**. Select it to see who uploaded each copy; the first is the one shown, and the others say **Same files**. If you'd rather not see them, tick **Hide community copies**. The tick box appears only when there are copies to hide. Copies you've already downloaded stay visible.
+
+## On a phone
+
+On a phone the list is a single column of cards. Select **Filters** to open a sheet with **Size**, **Source**, what a model can do, **Maker** and **Sort by** (**Best for this PC**, **Most downloaded**, **Recently updated**, **Size** or **Name**). The button shows how many filters are on. Choose **Show N models** or **Done** to close it, or **Reset** to clear everything.
 
 ## See what a model can do
 
@@ -49,7 +67,7 @@ If you're offline, Onyx Studio says Hugging Face isn't available and falls back 
 
 ## Models that are too big
 
-A version far larger than your graphics card and RAM together is marked **Too big for this PC** straight away, without Onyx Studio asking the engine to check it. When several community uploads share a title, each row says who uploaded it and which version it is, so you can tell them apart.
+A version far larger than your graphics card and RAM together is marked **Too big for this PC** straight away, without Onyx Studio asking the engine to check it. When several community uploads share a title, the list groups them as [community copies](#community-copies) and says who uploaded each one, so you can tell them apart.
 
 ## Find more models and new versions
 

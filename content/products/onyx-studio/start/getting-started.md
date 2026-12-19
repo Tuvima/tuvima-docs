@@ -1,6 +1,6 @@
 ---
 title: Get started
-description: Install Onyx Studio, pick a model while the engine gets ready in the background, and get to your first chat in a few minutes plus the model download.
+description: Install Onyx Studio, follow the short three-step setup, and get to your first chat in a few minutes plus the model download.
 audience: user
 category: tutorial
 product_area: onyx-studio
@@ -11,7 +11,7 @@ status: early-access
 Onyx Studio is new. Expect rough edges, and please report anything that goes wrong on the project's issues page.
 :::
 
-There's no setup wizard: Onyx Studio opens straight into the app and gets the AI engine ready in the background while you pick a model. The first run takes a few minutes plus the model download, which depends on your internet speed (a 34 GB model takes about 6 minutes at 100 MB/s).
+The first time you open Onyx Studio on a PC that can run models, a short three-step setup helps you choose where to keep things and pick a first model. Every step can be skipped, and the AI engine gets ready in the background. The first run takes a few minutes plus the model download, which depends on your internet speed (a 34 GB model takes about 6 minutes at 100 MB/s).
 
 ## Before you start
 
@@ -26,16 +26,19 @@ There's no setup wizard: Onyx Studio opens straight into the app and gets the AI
 
 ## First launch
 
-1. **This PC is checked quietly.** If it can run models, Onyx Studio opens on the **Models** screen. If it can't, it opens on **Connect**: see [Use Onyx Studio on another computer](#use-onyx-studio-on-another-computer).
-2. **Already have Basalt or models?** If Onyx Studio finds a Basalt you set up yourself, or model files already on your disk, it offers **Use it** and **Add them**, so you don't download them again. It runs and changes nothing until you click, and it never updates or deletes what's yours.
-3. **The engine gets ready on its own.** A slim bar at the top shows it installing Basalt (checked against its official signature). If something goes wrong it says what happened and offers **Try again**.
-4. **Pick a model.** The model marked **Best fit for this PC** is selected. Each model shows its size, what it can do, and how well it fits: green fits on your graphics card, amber runs with help from RAM or your SSD. Select **Download**.
-5. **Carry on while it downloads.** Downloads show the size done, speed and time left, keep going in the background if you close the window, and resume after a restart. A message says when the model is ready, with **Start chat**.
+1. **This PC is checked quietly.** If it can run models, Onyx Studio opens the setup. If it can't, it opens on **Connect**: see [Use Onyx Studio on another computer](#use-onyx-studio-on-another-computer).
+2. **Step 1: Where should Onyx keep things?** Models are big, so Onyx suggests the drive with the most free space. If it finds a Basalt you set up yourself, or model files already on your disk, it offers **Use them** so you don't download them again. They stay where they are, and Onyx Studio never moves, copies or deletes them by itself. A tick box installs the Basalt engine (about 400 MB, checked against its official signature) in the folder you chose.
+3. **Step 2: Pick your first model.** Three good picks for this PC are shown, with the best one marked **Recommended**. Each shows its size and how well it fits: green fits on your graphics card, amber runs with help from RAM. Select **Download**, or **Skip for now** to choose later.
+4. **Step 3: Downloading. You can start using Onyx now.** Select **Open Onyx Studio**. The download keeps going in the background, even if you close the window, and resumes after a restart. Progress also shows at the bottom of the sidebar, and a message says when the model is ready, with **Start chat**.
+
+Every step has a skip button (**Skip setup**, then **Close setup** on the last step), and **Back** returns to the step before. Skipping or finishing is remembered, so setup never appears by itself again. If something goes wrong with the engine, the app says what happened and offers **Try again**.
+
+To go through it again, open **Settings › This computer** and choose **Run setup again**. Nothing you already have is changed.
 
 ## Day to day
 
 - **Projects** keep related chats together, with instructions every chat in the project starts with and files the AI can read.
-- The **model picker** at the top of a chat switches between models on this PC and cloud models (ChatGPT, Claude and others) if you add a key. Switching keeps the whole conversation.
+- The **model pill** in the chat box switches between models on this PC and cloud models (ChatGPT, Claude and others) if you add a key. Switching keeps the whole conversation. See [Chats](../guides/chats.md#choose-the-model-in-the-chat-box).
 - **Settings › This computer** shows where everything is kept, lets you change the engine or models folder, and shows the Basalt engine version.
 - **Settings › When it runs** chooses whether Onyx Studio starts with your computer and how soon it frees your graphics card when nobody is using it.
 - **Settings › General** has a **Simple** and an **Advanced** view, your own saved presets, and a check that a change will fit your PC before it's saved.

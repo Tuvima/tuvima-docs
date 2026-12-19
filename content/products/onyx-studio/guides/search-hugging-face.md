@@ -27,7 +27,7 @@ A result that isn't in Onyx Studio's own list is marked **Community** and carrie
 - Downloads are still checked: Onyx Studio verifies each file's size and the SHA-256 checksum (a fingerprint of the file) that Hugging Face lists for it.
 - If Hugging Face publishes no fingerprint for a file, Onyx Studio can't check it and **won't download it**.
 
-Only download models from people you trust.
+Only download models from people you trust. When several people have uploaded the same files, the list groups them; see [community copies](choose-a-model.md#community-copies).
 
 ## Get new versions
 
