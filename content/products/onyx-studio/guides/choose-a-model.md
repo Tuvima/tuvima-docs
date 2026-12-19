@@ -17,6 +17,8 @@ Select a model on the **Models** screen to open its page. Everything you need to
 
 The list shows one model per row, with **Name**, **Size**, **Fits**, **Tags**, **Downloads** and **Updated**. A row reads **Full speed**, **RAM help** or **Won't run** for this PC, with a coloured dot, and may add **Best fit**, **Update** or **Community**.
 
+**RAM help** works only for some models. Models like Qwen4 are split into many small specialist parts and use only a few of them for each word, so the engine can keep the busiest parts on your graphics card and the rest in your computer's RAM. Others, such as Gemma 4 12B, use all of themselves for every word, so they have to fit on the graphics card. Their page says so. Other programs also hold some of the card's memory (the desktop, browsers, Discord and screen overlays can together hold 3 GB or more), and when a model doesn't fit, Onyx Studio says how much they're holding.
+
 - **Sort.** Select a column heading to sort by it; select it again to reverse the order.
 - **Search.** Type in **Search name or maker**.
 - **Filter.** Narrow the list by **Size** (**Fits this PC**, **≤ 8 GB**, **≤ 16 GB**, **≤ 32 GB**), **Fit** (**Full speed only** or **Runs on this PC**), **Maker**, **Source** (**Onyx picks**, **Community** or **On this PC**) and what a model can do (**Vision**, **Video**, **Reasoning**, **Tools**, **Long context**).
