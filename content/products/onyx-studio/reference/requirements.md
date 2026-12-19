@@ -16,7 +16,7 @@ Onyx Studio checks your computer the first time it opens and sets it up in one o
 - **Host:** runs the AI models itself. Needs the hardware below.
 - **Client:** any other Windows, Mac or Linux computer. It uses a host PC on your home network, after you pair it with a 6-digit code shown on the host, or cloud AI with your own key.
 
-You can re-run the check after upgrading your hardware, or switch roles, in **Settings > This computer**.
+You can re-run the check after upgrading your hardware, or switch roles, in **Settings › Engine and folders**.
 
 ## What a host needs
 

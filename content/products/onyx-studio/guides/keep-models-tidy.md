@@ -13,7 +13,7 @@ This page describes Onyx Studio 0.5. Onyx Studio is new, so some details may cha
 
 ## Free up space
 
-Open **Settings › This computer** on the PC that runs your models and find **Free up space**. It lists things Onyx Studio downloaded that you aren't using:
+Open **Settings › Engine and folders** on the PC that runs your models and find **Free up space**. It lists things Onyx Studio downloaded that you aren't using:
 
 - Models you haven't used for 30 days
 - Old Basalt versions, beyond the one kept for **Go back**

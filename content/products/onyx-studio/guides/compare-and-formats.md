@@ -25,11 +25,11 @@ Choose **Save answer format**. It applies to every chat on the PC that runs the 
 - It is off on any turn where the AI is allowed to use [tools](tools.md), and the chat says so in its reply.
 - A device that uses another PC can't change it; set it on the PC that runs the AI.
 
-## Compare with…
+## Compare with another model
 
 Want to see how two models answer the same question?
 
-1. In a chat, choose **Compare with…** and pick the second model.
+1. In a chat, open **⋯** at the top right, choose **Compare with another model…** and pick the second model.
 2. A bar reminds you that your next message goes to both. Choose to cancel it if you change your mind.
 3. Send your message. Both answers appear side by side, stacked on narrow screens.
 

@@ -33,15 +33,15 @@ The first time you open Onyx Studio on a PC that can run models, a short three-s
 
 Every step has a skip button (**Skip setup**, then **Close setup** on the last step), and **Back** returns to the step before. Skipping or finishing is remembered, so setup never appears by itself again. If something goes wrong with the engine, the app says what happened and offers **Try again**.
 
-To go through it again, open **Settings › This computer** and choose **Run setup again**. Nothing you already have is changed.
+To go through it again, open **Settings › Engine and folders** and choose **Run setup again**. Nothing you already have is changed.
 
 ## Day to day
 
 - **Projects** keep related chats together, with instructions every chat in the project starts with and files the AI can read.
 - The **model pill** in the chat box switches between models on this PC and cloud models (ChatGPT, Claude and others) if you add a key. Switching keeps the whole conversation. See [Chats](../guides/chats.md#choose-the-model-in-the-chat-box).
-- **Settings › This computer** shows where everything is kept, lets you change the engine or models folder, and shows the Basalt engine version.
+- **Settings › Engine and folders** shows where everything is kept, lets you change the engine or models folder, and shows the Basalt engine version.
 - **Settings › When it runs** chooses whether Onyx Studio starts with your computer and how soon it frees your graphics card when nobody is using it.
-- **Settings › General** has a **Simple** and an **Advanced** view, your own saved presets, and a check that a change will fit your PC before it's saved.
+- Settings lists its sections down the left, in three groups: **This app**, **Models** and **This computer**. **Settings › General** has a **Simple** and an **Advanced** view, your own saved presets, and a check that a change will fit your PC before it's saved.
 - **Dashboard** shows live speed and memory, and **Test my speed** measures this PC. You can also [share your speed](../guides/share-your-speed.md) with the Basalt community.
 - Each model's page shows [what it can do and which version fits](../guides/choose-a-model.md). In a chat you can [edit messages, search and export](../guides/chats.md), and pick [saved instructions](../guides/saved-instructions.md).
 - Let the AI [use tools](../guides/tools.md) and [connections](../guides/connections.md), [connect a coding app](../guides/connect-a-coding-app.md), and [compare models or ask for exact answer formats](../guides/compare-and-formats.md).
@@ -53,7 +53,7 @@ To go through it again, open **Settings › This computer** and choose **Run set
 ## Updates
 
 - **Onyx Studio** checks for updates each day. When one is ready, the sidebar says **Restart to update**; it never restarts while a reply or a download is running.
-- **Basalt** updates appear in Settings › This computer. The new version installs beside the old one, is tested, and the old one comes back on its own if the test fails. **Go back** is always there.
+- **Basalt** updates appear in Settings › Engine and folders. The new version installs beside the old one, is tested, and the old one comes back on its own if the test fails. **Go back** is always there.
 
 ## Uninstall
 
