@@ -19,7 +19,7 @@ The model is chosen where you type. In the chat box, the **model pill** shows th
 - **Pick from the list.** **On this PC** lists your downloaded models; type in **Search your models** to narrow it. A **Cloud** section lists models from providers you've connected and is labelled **Paid · leaves this PC**, because your messages go to that provider and cost money.
 - **Change how it loads.** Choose **Load settings…** to set **Conversation length** and **Thinking** for the model you're about to load.
 - **Need another model?** Choose **Get more models…** to open [Models](choose-a-model.md).
-- **Watch it load.** A model that isn't loaded yet starts loading when you pick it. The pill shows the loading progress as a percentage.
+- **Watch it load.** A model that isn't loaded yet starts loading when you pick it. The pill shows the loading progress as a percentage. Press **Cancel** on the loading bar to stop it and go back to the model you had before.
 - **Each chat remembers its model.** Reopen a chat and it's still using the model you chose. Switching models keeps the whole conversation.
 
 ## Edit a message or ask again
