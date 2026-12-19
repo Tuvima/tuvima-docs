@@ -8,19 +8,24 @@ status: early-access
 ---
 
 :::note[Early access]
-This page describes Onyx Studio 0.8. Onyx Studio is new, so some details may change.
+This page describes Onyx Studio 0.9. Onyx Studio is new, so some details may change.
 :::
 
 ## Choose the model in the chat box
 
-The model is chosen where you type. In the chat box, the **model pill** shows the current model and a status dot: orange when it's ready, a lighter orange while it loads, grey when the engine is stopped or asleep. Select it to open **Choose a model**.
+The model is chosen where you type. In the chat box, the **model button** (with a chip icon) shows the model's name. Select it to open **Choose a model**. Next to it are **+** (attach files, and turn **Tools** on or off for this chat), the **Thinking** button, the microphone and **Send**.
 
-- **Start a new chat.** The box sits in the middle of the screen with the picker beside it, so you choose the model before your first message.
+- **Start a new chat.** The box sits in the middle of the screen, so you choose the model before your first message.
 - **Pick from the list.** **On this PC** lists your downloaded models; type in **Search your models** to narrow it. A **Cloud** section lists models from providers you've connected and is labelled **Paid · leaves this PC**, because your messages go to that provider and cost money.
 - **Change how it loads.** Choose **Load settings…** to set **Conversation length** and **Thinking** for the model you're about to load.
-- **Need another model?** Choose **Get more models…** to open [Models](choose-a-model.md).
-- **Watch it load.** A model that isn't loaded yet starts loading when you pick it. The pill shows the loading progress as a percentage. Press **Cancel** on the loading bar to stop it and go back to the model you had before.
+- **Need another model?** Choose **Get more models** to open [Models](choose-a-model.md), or **Connect a cloud model** to add one.
+- **Watch it load.** A model that isn't loaded yet starts loading when you pick it, or when you send your first message. A bar in the box shows the progress. Press **Cancel** to stop it and go back to the model you had before.
 - **Each chat remembers its model.** Reopen a chat and it's still using the model you chose. Switching models keeps the whole conversation.
+
+## Rename, move or delete a chat
+
+- **In the sidebar,** point at a chat (on a touch screen it's always shown) and select **⋯**: **Rename**, **Move to project…** or **Delete**. Deleting asks first.
+- **In an open chat,** select the pencil next to its title to rename it (**Enter** saves, **Esc** cancels), or open **⋯** at the top right. That menu also has **Instructions** (standing directions for this chat), **Compare with another model…**, **Find in chat**, **Export…** and **Delete chat**.
 
 ## Edit a message or ask again
 
@@ -37,7 +42,7 @@ When little memory is free at start, the recommended settings already begin with
 
 ## Find words in one chat
 
-Press **Ctrl+F** (**Cmd+F** on a Mac), or choose **Chat options › Find in chat**. Type to mark every match. Press **Enter** or the arrow buttons for the next or **Previous match**, and **Esc** to close. It shows how many matches there are, for example "2 of 5", or **No matches**.
+Press **Ctrl+F** (**Cmd+F** on a Mac), or choose **⋯ › Find in chat**. Type to mark every match. Press **Enter** or the arrow buttons for the next or **Previous match**, and **Esc** to close. It shows how many matches there are, for example "2 of 5", or **No matches**.
 
 ## Search all chats
 
@@ -45,12 +50,12 @@ Type in **Search all chats** at the top of the chat list. Results show each chat
 
 ## Export a chat
 
-In a chat, choose **Chat options** and then:
+In a chat, open **⋯** at the top right, choose **Export…**, and then:
 
-- **Export as Markdown** saves the chat as a text file.
-- **Export as PDF** opens your system's print window. Choose **Save as PDF**.
+- **Markdown** saves the chat as a text file.
+- **PDF** opens your system's print window. Choose **Save as PDF**.
 
-On a phone, the Markdown file goes to the share sheet. A phone can't make a PDF itself, so **Export as PDF** saves or shares the chat as a web page (.html) that you can open and print to PDF.
+On a phone, the Markdown file goes to the share sheet. A phone can't make a PDF itself, so **PDF** saves or shares the chat as a web page (.html) that you can open and print to PDF.
 
 ## Next steps
 

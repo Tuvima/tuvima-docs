@@ -13,7 +13,7 @@ This page describes Onyx Studio 0.5. Onyx Studio is new, so some details may cha
 
 ## Free up space
 
-Open **Settings › This computer** on the PC that runs your models and find **Free up space**. It lists things Onyx Studio downloaded that you aren't using:
+Open **Settings › Engine and folders** on the PC that runs your models and find **Free up space**. It lists things Onyx Studio downloaded that you aren't using:
 
 - Models you haven't used for 30 days
 - Old Basalt versions, beyond the one kept for **Go back**
@@ -35,7 +35,7 @@ Normally the AI holds one model in memory. If you switch, the new one has to loa
 
 Onyx Studio checks your memory and says either **They fit together** or **They don't all fit together**. Models that fit stay loaded, each on its own graphics card. A model that doesn't fit **sleeps** on the drive: it loads when you pick it, which takes a little longer, and another model then goes to sleep. Switching between loaded models in the model picker is instant.
 
-Keeping models ready is off by default. You can also [compare two models on this PC](compare-and-formats.md#compare-with) when both are loaded on separate cards.
+Keeping models ready is off by default. You can also [compare two models on this PC](compare-and-formats.md#compare-with-another-model) when both are loaded on separate cards.
 
 ## Next steps
 

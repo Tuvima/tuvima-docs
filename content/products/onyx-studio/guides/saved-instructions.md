@@ -15,7 +15,7 @@ An instruction tells the AI how to behave, for example "Explain things simply" o
 
 ## Use an instruction in a chat
 
-At the top of a chat, open **Instructions** (it reads "Instructions: None" until you pick one) and choose an instruction, or **None**. It applies to the next messages in that chat, and the chat remembers its choice. A project's own instructions still come first. **Manage instructions…** opens the settings page.
+In a chat, open **⋯** at the top right and choose **Instructions** (it reads "Instructions: None" until you pick one), then choose an instruction, or **None**. It applies to the next messages in that chat, and the chat remembers its choice. A project's own instructions still come first. **Manage instructions…** opens the settings page.
 
 ## Make and change instructions
 
