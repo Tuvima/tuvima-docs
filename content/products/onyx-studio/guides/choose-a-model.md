@@ -27,6 +27,10 @@ The list shows one model per row, with **Name**, **Size**, **Fits**, **Tags**, *
 
 Several people sometimes upload the same files. The list shows one row for them, marked **N uploads**. Select it to see who uploaded each copy; the first is the one shown, and the others say **Same files**. If you'd rather not see them, tick **Hide community copies**. The tick box appears only when there are copies to hide. Copies you've already downloaded stay visible.
 
+## Community versions
+
+People also change models and share the result: a version with its refusals removed, say, or one packed smaller. Those are different files, so they aren't copies, but they're still the same model underneath. The list shows each model once and folds its versions under it, marked **N community versions**. Select that to see them in the list, or open the model to find them under **Community versions** on its page. Each version opens its own page, with its own fit for this PC. Onyx Studio works out which model a version comes from using what its uploader told Hugging Face, or the model's name when they didn't say. Versions you've downloaded stay rows of their own.
+
 ## On a phone
 
 On a phone the list is a single column of cards. Select **Filters** to open a sheet with **Size**, **Source**, what a model can do, **Maker** and **Sort by** (**Best for this PC**, **Most downloaded**, **Recently updated**, **Size** or **Name**). The button shows how many filters are on. Choose **Show N models** or **Done** to close it, or **Reset** to clear everything.
