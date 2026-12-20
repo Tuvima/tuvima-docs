@@ -19,7 +19,7 @@ The list on the left shows one model per row: a coloured tile, its name, what it
 
 - **Search.** Type in **Search models and Hugging Face**.
 - **Tabs.** **Recommended** shows the models Onyx Studio picks for its users. **Downloaded** shows the ones on this PC. **Made by others** shows [copies other people uploaded](#made-by-others).
-- **Only models this PC can run.** On by default. It hides every model that's too big for your graphics card and RAM. Your PC's graphics card and RAM are shown beside it.
+- **Only models this PC can run.** On by default. It hides every model that's too big for your graphics card and RAM, except ones you've already downloaded, so you can still start or delete them. Your PC's graphics card and RAM are shown beside it.
 - **Filter.** Select **Filters** to narrow the list by size, **Maker** and what a model can do. The button shows how many filters are on, and each one also appears as a tag you can remove with its **×**.
 - **Sort.** Select the sort button for **Best for this PC**, **Most downloaded**, **Recently updated**, **Size** or **Name**.
 
