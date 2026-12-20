@@ -8,7 +8,7 @@ status: early-access
 ---
 
 :::note[Early access]
-This page describes Onyx Studio 0.9. Onyx Studio is new, so some details may change.
+This page describes Onyx Studio 0.9.1. Onyx Studio is new, so some details may change.
 :::
 
 ## Choose the model in the chat box
@@ -21,6 +21,16 @@ The model is chosen where you type. In the chat box, the **model button** (with 
 - **Need another model?** Choose **Get more models** to open [Models](choose-a-model.md), or **Connect a cloud model** to add one.
 - **Watch it load.** A model that isn't loaded yet starts loading when you pick it, or when you send your first message. A bar in the box shows the progress. Press **Cancel** to stop it and go back to the model you had before.
 - **Each chat remembers its model.** Reopen a chat and it's still using the model you chose. Switching models keeps the whole conversation.
+
+## Attach pictures and files
+
+Select **+**, or drag pictures and files onto the chat: while you drag, the chat box turns orange and says **Drop pictures or files to attach them**. Attached pictures show a small preview in the chat box, with **×** to remove one before you send.
+
+Pictures you've sent show as previews in the chat. Select one to see it full size.
+
+### Hide pictures
+
+**Pictures shown** at the top of a chat switches to **Pictures hidden**, which blurs every picture in every chat until you choose to see one. Select **Show** on a blurred picture to see just that one. Onyx Studio remembers your choice on this device, and the same switch is **Show picture previews** in **Settings › General**. Pictures a cloud model made for you are hidden too.
 
 ## Rename, move or delete a chat
 
@@ -36,7 +46,16 @@ Nothing is lost. The message then shows **‹ 2 of 3 ›**: use **Previous versi
 
 ## If an answer doesn't arrive
 
-When the AI can't answer, the chat says why in plain words, under your message, and keeps saying so after you reopen the chat. If your PC is almost out of free memory, you see how much is free and two buttons: **Use less memory** (turns on **Save memory**, chooses the **Standard** conversation length and restarts the AI) and **Retry**. Closing other programs also helps. Other problems show one **Try again** button.
+When the AI can't answer, the chat says why in plain words, under your message, and keeps saying so after you reopen the chat. Each message has **Try again**, **Show details** for the engine's own words, and an error code you can quote if you ask for help.
+
+| Message | What to do |
+| --- | --- |
+| **Your PC is low on memory** | Close a program you aren't using, then **Try again**. The message lists the three programs using the most memory right now. **Use less memory** turns on **Save memory**, chooses the **Standard** conversation length and restarts the AI. |
+| **Your graphics card ran out of memory** | Close games or other programs that use the graphics card, or start a smaller model. |
+| **This chat is longer than the model can read at once** | Start a new chat, or pick a model that reads longer chats. |
+| **Your AI couldn't answer** | **Try again**. If it keeps happening, start a new chat. |
+
+On PCs with 24 GB of memory or more, the AI keeps 1 GB of memory free for Windows and your programs; on smaller PCs it keeps 2 GB. Pictures and long messages need extra room while the AI reads them.
 
 When little memory is free at start, the recommended settings already begin with **Standard** length and **Save memory**, and the settings card says so. A choice you make yourself is never changed.
 
