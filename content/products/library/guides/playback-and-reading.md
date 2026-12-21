@@ -24,6 +24,17 @@ The EPUB reader opens supported ebooks in the browser. Books, PDFs and comics sh
 
 Comics (CBZ, CBR, CB7) and PDFs open in the page reader. It keeps your place, shows the title under Continue, and offers the same Bookmarks as books. Turn pages with the arrow keys, Page Up and Down, the space bar, a click or tap on the left or right third of the page, or a swipe; Ctrl and the wheel, a pinch or a double tap zoom. The top line (title, Search and Contents for a PDF, Pages, Bookmark this page, Bookmarks, Reading settings, then Close) and the page slider fade after three seconds and return on a middle tap or any key that does not turn a page. Layout (Auto, One page, Two pages, Scrolling), Fit, Direction (comics) and Background are remembered on your profile, so they follow you to another device. On a TV remote, left and right turn pages, OK shows the top line, and Back closes a panel and then the reader.
 
+## Switch between an EPUB and an audiobook
+
+Reading & Listening Sync uses short passages that Library has matched in both copies. Your profile needs access to both. You can use saved matches with AI off, without an account with Tuvima or a subscription.
+
+- **From the book**, open **Contents**. If a matched passage starts on this page, **Continue listening** shows the time within the audio file and the track name. Select it to start there. You might hear part of the page again.
+- **From the audiobook**, open **Chapters**. When Library has a match starting within the last minute, choose **Continue reading** to pause the recording and open the book. In **Contents**, choose **Open passage** to move to that spot. Close the panel to keep your reading position instead. To undo the jump during this reading session, open **Contents** again and choose **Return to previous reading position**.
+
+Matches cover parts of a book. If you don't see a switch, you can still use the usual chapter list and bookmarks. Each format keeps its own progress.
+
+The server owner can enable new matches with both `audio_pack_enabled` and `reading_sync_speech_enabled` in `config/ai.json`. These settings start off. The server needs FFmpeg and a ready local speech model. Library checks short samples in the background and can pause checks while converting video. It saves locations and a check of the matched words locally, without saving a transcript. Replacing either copy requires new checks.
+
 ## How the player works
 
 ### The bar
