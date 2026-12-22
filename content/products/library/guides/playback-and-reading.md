@@ -33,7 +33,17 @@ Reading & Listening Sync uses short passages that Library has matched in both co
 
 Matches cover parts of a book. If you don't see a switch, you can still use the usual chapter list and bookmarks. Each format keeps its own progress.
 
-The server owner can enable new matches with both `audio_pack_enabled` and `reading_sync_speech_enabled` in `config/ai.json`. These settings start off. The server needs FFmpeg and a ready local speech model. Library checks short samples in the background and can pause checks while converting video. It saves locations and a check of the matched words locally, without saving a transcript. Replacing either copy requires new checks.
+### Set up new matches as an administrator
+
+1. Open **Settings → Server → AI → Models and hardware**. Enable the **Optional Whisper feature pack** and allow the local model to download. Library also needs FFmpeg.
+2. In **Reading & Listening Sync**, turn on **Match passages with local Whisper**. Both switches start off. Library compares short samples locally and saves locations and a check of the matched words. It keeps no transcript.
+3. For a busy or lower-powered server, turn on **Only check speech during maintenance**. Set the shared hours in **Settings → Library → Playback → Advanced** under Scheduling. The time shown is the server’s local time. Otherwise regular checks can run outside those hours when resources allow. Deeper searches still wait for maintenance.
+
+Video conversion has priority. Library can check passages alongside a single hardware conversion once playback is stable and there is spare capacity. It waits during software conversion, multiple conversions or resource pressure.
+
+Open **[Library jobs](library-activity.md)** with all libraries selected to see progress and pause or resume work. The count measures short samples checked. It cannot tell you how much of the book will sync. A checked sample may contain credits or music and produce no match.
+
+Pausing keeps existing matches. To start over for **everyone on this server**, pause sync under **Models and hardware**, wait for the worker to stop, then choose **Clear sync cache** and confirm. This removes all matches and pending samples. Your media, bookmarks and reading and listening positions stay intact. Choose **Resume sync** to prepare samples again. New matches still require local speech permission. Replacing either copy automatically invalidates its matches.
 
 ## How the player works
 

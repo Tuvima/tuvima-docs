@@ -13,6 +13,8 @@ Open **Settings > Server > Activity** as a server administrator. Use **Now** for
 
 Choose **Library jobs** or use the top-bar activity indicator during an import. The Activity tab inside a single library shows just its own jobs.
 
+With all libraries selected, **Reading & Listening Sync** appears when the server has paired EPUBs and audiobook files. Check how many samples matched, see why work is waiting, or pause and resume checks for everyone. **Manage sync** opens the [speech, scheduling and cache controls](playback-and-reading.md#set-up-new-matches-as-an-administrator).
+
 ## Working now
 
 While work is running, the top of the page shows one slim progress card for the whole Library, not one bar per library. It has the same animated sync icon as the top bar, the title "Updating your library", an "In progress" label, one line such as "427 of 538 files processed · 16 min elapsed", and a thin bar with the percent at its right end. When the total is not known yet, the card says how many files it has found and the bar moves without a percent. The percent is the same number as the top bar's, never shows 100 while work continues, and counts files only.
