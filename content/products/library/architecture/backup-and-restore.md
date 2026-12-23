@@ -249,6 +249,7 @@ After a scan, the Library looks for that fingerprint and a digest of the documen
 | `profile_saved_items` | Items a person saved (favourites and watch later). | `profile_id` | `entity_id` (other) | none |
 | `profile_document_tags` | Private tags a person added to supporting documents. | `profile_id` | `extra_id` (document extra) | Tags without a usable media fingerprint and tags on Vault documents |
 | `profile_taste_overrides` | Genres and tastes a person switched on or off. | `profile_id` | none | none |
+| `private_world_changes` | Private title guides, manual evidence and undo receipts. | `profile_id` | `work_id` (work), `asset_id` (asset) | none |
 | `profile_work_preferences` | A person's own tags and preferences for a title. | `profile_id` | `work_id` (work) | none |
 | `profile_person_preferences` | A person's own tags and preferences for a creator or performer. | `profile_id` | `person_id` (person) | none |
 | `profile_pinned_playlists` | The playlists a person pinned to the top of their own list. | `profile_id` | `collection_id` (collection) | none |
