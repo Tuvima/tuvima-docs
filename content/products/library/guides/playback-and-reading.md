@@ -28,15 +28,15 @@ Comics (CBZ, CBR, CB7) and PDFs open in the page reader. It keeps your place, sh
 
 Reading & Listening Sync uses short passages that Library has matched in both copies. Your profile needs access to both. You can use saved matches with AI off, without an account with Tuvima or a subscription.
 
-- **From the book**, open **Contents**. If a matched passage starts on this page, **Continue listening** shows the time within the audio file and the track name. Select it to start there. You might hear part of the page again.
-- **From the audiobook**, open **Chapters**. When Library has a match starting within the last minute, choose **Continue reading** to pause the recording and open the book. In **Contents**, choose **Open passage** to move to that spot. Close the panel to keep your reading position instead. To undo the jump during this reading session, open **Contents** again and choose **Return to previous reading position**.
+- **From the book**, open **Contents**. If a matched passage starts on this page, **Continue listening** shows the time within the audio file and the track name. Select it to start there. You might hear part of the page again. To choose a specific sentence, select a few words inside it. When Library has verified its timing, use the headphones button **Listen from this sentence**.
+- **From the audiobook**, open **Chapters**. When Library has a match starting within the last minute, choose **Continue reading** to pause the recording and open the book. In **Contents**, choose **Open passage** to move to that spot. A verified sentence lights up briefly in supported browsers. To resume from the paused audio position, use **Continue listening** on that same page within one minute. Turning the page or choosing a sentence lets you start at a new match. Close the panel to keep your reading position instead. To undo the jump during this reading session, open **Contents** again and choose **Return to previous reading position**.
 
 Matches cover parts of a book. If you don't see a switch, you can still use the usual chapter list and bookmarks. Each format keeps its own progress.
 
 ### Set up new matches as an administrator
 
 1. Open **Settings → Server → AI → Models and hardware**. Enable the **Optional Whisper feature pack** and allow the local model to download. Library also needs FFmpeg.
-2. In **Reading & Listening Sync**, turn on **Match passages with local Whisper**. Both switches start off. Library compares short samples locally and saves locations and a check of the matched words. It keeps no transcript.
+2. In **Reading & Listening Sync**, turn on **Match passages with local Whisper**. Both switches start off. Library compares short samples locally and saves locations and a check of the matched words. It keeps no transcript. New checks include word timings. When a complete sentence has at least six matching words and consistent timing, Library saves its start and end. Existing passage matches still work. They gain sentence timings when checked again.
 3. For a busy or lower-powered server, turn on **Only check speech during maintenance**. Set the shared hours in **Settings → Library → Playback → Advanced** under Scheduling. The time shown is the server’s local time. Otherwise regular checks can run outside those hours when resources allow. Deeper searches still wait for maintenance.
 
 Video conversion has priority. Library can check passages alongside a single hardware conversion once playback is stable and there is spare capacity. It waits during software conversion, multiple conversions or resource pressure.
