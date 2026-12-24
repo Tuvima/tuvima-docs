@@ -1775,6 +1775,10 @@ Display-only audiobook track title overrides. These come only from manual entry,
 | `title_source` | TEXT | Always `Override` |
 | `updated_at` | TEXT | Timestamp |
 
+### music_copy_reviews
+
+Each profile can review two copies of the same recording. The primary key combines `profile_id`, `first_asset_id` and `second_asset_id`. The assets must differ. The Engine stores the shared `recording_key` and the decision (`keep`, `alternate` or `ignore`). Deleting the profile or either Media Asset removes the decision. A decision leaves both files and their Edition links intact.
+
 ### music_play_active_segments
 
 One in-flight music listening segment per profile. This transient row accumulates genuine forward playback time while excluding seeks and is replaced when the active track or queue item changes.

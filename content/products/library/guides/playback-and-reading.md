@@ -218,6 +218,14 @@ An audiobook without chapters has no Chapters tool; nothing takes its place. Eve
 
 Video on a phone keeps its picture with the same playback buttons and its own row of tools: Audio & subtitles, Episodes (or Lessons), Bookmarks and Fullscreen. Panels are bottom sheets.
 
+## Music on your phone
+
+In builds with the audio preview, choose a download quality before downloading an album. **Balanced** is the default. It uses about 43 MB per hour. **Small** uses about 29 MB per hour. Both use AAC. **Lossless FLAC** preserves decoded audio at a variable size. Converting a lossy source to FLAC cannot recover missing detail.
+
+**Original** copies compatible files without re-encoding them. The Engine checks the file type and detected audio before copying. Start with mono or stereo MP3, FLAC, AAC, AAC in M4A or 16-bit PCM in WAV. If the Engine cannot confirm compatibility, choose Balanced or FLAC. Check that the entire album has finished before losing your connection. A file’s format tells you what was downloaded. Your phone, adapter or Bluetooth device can still change the output.
+
+Use **Resume music** in Listen to return to the queue saved on this phone. To move a queue to another phone, save it to Library, then open **From Library** with the same profile on the other phone. Saving replaces the shared queue. If another player has changed it, check the current queue before trying again. Local music progress stays separate from audiobook progress.
+
 ## Play on another device
 
 You can send what is playing to a TV or speaker that your browser can see. The row is **Play on another device…**:
