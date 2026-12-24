@@ -113,6 +113,14 @@ The "..." menu beside the song has **Add to playlist…**, **Mark as listened** 
 
 Music has no sleep timer yet.
 
+### Check a recording match
+
+In Media Editor, open **Review album tags**, choose **Review recording matches** and compare the fingerprint report with the track's credits and duration. A studio recording and a live performance can share a title. Check the album edition separately before copying a recording ID. Pasting a report leaves your tags unchanged.
+
+The identification tool labels a result **strong candidate** when its similarity score reaches 0.98 and leads the next distinct recording by at least 0.10. With just one candidate, only the score applies. These scores measure similarity. A score of 0.98 does not mean a 98% chance of a correct match. A genuine recording can still need review after conversion to another format.
+
+If you run the tool from the Library source directory, `python3 tools/audio_identity.py FILE` keeps the fingerprint local. Only use `--send-fingerprint-to-acoustid` if you agree to send the fingerprint, duration and your authorized application key to AcoustID. Set the key in `ACOUSTID_CLIENT_KEY`. Keep the key and the local fingerprint private. Paste only the returned candidate report into Media Editor.
+
 ## Listen to an audiobook
 
 1. Open a book in **Listen > Audiobooks**.
