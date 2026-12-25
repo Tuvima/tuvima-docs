@@ -31,15 +31,24 @@ Reading & Listening Sync uses short passages that Library has matched in both co
 - **From the book**, open **Contents**. If a matched passage starts on this page, **Continue listening** shows the time within the audio file and the track name. Select it to start there. You might hear part of the page again. To choose a specific sentence, select a few words inside it. When Library has verified its timing, use the headphones button **Listen from this sentence**.
 - **From the audiobook**, open **Chapters**. When Library has a match starting within the last minute, choose **Continue reading** to pause the recording and open the book. In **Contents**, choose **Open passage** to move to that spot. A verified sentence lights up briefly in supported browsers. To resume from the paused audio position, use **Continue listening** on that same page within one minute. Turning the page or choosing a sentence lets you start at a new match. Close the panel to keep your reading position instead. To undo the jump during this reading session, open **Contents** again and choose **Return to previous reading position**.
 
-Matches cover parts of a book. If you don't see a switch, you can still use the usual chapter list and bookmarks. Each format keeps its own progress.
+### Find a closer match
+
+If **Earlier passage** appears, the match ends before your pause. Check the preview time to see how far back you’ll go. To look for a closer starting point, pause the audiobook, open **Chapters** and choose **Find a closer match**. If there’s no preview yet, look for **Find this passage in the ebook**.
+
+In the EPUB, open **Contents** and choose **Find this page in the audiobook**, or select a few words and use the headphones button **Find this sentence in the audiobook**. Library offers these searches when it has enough matches on either side to narrow the search to one recording.
+
+Searching leaves your place unchanged. Review the result before you switch. If a line is ambiguous or the recording includes material missing from the book, such as a publisher’s preview, you may only see an earlier passage or no match at all. You can still use chapters and bookmarks. Each format keeps its own progress.
 
 ### Set up new matches as an administrator
 
-1. Open **Settings → Server → AI → Models and hardware**. Enable the **Optional Whisper feature pack** and allow the local model to download. Library also needs FFmpeg.
-2. In **Reading & Listening Sync**, turn on **Match passages with local Whisper**. Both switches start off. Library compares short samples locally and saves locations and a check of the matched words. It keeps no transcript. New checks include word timings. When a complete sentence has at least six matching words and consistent timing, Library saves its start and end. Existing passage matches still work. They gain sentence timings when checked again.
-3. For a busy or lower-powered server, turn on **Only check speech during maintenance**. Set the shared hours in **Settings → Library → Playback → Advanced** under Scheduling. The time shown is the server’s local time. Otherwise regular checks can run outside those hours when resources allow. Deeper searches still wait for maintenance.
+1. Open **Settings → Server → AI → Models and hardware**. Enable the **Optional Whisper feature pack** and let the models download. Library also needs FFmpeg.
+2. In **Reading & listening sync**, turn on **Match passages with local Whisper**. Both the pack and speech matching start off. Library checks short audio samples on your server. It saves matched locations and a check of the printed words without keeping a transcript.
+3. Leave **Prepare matches as you read or listen** on if you want Library to check nearby passages before you switch. It adjusts how far ahead it checks to suit your server. During maintenance, it can fill gaps near places you revisit. Turn this option off to keep manual searches and scheduled matching without those extra checks.
+4. To limit all new speech checks to quiet hours, turn on **Only check speech during maintenance**. Set the hours under **Settings → Library → Playback → Advanced → Scheduling**. Library uses the server’s local time. Saved matches remain available at any time.
 
-Video conversion has priority. Library can check passages alongside a single hardware conversion once playback is stable and there is spare capacity. It waits during software conversion, multiple conversions or resource pressure.
+Library prefers **Whisper Base English** for English audiobooks. It uses **Whisper Medium** for other or unknown languages, and when the English model isn’t ready. A short line can match when the surrounding words identify it. A misheard name inside a longer sentence can still leave enough evidence to locate its beginning and end.
+
+Video conversion has priority. Library can check passages alongside a single stable hardware conversion if there’s spare capacity. It waits during software conversion, multiple conversions or resource pressure. Advance checks as you read or listen wait until video conversion ends.
 
 Open **[Library jobs](library-activity.md)** with all libraries selected to see progress and pause or resume work. The count measures short samples checked. It cannot tell you how much of the book will sync. A checked sample may contain credits or music and produce no match.
 
