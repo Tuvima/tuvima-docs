@@ -259,7 +259,7 @@ After a scan, the Library looks for that fingerprint and a digest of the documen
 | `profile_track_names` | A person's own names for the audio and subtitle tracks of one file. | `profile_id` | `asset_id` (media asset) | none |
 | `internet_radio_favourites` | A person's favourite internet radio stations, kept as the directory described them. | `profile_id` | none | none |
 
-## Catalogue tables (77)
+## Catalogue tables (80)
 
 The rows a rescan rebuilds are not kept; the tables below say where a person's own choices or corrections on them are. The search indexes (`search_index`, `local_item_search`, `artwork_asset_search`) are listed; their hidden storage tables are not.
 
@@ -273,6 +273,7 @@ The rows a rescan rebuilds are not kept; the tables below say where a person's o
 | `media_artwork_writeback` | Artwork write-back state for files. |
 | `media_inspection_holds` | Inspection holds on files. |
 | `playback_inspection_cache` | Cached file inspection results. |
+| `adaptation_alignments` | Library rebuilds screen and book passage suggestions on request from the selected editions and tracks. |
 | `reading_sync_pairs` | Library rediscovers matching ebook and audiobook files after a scan. |
 | `reading_sync_windows` | Library rebuilds passage matches locally when speech checks are enabled. Backups omit these matches and pending checks. |
 | `playback_segments` | Intro, credits and recap segments found in files. |
@@ -345,7 +346,7 @@ The rows a rescan rebuilds are not kept; the tables below say where a person's o
 | `song_fingerprints` | Each song's small fingerprint (tags, and a sound vector when an analyser exists) used for similar songs and radio; rebuilt from the library in the background. |
 | `media_versions` | The smaller mobile and High copies made beside each film; found again by name after a rescan. |
 
-## Transient tables (81)
+## Transient tables (96)
 
 None of these are kept.
 
@@ -353,6 +354,7 @@ None of these are kept.
 |---|---|
 | `activity_runs` | The History of imports on the Activity page; rebuilt as new files arrive, so it is not kept in a backup. |
 | `activity_run_items` | The items inside each History entry on the Activity page. |
+| `adaptation_reviews` | Private review decisions refer to one cached list of suggestions. A restore omits that list and its decisions. Saved bookmarks keep their own backup rules. |
 | `recycle_bin_personal_state` | Progress kept for files waiting in the Recycle bin; the bin is not backed up, so these copies are not either. |
 | `activity_runs` | The History of imports on the Activity page; rebuilt as new files arrive, so it is not kept in a backup. |
 | `activity_run_items` | The items inside each History entry on the Activity page. |
