@@ -255,6 +255,7 @@ After a scan, the Library looks for that fingerprint and a digest of the documen
 | `private_world_changes` | Private title guides, accepted evidence, attribution and undo receipts. | `profile_id` | `work_id` (work), `asset_id` (asset) | none |
 | `profile_work_preferences` | A person's own tags and preferences for a title. | `profile_id` | `work_id` (work) | none |
 | `profile_person_preferences` | A person's own tags and preferences for a creator or performer. | `profile_id` | `person_id` (person) | none |
+| `profile_collection_guides` | Personal recommendations between two titles in a collection, including hidden guides. | `profile_id` | `collection_id` (collection), `source_work_id` (work), `target_work_id` (work) | none |
 | `profile_pinned_playlists` | The playlists a person pinned to the top of their own list. | `profile_id` | `collection_id` (collection) | none |
 | `profile_show_playback_choices` | A person's own audio language, subtitle language and subtitle look for one show. | `profile_id` | `show_id` (work) | none |
 | `profile_subtitle_offsets` | A person's subtitle timing nudge for one file. | `profile_id` | `asset_id` (media asset) | none |

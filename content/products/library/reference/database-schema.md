@@ -190,6 +190,19 @@ Links works to collections (Series to Universe relationships).
 
 `collection_items` also has `added_by` (`TEXT NOT NULL DEFAULT 'hand'`, either `'hand'` or `'list'`): who put the title in a person-built collection. A list refresh only ever adds or removes `'list'` rows, so it never touches a title added by hand. Added by upgrade step `0075_collection_list_sources`.
 
+### profile_collection_guides
+
+A profile can recommend another title in the same collection and explain why. Turning the guide off keeps those notes for the editor. Lens checks both titles against current membership and the viewer's access before showing a recommendation. Added by upgrade step `0137_profile_collection_guides`.
+
+| Column | Type | Notes |
+|---|---|---|
+| `profile_id` | BLOB | Owner of the note |
+| `collection_id` | BLOB | Collection containing the two titles |
+| `source_work_id` | BLOB | Title being explored |
+| `target_work_id` | BLOB | Recommended title |
+| `note` | TEXT | Personal explanation, up to 500 characters |
+| `enabled` | INTEGER | 1 when the guide is on, 0 when hidden |
+
 ### profile_pinned_playlists
 
 Which playlists a person pinned to the top of their own playlist list (Listen). One row per profile and playlist; pinning is personal, so it follows the person across devices and is kept in a backup. Added by upgrade step `0092_profile_pinned_playlists`.
