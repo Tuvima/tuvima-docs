@@ -45,10 +45,18 @@ The top bar has a menu button, the logo, **Downloads**, **My List** and your pic
 - **Video player.** It follows the shared player: a title line, five transport buttons, and tools for **Audio & subtitles**, **Episodes** and **Bookmarks** in bottom sheets, plus **Playback settings** and **Picture in picture** in the "..." menu. Double-tap the left or right half to skip, slide on the right half for volume and on the left for brightness. After an episode, an **Up next** card offers the next one. **Find subtitles…** appears when your server can look them up. Video plays in landscape and everything else stays in portrait.
 - **Edit in browser.** A title's "..." menu has **Edit** (not for a Kids profile). It opens that title's own page in the Dashboard in your phone's browser, where you sign in as usual. It does not open the editor for you.
 
+## Read a download
+
+Open a book or comic in **Read**, choose **Download to read**, then open **Downloads** and choose **Read**. Use the same paired profile when you reconnect. The app sends private notes separately from progress. If two devices moved independently, open **Devices** in Library to choose where to continue.
+
+The reader supports PDF pages, numbered CBZ images and straightforward EPUB text. The offline view leaves out scripts and linked resources. Complex layouts and some editions may be unavailable. Offline Lens shows the title, creator and local notes through the current position. Reconnect for the complete Library view.
+
+Library checks the completed file against the original download information, including after a resumed transfer. If server storage is temporarily unavailable, your phone keeps pending edits for another attempt. Changes for an older edition stay separate from a replacement. Signing out removes local downloads, so reconnect and let pending edits sync first.
+
 ## What is missing
 
 - **Not tested on real devices yet.** The player, Playlists and Android Auto are built but have not been tried on a real phone and in a real car. Android Auto has not been checked on the Desktop Head Unit either.
-- **A reader.** Books and comics can be browsed but not read in the app.
+- **Full reader features.** The phone’s offline reader does not provide the full Dashboard layout or complete Notebook history.
 - **Editing inside the app.** Edit opens the Dashboard in the browser, by design for this version.
 - **Making playlists.** The app only reads and plays them. Playlists are made and changed on the Dashboard, and the app has no Add library, since setup stays on the Dashboard.
 - **Go to album and Go to artist** from a song in the queue are not there yet.

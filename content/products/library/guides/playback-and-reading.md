@@ -258,6 +258,50 @@ The row is dimmed where it cannot work, and says why: "Not available in this bro
 
 To start it, the Dashboard asks the Engine for a short-lived secret link for that one title, which the TV uses to fetch the stream without signing in. The link works for at most 6 hours, for a signed-in session, for video and for audio. It is not limited to your home network: it works wherever your server can be reached, so treat it like a password and do not share it. Signing out, removing the profile, or lowering a Kids limit so the title is no longer allowed stops it. See [Security](../architecture/security.md) for how it is checked.
 
+## Remember a moment with Lens
+
+Open **Lens** while reading or playing a title. Start with **Quick view** and choose **Explore this moment** for more context. When available, select a passage or use the current caption to look up a name.
+
+**Where have I seen this before?** shows the earliest and latest matches Lens can verify at your position. Browse earlier matches to see the source. A subtitle that mentions someone is different from a line that identifies the speaker or an event that places them in the scene. Select a position to return to it when the reader or player supports that jump.
+
+**Catch me up** builds a timeline from earlier events, accessible bookmarks and eligible saved passages. Music can include listening history. You can dismiss a suggestion when you come back after a break. Opening a recap leaves your place alone. No generated summary is required.
+
+Results depend on your profile, spoiler settings and the evidence for this file. Some titles will have few results. An edition change can make a previous position unsafe to use. A subject shared by several books does not establish that a character appeared.
+
+### Look up a different position
+
+Open **Choose a position for Lens**. Select **Use last confirmed device position** and check which device supplied it and how long ago. For a paper copy or an unsupported reader, enter a chapter, page or episode where available. You can also look up a title from Beacon. A lookup changes the context for your question. It leaves your saved progress alone.
+
+### Compare versions
+
+Where Library has verified a match, you can preview a passage beside narration, a reviewed scene or a corresponding point in another cut. A difference in start time can reflect a shifted scene. A missing match does not prove a scene was removed. Close the preview to keep both positions, or use the offered handoff to continue with a matched version.
+
+## Read aloud and look up words
+
+In an EPUB, open **Contents** to hear the visible page with an installed synthetic voice. Turn the page yourself to keep reading. If you have a matched audiobook, you can play the recording and highlight verified sentences instead. A gap in the match pauses highlighting. You can stop highlighting and keep listening.
+
+In Lens, open **Word tools** for selected text, a caption or a matched transcript. Choose the language and word. The built-in English glossary covers a small set of media terms. You can enter a meaning or look it up in your own text file up to 2 MB, with one word and meaning per line separated by a tab. Save the word, meaning and source in the private **Vocabulary** collection in Notebook. Pronunciation and translation depend on voices and language models already installed on your device.
+
+Expand **Estimated time remaining** when it appears. Reading estimates need a steady pace in this session. For audio and video, Library uses the known duration and playback speed. A chapter estimate also needs a known chapter boundary.
+
+## Track a paper copy or review your year
+
+In **My Activity**, open **Manual progress and year in review**. Choose a title, label your copy and record where you stopped or mark it finished. You can keep separate copies of the same title. These entries leave the player, ebook and temporary Lens position alone.
+
+Turn on **Show private statistics, calendar and goals** to see your year and set goals. The review uses existing history for titles you can access. Lifetime reading totals stay separate from annual totals. Turning it off hides the review and stops recording new manual activity days. Your copy positions and existing history remain.
+
+## Keep a private Notebook
+
+Open **Notebook** from **My List** for all your titles. Open it inside a reader, player or Library Lens to start with that title. Notebook belongs to the current Library profile. It works without a Tuvima ID or a subscription.
+
+Search for a phrase, a tag, a title or an identified person or topic. For example, tag a book passage and a scene in its movie adaptation with the same word. You can find both later without copying any media. Personal highlights and bookmarks appear alongside your other saves. Adding a private note, color or collection does not change who can see a bookmark.
+
+Choose the source title before importing a single book’s supported KOReader or Readest JSON export. Review the result. An unfamiliar page reference stays unplaced so you can still read the note and attach it yourself. Two identical quotations can occur at different places.
+
+If you change editions, keep the original reference. Library can check an equivalent passage in a supported EPUB when both files are available. If it cannot verify the match, add a correction yourself. A correction belongs to your profile.
+
+Select individual entries or export the search results as Markdown, CSV or JSON. Excerpts are optional and limited to eligible highlights from an accessible, unchanged original. Keep the exported file private.
+
 ## Bookmarks in books
 
 In a book, PDF or comic, press the bookmark button on the top line, or open **Bookmarks** and choose **Bookmark this page**. A bookmark marks the page you are on; the button is filled when this page is bookmarked, and pressing it again removes your bookmark. The Bookmarks panel switches between **Mine** and **Everyone**, and a book lists its highlights beneath your bookmarks. A small **Global** tag marks a bookmark shared with everyone who can see the book. Which bookmarks everyone sees is chosen by an administrator in the editor (see [Bookmarks for everyone](#bookmarks-for-everyone)). Bookmarks you made before this arrived are still yours.

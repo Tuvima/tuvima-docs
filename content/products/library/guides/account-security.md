@@ -72,6 +72,32 @@ If your reader supports OPDS catalogs with a username and password, you can try 
 
 Use a separate pairing for each reader. Sign it out in **Devices** if it goes missing. This stops new requests, but files already on the device can still be read. When a password expires, create a new pairing and update the reader.
 
+### Choose what appears on one reader
+
+In **Devices**, open **Manage reader shelf** for the pairing. Choose individual books or curated collections. If you turn on next volumes, Library looks for the next accessible numbered volume after a finished one. A title appears once even when it matches multiple selections.
+
+Add the shelf address as a separate OPDS catalog using that reader’s password. Refresh it on the reader to see the selection. Download the books you want. Removing a title from the shelf leaves existing downloads alone. The shelf helps organize books. It does not limit access to the full profile catalog.
+
+The last catalog request and the last progress exchange are separate. Neither tells you that someone opened or finished a book.
+
+### Transfer a file yourself
+
+In **Devices**, search for a book and download its original EPUB or PDF. Transfer a compatible file by USB or use your own document delivery service. Library sends nothing to an outside address. A manual transfer does not connect the reader’s progress or notes to Library.
+
+### Send a copy with Library details
+
+Choose this option when pairing if you want compatible EPUB downloads to include Library’s title, author, publisher and preferred cover where available. The original stays in your Library unchanged. Signed, encrypted, oversized or incompatible files use the original. Download again to get a changed cover. The option is independent of progress sync.
+
+### Try KOReader progress sync
+
+Progress sync is experimental. Turn it on when you create the pairing. In KOReader’s **Progress sync**, enter the custom server address shown by Library and sign in with the same reader credentials. Choose binary matching. Download the complete file from this reader’s catalog. A file copied another way may look identical and still have no link to this pairing.
+
+Start with a familiar page and check it in Library. Some EPUB passages, PDF pages and comic layouts cannot be matched. Notes do not travel through this connection.
+
+### Choose between two positions
+
+If two devices moved independently, open **Devices** in the profile that read or played the title. Compare the saved places and choose the one you want to resume from. You can keep an earlier place when rereading. If the file changed, Library may only offer to keep its current position. If another device moves while you decide, check the updated choices.
+
 ## Protect admin settings
 
 Administrator rights belong to the profile: a profile is a server administrator or a household administrator, and the settings only open while that profile is the one in use. The optional PIN lock is a setting on the profile too.

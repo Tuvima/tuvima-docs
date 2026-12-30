@@ -671,6 +671,8 @@ After a restore, items that were in your backup but whose files are not back yet
 
 Keep OPDS pairing in the existing Devices list. Show the selected profile's reader access, individual expiry and a one-time password display over HTTPS. Dismiss sensitive details on profile change. Distinguish file download from progress synchronization. Signing out a reader stops future access and leaves downloaded copies on the device.
 
+Offer enriched EPUB delivery and experimental KOReader progress separately. Both start off. Show the custom sync address only when requested. For competing positions, show the title, source and location of both choices when available. Keep an earlier position selectable when the file matches. Recheck the current position before applying a choice.
+
 ## Readers: one frame
 
 The book reader and the page reader (comics and PDFs) sit in the same frame, so a book, a PDF and a comic look and work alike. Only the page in the middle differs.
