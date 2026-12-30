@@ -35,6 +35,17 @@ Administrative Engine endpoints require live effective administrator authority (
 
 API v1 is the frozen native-client contract. Breaking request or response changes require a new major path. Additive fields may be introduced in v1; clients must ignore fields they do not understand.
 
+### Reading devices
+
+The Dashboard issues an individual reader password through `POST /api/v1/pairing/reader` for the signed-in profile. The request identifies the device by `device_name`. Keep the returned credential private. Use the HTTPS catalog address shown to the user and HTTP Basic with the supplied reader username and password. Never attach a password to a link.
+
+| Request | Result |
+|---|---|
+| `GET` or `HEAD /reader-catalog/opds` | Profile-filtered OPDS 1.2 Atom catalog. Follow the advertised search template and next-page links. |
+| `GET` or `HEAD /reader-catalog/{assetId}/file.{format}` | Authorized primary publication. Follow the acquisition link exactly. GET supports byte ranges. |
+
+These Dashboard routes forward reader requests to the Engine under `/read/`. Existing paired apps can continue using their bearer on Engine requests. A reader password is restricted to the catalog and its typed acquisition links. It cannot authorize progress updates. Treat an expired or revoked pairing as a sign-in failure.
+
 ### Discovery and pairing
 
 1. `GET /.well-known/tuvima` on the Dashboard origin returns the public API base, supported versions, device-authorization and token endpoints, verification URL, and server capabilities. It is anonymous and always answers (there is no off switch for apps). It also carries an optional `outside_address`, an origin such as `https://tuvima.example.com` or a Tailscale address, when the owner has set up a secure outside address in Settings → Network & Remote Access → Remote access; it is `null` or absent otherwise. Apps use it away from home. The Dashboard fetches it from the Engine action `GET /network/outside-address` (Dashboard service credential only; returns `{ "outside_address" }`). The old Anywhere readiness action and its `409` refusal no longer exist.

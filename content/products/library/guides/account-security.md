@@ -61,6 +61,17 @@ When the last sign-in that can look after a household (other than the Library's 
 
 If a household administrator turned on an administrator PIN, Tuvima asks for it the first time the Engine refuses a change.
 
+## Connect a book reader
+
+If your reader supports OPDS catalogs with a username and password, you can try browsing and downloading books and comics directly from your Library. Support varies by reader. This connection alone does not send progress or notes back.
+
+1. Open Library over HTTPS, sign in and choose the profile whose books you want to read.
+2. Under **Security & Devices → Devices**, find **Reading devices**. Name one reader and choose **Give reader access**. Confirm your sign-in if prompted.
+3. Add an OPDS catalog on that reader. Copy the address, username and reader password shown by Library into their separate fields. Keep your personal sign-in password out of the reader. Save the catalog before closing the password display.
+4. Look for a familiar title and try opening it. Library filters the list for the paired profile and excludes Vault titles. Downloading a book does not mark it read.
+
+Use a separate pairing for each reader. Sign it out in **Devices** if it goes missing. This stops new requests, but files already on the device can still be read. When a password expires, create a new pairing and update the reader.
+
 ## Protect admin settings
 
 Administrator rights belong to the profile: a profile is a server administrator or a household administrator, and the settings only open while that profile is the one in use. The optional PIN lock is a setting on the profile too.

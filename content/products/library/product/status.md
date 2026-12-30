@@ -70,7 +70,7 @@ These items are not presented as complete user workflows yet:
 - Full worker coverage for every capability row. The durable model exists; individual enrichment, AI, text track, and writeback workers will continue moving from artifact-only writes to operation/capability updates.
 - Richer playlist editing, recommendation automation, smart collections, and broader discovery intelligence.
 - Additional secure-connectivity integrations and device interoperability. Current access uses accounts, profile grants and revocable Application credentials, not the retired profile/API-key authority model.
-- Interoperability targets such as OPDS, Audiobookshelf-compatible APIs, import wizards, webhooks, and PWA behavior.
+- Interoperability targets include testing [OPDS catalog access](../guides/account-security.md#connect-a-book-reader) on individual devices, Audiobookshelf-compatible APIs, import wizards, webhooks, and PWA behavior.
 - Post-beta photo intelligence: face recognition, object/scene detection,
   captions, embeddings, semantic search, memories, and AI-assisted organization.
   (Text recognition for scanned documents and photos of paper is live; see View: Documents.)
