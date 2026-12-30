@@ -23,12 +23,6 @@
       "section": "Start here"
     },
     {
-      "source": "guides/worlds.md",
-      "slug": "guides/worlds",
-      "group": "Guides",
-      "section": "Take part"
-    },
-    {
       "source": "guides/getting-around.md",
       "slug": "guides/getting-around",
       "group": "Guides",
