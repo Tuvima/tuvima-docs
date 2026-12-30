@@ -275,6 +275,12 @@ The appropriate processor for the file's format opens the file and extracts all 
 
 The processor also emits media type candidates when the format is ambiguous. See the Media Type Disambiguation section below.
 
+#### Edition evidence in books
+
+For EPUBs and text-based PDFs, Library checks a limited number of opening and closing pages for missing publication details. A copyright notice and labels such as “eBook ISBN” help distinguish the current edition from the printed book or a list of other volumes. Ambiguous identifiers stay unresolved. Image-only PDFs do not trigger automatic OCR. A book-specific OPF file takes precedence over a shared folder file, and Library ignores a generic folder file when different book names make ownership unclear.
+
+These local clues enter the same identification process as other file information. They do not replace stronger embedded details. For book and audiobook descriptions, Library can remove recognizable sales rankings, standalone endorsements and ordering prompts from provider suggestions. It keeps the underlying source claim, file text and personal edits.
+
 ### 5. Identify
 
 The Priority Cascade Engine scores all available claims for this file - from embedded metadata, filename parsing, and any prior library folder hints - and assigns the file to an existing Collection or creates a new one. This is where the title, author, series, and other canonical values are resolved.
