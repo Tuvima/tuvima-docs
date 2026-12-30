@@ -44,7 +44,23 @@ The Dashboard issues an individual reader password through `POST /api/v1/pairing
 | `GET` or `HEAD /reader-catalog/opds` | Profile-filtered OPDS 1.2 Atom catalog. Follow the advertised search template and next-page links. |
 | `GET` or `HEAD /reader-catalog/{assetId}/file.{format}` | Authorized primary publication. Follow the acquisition link exactly. GET supports byte ranges. |
 
-These Dashboard routes forward reader requests to the Engine under `/read/`. Existing paired apps can continue using their bearer on Engine requests. A reader password is restricted to the catalog and its typed acquisition links. It cannot authorize progress updates. Treat an expired or revoked pairing as a sign-in failure.
+These Dashboard routes forward reader requests to the Engine under `/read/`. Existing paired apps can continue using their bearer on Engine requests. A catalog password alone cannot update progress. Pair with `koreader_progress: true` to allow the KOReader plugin to authenticate at `GET /reader-catalog/kosync/users/auth`, read with `GET /reader-catalog/kosync/syncs/progress/{document}` and write with `PUT /reader-catalog/kosync/syncs/progress`. Both permissions expire or revoke together. Only a complete download through that pairing can establish a document match.
+
+Set `enriched_epub: true` when pairing to request compatible EPUB copies with Library details and artwork. A changed copy has its own ETag. Use the new representation when an older range validator no longer matches.
+
+The Dashboard reads or changes a device’s shelf with `GET` or `POST /api/v1/pairing/reader/{deviceId}/shelf`. Use `q` and `page` to browse. Submit `selected` with an asset ID, a collection ID or neither for the next-volume preference. Fetch the result through `/reader-catalog/opds?shelf=selected`. File access is checked again on download.
+
+### Personal Notebook
+
+The signed-in Dashboard reads `GET /api/v1/notebook` for the current profile. Add a batch of up to 500 entries with `POST /api/v1/notebook/{assetId}`. Change private details or placements with `PUT /api/v1/notebook/{assetId}/{id}`. To check a selected equivalent edition use `GET /api/v1/notebook/{assetId}/{id}/equivalent/{target}`. This lookup leaves both resume points alone. `POST /api/v1/notebook/export` checks current access before exporting the chosen records.
+
+Paired apps use `GET /api/v1/offline-reading/{assetId}` for a manifest and `GET /api/v1/offline-reading/{assetId}/file?hash=…` for the matching publication. Use the manifest's `hash` for the request. Verify the complete download, including any resumed prefix, against `sha256`. Submit a private note with a stable ID to `POST /api/v1/offline-reading/{assetId}/notes`. A 503 means storage is temporarily unavailable. Retain pending edits and check the edition again before retrying. These calls do not grant access to the full Notebook.
+
+### Lens and personal activity
+
+Library uses `POST /api/v1/me/lens/{asset}` and Beacon uses `POST /api/v1/companion/lens/{asset}`. A temporary position changes the context of a lookup without updating progress. `POST /api/v1/player/story-moments/{assetId}` can preview a verified match without starting playback.
+
+The signed-in Dashboard uses `POST /api/v1/me/releases` for follows, wishes and private updates. Refreshing this view can record a change in availability. `POST /api/v1/me/activity-review` loads the profile's activity view, updates optional goals or records a manual copy. Manual positions remain separate from playback.
 
 ### Discovery and pairing
 
@@ -123,12 +139,9 @@ These routes show photos and videos only. A document, someone else's item and an
 
 #### Offline media for paired apps
 
-**Syncing progress recorded offline.** `PUT /api/v1/progress/{assetId}` and `POST /api/v1/player/heartbeat` accept two optional, additive fields: `offline` (boolean, default `false`) and `client_timestamp` (ISO 8601, UTC, when the device recorded the progress). A request without them behaves exactly as before. With `offline: true` and a `client_timestamp`, the later of the server's last update for that asset and the client timestamp wins:
+**Syncing progress recorded offline.** Paired apps send `offline: true` and an ISO 8601 `client_timestamp` to `PUT /api/v1/progress/{assetId}` or `POST /api/v1/player/heartbeat`. Send the saved `expected_revision` on a progress update. A matching revision can move backwards. Independent positions are preserved for review. An older client without a revision can continue its own confirmed replay if nothing else changed. Keep the original timestamp when retrying.
 
-- `PUT /progress`: when `expected_revision` is stale, the Engine does not answer `409`. A later client timestamp replaces the server record (written against the current revision, `last_accessed` set to the client timestamp). An equal or earlier timestamp leaves the server record untouched and the `200` response carries the server's state, so the app compares `revision`, `progress_pct` and `last_accessed` to see which one stands. A non-offline request, or an offline one with no timestamp, still gets `409` on a stale revision.
-- `POST /player/heartbeat` has no revision to go stale, so the rule decides whether the heartbeat is applied at all: an offline heartbeat whose timestamp is not later than the server's last update for that asset is ignored (the answer is the current player state), and a later one is applied with the client timestamp as the update time. `offline` and `client_timestamp` are read on this route under those exact snake_case names (the rest of the heartbeat body keeps its camelCase names).
-- A `client_timestamp` later than the Engine's clock is clamped to the Engine's clock, so a device with a fast clock cannot make its record win over every later write.
-- An applied offline replay also adds one entry to the profile's History, stamped with the client time (UTC). Syncing the same play again (same device, same second) does not add another, and an ignored (older) replay adds none. No extra fields are involved.
+The Dashboard lists the active profile’s choices with `GET /api/v1/progress/conflicts`. Submit `expected_revision` and `use_device` to `POST /api/v1/progress/{assetId}/conflicts/{id}`. A successful choice returns 204. Refresh on 409 because the position or file changed.
 
 **Device playback preferences.** `GET /api/v1/devices/current/playback-preferences` (scope `playback.read`) lets a paired app read, never change, the watching and subtitle preferences of the profile its device is using now. Only a paired app's own bearer token may call it: a signed-in Dashboard session and a service Application are refused with `403` before any data is read, as is a token without a device or active profile, and a token without `playback.read` gets `403` `insufficient_scope`. The profile comes only from the token's active-profile claim (no profile id in the path, query or body), so an app can never read another person's settings, and a switch of person on the device changes the answer. `404` when the profile no longer exists. There is no write route: `PUT`, `POST`, `PATCH` and `DELETE` answer `405`. The answer is a `NativePlaybackPreferencesDto` (camelCase, unlike the snake_case device routes): `{"audioLanguage", "subtitleLanguage", "subtitleMode", "subtitleSize", "subtitleBackground", "skipBackSeconds", "skipForwardSeconds", "autoplayNextEpisode", "resumePlayback", "defaultPlaybackSpeed"}`. These are the values saved in Settings > Playback; with nothing saved they are the defaults, and nothing is written. `audioLanguage` and `subtitleLanguage` are language names such as `English`, not codes. `subtitleMode` is `Auto`, `Always` or `Off` (the "Show subtitles" setting, stored as `Auto`, `Always` or `Never`; `Never` is sent as `Off`). `subtitleSize` is always one of `Small`, `Medium`, `Large` or `ExtraLarge` (matched in any case, anything else is `Medium`). `resumePlayback` is the general Resume setting and `defaultPlaybackSpeed` is the watching speed (1.0 is normal). Listening, reading and sync settings are not part of it.
 
@@ -634,6 +647,8 @@ Added for dropping big files on a library page (Library setup spec D44). The bro
 
 ## Review Queue
 
+Library Health requires a signed-in administrator acting in person. `GET /review/health` returns current values, source alternatives, protected fields and recent changes. Page through the fields with `page` and through history with `historyPage`. Send the selected entity, key, claim, preview revision and explicit replacement choice for each change to `POST /review/health/apply`. Send the returned batch ID and optionally one entity ID to `POST /review/health/undo`. Refresh on 409. Neither action commits a partial batch.
+
 | Method | Path | Description | Auth |
 |---|---|---|---|
 | GET | `/review/pending` | All items currently in the review queue; `from_import_folder` is true for a file still in the Import folder (the "From the Import folder" badge); `from_merge` is true for a file inside a managed folder's From merge folder (the "From merge" badge) | Effective administrator or precise Application permission |
@@ -919,7 +934,7 @@ The action itself enforces the rule, so an application (a non-Dashboard caller h
 | POST | `/player/queue/replace` | Replace the active playback queue | Required |
 | POST | `/player/queue/items` | Add items to the active playback queue | Required |
 | POST | `/player/command` | Apply transport commands such as play, pause, seek, volume, or speed. A `stop` may name what it is closing with the optional `queueItemId` and `assetId`: the shared player is left alone when something else is on it by then, and with `assetId` the caller's own players on that film are closed so its conversions stop soon after | Required |
-| POST | `/player/heartbeat` | Persist current playback timing and resume progress. Optional `offline` and `client_timestamp` mark a replayed offline heartbeat; one older than the server's record for the asset is ignored | Required |
+| POST | `/player/heartbeat` | Persist current playback timing and resume progress. Optional `offline` and `client_timestamp` mark a replayed offline heartbeat; divergent positions require review | Required |
 | GET | `/player/audiobooks/{workId}/history` | Recent audiobook listening checkpoints | Required |
 | GET | `/player/audiobooks/{workId}/bookmarks` | Saved bookmarks of a video or audiobook: the profile's own plus those shared with everyone, newest first. A Vault title is not found unless Vault mode is on | Required |
 | POST | `/player/audiobooks/{workId}/bookmarks` | Save a bookmark at a position in seconds, with a short `note` (200 characters) and an optional `description` (4,000). `isGlobal: true` shares it with everyone and is refused with 403 unless the caller is a server administrator | Required |
@@ -974,7 +989,7 @@ A device is **live** when its last heartbeat was playing or paused and arrived w
 | Method | Path | Description | Auth |
 |---|---|---|---|
 | GET | `/progress/{assetId}` | Playback or reading progress for an asset | Required |
-| PUT | `/progress/{assetId}` | Update progress. A paired app replaying progress it recorded offline sends `offline: true` and `client_timestamp`; the later of the server's and the client's record wins instead of a stale revision being rejected (see Offline media for paired apps) | Required |
+| PUT | `/progress/{assetId}` | Update progress. A paired app replaying progress it recorded offline sends `offline: true` and `client_timestamp`; an independent change is held for review (see Offline media for paired apps) | Required |
 | GET | `/progress/journey` | Full reading/watching journey across all assets for the current profile | Required |
 
 ---

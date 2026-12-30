@@ -1890,6 +1890,36 @@ One row per companion device: either following another device or holding a posit
 
 ## User
 
+### Offline positions and reader deliveries
+
+Upgrade 0138 adds `offline_progress`. Each receipt belongs to a profile, asset and device. A pending choice keeps its candidate until resolution. The receipt remains so a retry cannot reopen that choice. `offline_replaced_assets` records file replacements that make a versionless update ambiguous.
+
+Upgrade 0139 adds `reader_deliveries`. A KOReader document checksum narrows the search inside a pairing. The content fingerprint and full file hash verify which version was delivered. The last accepted point and confirmed revision help distinguish a retry from an independent change.
+
+Upgrade 0141 stores the per-device `enriched_epub` preference. Each delivery records how its locations relate to the original and keeps the original file hash separately when the downloaded bytes differ.
+
+Upgrade 0142 records manual selections in `reader_shelf_assets` and chosen collections in `reader_shelf_collections`. The device stores its next-volume setting and the last catalog and progress exchange times. Shelf selections belong to a pairing and must be chosen again after restore.
+
+### Metadata repair history
+
+Upgrade 0140 adds `library_health_changes`. Each applied claim links to a batch, the value and provenance before repair, and the revision after repair. Undo checks that revision before restoring the earlier decision.
+
+### Personal Notebook
+
+Upgrade 0143 adds private organization and original file references to `reader_highlights` and `audiobook_bookmarks`. Notebook reads those records in place. The `notebook_annotations` table holds additional personal saves and imports. Each correction is separate from the original location. A shared label does not grant access to private notes.
+
+### Manual progress and private review
+
+Upgrade 0146 adds `manual_copy_progress` for labeled copies, `profile_review_options` for individual preferences and goals, and `manual_activity_days` for days logged while the review is enabled. Manual entries do not update playback progress.
+
+### Release preferences
+
+Upgrade 0145 adds `profile_release_choices` for follows, hidden suggestions, wishes and notification timing. The companion table `profile_release_status` tracks dates, availability and alert changes by item key. Library checks the current profile's access before displaying title details.
+
+### Lens evidence
+
+Upgrade 0144 adds the previous and returning activity times to `user_states`. These let Lens recognize a return even after playback has resumed. `Lens:RecapAfterDays` defaults to seven. Set it to zero to turn off return suggestions. The `lens_source_hash` on an indexed subtitle track ties earlier cues to the current file. Older tracks need reindexing before they can provide this evidence.
+
 ### user_states
 
 Per-profile, per-asset playback and reading state.

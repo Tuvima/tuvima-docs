@@ -153,6 +153,14 @@ Names and counts sit under the tile, never on top of the artwork. A group tile h
 
 The hero says "You own 83 of 250". At the end, **Not in your library** lists the titles you do not own, greyed out. Library does not request, download or buy anything for them. Kids profiles do not see these counts or titles.
 
+## Follow releases
+
+Open **My List** and expand **Releases**. Choose **Follow** for a series or person you want to hear about. You can hide suggestions without following anyone. Your choices belong to your Library profile.
+
+Check the date, source and format before adding a missing item to your wish list. A new announcement can still lack a date. A released title can still be missing from your Library. Missing entries depend on the series information available to Library and the **Show missing** setting. Other reading or viewing orders appear only when the source supplies them.
+
+Open or refresh My List to check for changes. Adjust the timing of in-app updates for followed titles, creators and wishes separately, including a weekly digest. Saving a wish never purchases or downloads a title.
+
 ## Related guides
 
 - [Correct an item](editing-items.md)

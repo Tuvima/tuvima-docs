@@ -207,6 +207,14 @@ Files in a read-only folder are never deleted. The item just leaves the Library 
 
 **Why delete happens at once.** Every other change waits for Save because it can be reviewed and cancelled. The delete box already says everything Review would, and a second confirmation after the first would only be noise. The box says plainly that it happens now, so it cannot surprise you.
 
+## Review metadata in Library Health
+
+Sign in directly as an administrator, open **Needs Review** and clear any library filter. In **Library Health**, compare the saved value with each source’s suggestion. For example, check the edition before choosing a page count. A field with a manual correction is protected.
+
+Select the missing details you want to fill. To change an existing value, explicitly choose to replace it. Check the preview before applying the batch. If a detail changed during review, refresh and choose again. Library applies the batch together.
+
+Use the repair history to undo changes to one item or the whole batch. If someone has since edited a field, review the new value before making another change. Use the editor for artwork, lists or a wrong match. A metadata repair leaves your files alone.
+
 ## Edit several items at once
 
 Tick rows in a list (a song list, Needs Review, a library table) or in the supporting-files browser and choose Edit. For episodes, use **Select episodes** in the editor's Season dropdown (the show page has no tick boxes). On a phone, **Select** in a row's "..." sheet turns on ticking, and for ticked songs **Edit** is under the **...** button beside Done. The editor becomes **"Editing 12 songs"**, with small pictures, and its home button goes back to the family. It offers only the changes that make sense for all of them:
