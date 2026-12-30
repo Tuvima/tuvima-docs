@@ -296,11 +296,21 @@ Open **Notebook** from **My List** for all your titles. Open it inside a reader,
 
 Search for a phrase, a tag, a title or an identified person or topic. For example, tag a book passage and a scene in its movie adaptation with the same word. You can find both later without copying any media. Personal highlights and bookmarks appear alongside your other saves. Adding a private note, color or collection does not change who can see a bookmark.
 
-Choose the source title before importing a single book’s supported KOReader or Readest JSON export. Review the result. An unfamiliar page reference stays unplaced so you can still read the note and attach it yourself. Two identical quotations can occur at different places.
+Choose the source title before importing a single book’s supported KOReader, Readest or Kobo bridge JSON export. Review the result. An unfamiliar page reference stays unplaced so you can still read the note and attach it yourself. Two identical quotations can occur at different places.
 
 If you change editions, keep the original reference. Library can check an equivalent passage in a supported EPUB when both files are available. If it cannot verify the match, add a correction yourself. A correction belongs to your profile.
 
 Select individual entries or export the search results as Markdown, CSV or JSON. Excerpts are optional and limited to eligible highlights from an accessible, unchanged original. Keep the exported file private.
+
+## Try a Kobo over USB
+
+The experimental Kobo bridge uses the native reader. It requires a computer with Node.js 24 or newer and the command-line tools in the Library source checkout. Wireless Kobo sync and automatic return of notes are unavailable.
+
+1. Create a [reader pairing](account-security.md) for your profile. Choose books or collections for its shelf. Use a dedicated reader because anyone holding it may see the downloaded files.
+2. Connect the reader by USB. Run `tools/kobo-shelf.mjs` with Node, the HTTPS catalog address and the mounted reader folder. Supply the pairing password privately through `TUVIMA_READER_PASSWORD` for that process only. The tool copies selected EPUB and PDF files. It leaves existing books on the reader, even if the edition changes or you remove a title from the shelf.
+3. If you have a single-book JSON file created with `tools/kobo-notebook.mjs`, import it in **Notebook** for notes and highlights. In **My Activity**, add or edit a manual copy to load the percentage separately. Check the title and completion flag before saving. A percentage alone cannot open the corresponding passage.
+
+Keep device backups and exported notes private. Never upload the reader database to Library or replace it with an edited preview. The bridge supports testing on a separate copy. Device behavior still needs verification on physical readers.
 
 ## Bookmarks in books
 
