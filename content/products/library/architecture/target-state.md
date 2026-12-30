@@ -217,13 +217,9 @@ The audiobook player component (`AudioPlayer.razor`) is generalised to handle bo
 
 ### OPDS 1.2 Catalog
 
-Route: `/opds/`
+The initial acquisition catalog supports browsing, search and file delivery. Use the HTTPS catalog address and separate device credentials shown in Devices. Keep credentials out of URLs. See [reading devices](../reference/api-endpoints.md#reading-devices).
 
-Atom XML feeds for: root catalogue, search (OpenSearch), categories by media type / author / series, recently added. OPDS Page Streaming Extension for comic viewer apps.
-
-Compatible with Moon Reader, KOReader, Calibre, Thorium Reader, and any other OPDS client.
-
-Authentication via API key in URL parameter or HTTP Basic mapped to an Engine API key.
+Categories, recently added feeds and comic page streaming are future targets. Verify authentication, browsing and actual downloads on each client before claiming compatibility.
 
 ### Audiobookshelf-Compatible API
 
