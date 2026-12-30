@@ -99,6 +99,16 @@ API credentials are config-file data. Base provider definitions live in `config/
 
 **Notes:** ISBN lookup is exact match (1 result). Book and audiobook search returns up to 25 results and fetches the top 5. For music, Apple runs after the configured MusicBrainz identity step and supplies cover art, retail album metadata, genre/year, and Apple source links. Cover art URL transforms remove Apple's size constraints for higher resolution.
 
+### How Library checks a book edition
+
+Library checks ISBN digits and compares equivalent ISBN-10 and ISBN-13 forms. A number from the file takes precedence over a conflicting retail alias during Wikidata matching. Conflicting local numbers leave the ISBN unresolved. Other independent identifiers remain available. A work can still link to a series, author or adaptation without identifying a particular printing.
+
+When the existing lookup checks linked editions for missing identifiers, Library can retain a separate edition ID for a unique match. It withholds that ID if the list exceeds the lookup limit, a record is missing or two editions match. A deprecated identifier cannot establish a match.
+
+Books, audiobooks and comic issues use their own jacket. A series poster stays with its series. Library checks incoming jacket downloads for incomplete images, tiny placeholders and extreme shapes. A square audiobook cover is valid. You can still choose artwork yourself.
+
+For book and audiobook descriptions, Library screens recognizable sales rankings, purchase prompts and screen adaptation ads before choosing text. If only advertising remains, another existing description can supply the teaser. Manual and local text stay intact. The original provider claim remains available for review. A catalog description can reveal plot details and is separate from a progress-aware Lens recap.
+
 File languages written as names (`English`), ISO 639-2 codes (`eng`) or culture codes (`en-US`) are normalised to two-letter codes. Apple's `lang` must be a real language-country pair; otherwise English is used. Apple results from an ISBN lookup are trusted as the exact edition, while search results are accepted only when the file language matches the storefront language.
 
 #### TMDB
