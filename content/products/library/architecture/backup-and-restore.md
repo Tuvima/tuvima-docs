@@ -58,6 +58,10 @@ The reader accepts a choices or corrections file only for a table whose rule all
 
 Artwork a person chose is kept only when it has a stable outside identity: a cover picked from a provider is found again by provider and image address (`entity_assets`) or by the artwork's provider, source address and provider reference (`entity_artwork_links`). Artwork a person uploaded is never kept, because artwork files are not in a backup.
 
+Unresolved offline positions and retry receipts travel with the profile. After restore, Library checks the restored file before applying a position. Reconnect the reader and download the book again to establish the delivery match. A backup keeps manual metadata corrections. The repair undo list depends on the old catalog’s claim revisions and does not transfer.
+
+Notebook annotations are personal state. Existing highlights and bookmarks carry their own private Notebook details. Recheck a placement when the restored title points to a different edition.
+
 ## Portable sign-in data
 
 The two-step sign-in secret is stored sealed with this computer's Data Protection key, so on its own it would be useless on a new computer. The same goes for a webhook's signing secret (`application_webhooks.secret_ciphertext`, sealed for that webhook's id; the column cannot be empty, so a restored webhook row needs it). The `account_two_step` rule names `secret_protected` as a portable column, and the `application_webhooks` rule names `secret_ciphertext`: the exporter asks the Engine's codec to unseal it and writes it readable, marked as portable in the file, and a restore seals it again with the new computer's key. Plainly: **backups are never encrypted, so the backup file can be used to sign in as you; keeping it safe is your job.** If the key is gone and the secret cannot be unsealed, it is kept as it is, counted in the backup's contents, and works only on this computer. Without a codec registered, portable columns are written unchanged. The codec handles exactly these two columns, with the same protector and purpose the sign-in code and the webhook code use (it is given the row's values because a webhook secret is sealed for the webhook's id), and refuses any other.
@@ -124,9 +128,11 @@ When a backup is restored onto a Library that already holds a fixed file, every 
 
 ## Backup contents (manifest)
 
+Check the database version when comparing backups. The reader and activity tables below apply to upgrades 0138 through 0146. An earlier installation can lack these tables.
+
 See "What a backup file holds" above. The restore screens come in the next step.
 
-## Configuration tables (87)
+## Configuration tables (88)
 
 | Table | Why | Points at the catalogue | Left out | Only rows where |
 |---|---|---|---|---|
@@ -164,6 +170,7 @@ See "What a backup file holds" above. The restore screens come in the next step.
 | `profile_view_preferences` | A profile's View display preferences. | none | none | all rows |
 | `user_playback_settings` | A profile's playback settings. | none | none | all rows |
 | `client_devices` | Paired devices and their capabilities (their tokens are not kept, so a device signs in again). | none | none | all rows |
+| `profile_release_choices` | Follows, wishes, dismissed suggestions and release notification timing. | none | none | all rows |
 | `applications` | Registered outside applications and what kind of access each has. | none | none | all rows |
 | `application_client_bindings` | Which client ids belong to which application. | none | none | all rows |
 | `application_credentials` | Hashed application credentials, which are access settings. | none | none | all rows |
@@ -227,7 +234,7 @@ See "What a backup file holds" above. The restore screens come in the next step.
 | `profile_radio_settings` | A person's Familiar, Mixed or Adventurous choice for radio. | none | none | all rows |
 | `internet_radio_settings` | Whether an administrator turned the optional internet radio directory on (it is off until then). | none | none | all rows |
 
-## Personal state tables (21)
+## Personal state tables (26)
 
 Private document tags belong to the profile that added them. To include a tag in a portable backup, the Library needs a fingerprint from an original media file in the document’s folder or a subfolder. It skips tags without that fingerprint and tags on Vault documents.
 
@@ -236,6 +243,11 @@ After a scan, the Library looks for that fingerprint and a digest of the documen
 | Table | Why | Owner column | Points at the catalogue | Left out |
 |---|---|---|---|---|
 | `reader_highlights` | Highlights and notes a person made in a book. | `user_id` | `asset_id` (media asset) | none |
+| `offline_progress` | Unresolved positions and receipts that make retries safe. | `profile_id` | `asset_id` (media asset) | none |
+| `notebook_annotations` | Private saves and original references. | `profile_id` | `asset_id` (media asset) | none |
+| `manual_copy_progress` | Positions for physical and unsupported copies. | `profile_id` | `work_id` (work) | none |
+| `profile_review_options` | Activity preferences and goals. | `profile_id` | none | none |
+| `manual_activity_days` | Days logged while personal activity was enabled. | `profile_id` | `work_id` (work) | none |
 | `reader_statistics` | A person's reading time and speed per book. | `user_id` | `asset_id` (media asset) | none |
 | `audiobook_bookmarks` | Bookmarks a person placed in an audiobook. | `profile_id` | `work_id` (work), `asset_id` (media asset) | none |
 | `audiobook_listen_history` | What a person listened to in audiobooks. | `profile_id` | `work_id` (work), `asset_id` (media asset) | none |
@@ -262,7 +274,7 @@ After a scan, the Library looks for that fingerprint and a digest of the documen
 | `profile_track_names` | A person's own names for the audio and subtitle tracks of one file. | `profile_id` | `asset_id` (media asset) | none |
 | `internet_radio_favourites` | A person's favourite internet radio stations, kept as the directory described them. | `profile_id` | none | none |
 
-## Catalogue tables (80)
+## Catalogue tables (82)
 
 The rows a rescan rebuilds are not kept; the tables below say where a person's own choices or corrections on them are. The search indexes (`search_index`, `local_item_search`, `artwork_asset_search`) are listed; their hidden storage tables are not.
 
@@ -348,8 +360,10 @@ The rows a rescan rebuilds are not kept; the tables below say where a person's o
 | `live_tv_guide_entries` | The Live TV guide window; rebuilt from the tuner and the guide file on the next refresh. |
 | `song_fingerprints` | Each song's small fingerprint (tags, and a sound vector when an analyser exists) used for similar songs and radio; rebuilt from the library in the background. |
 | `media_versions` | The smaller mobile and High copies made beside each film; found again by name after a rescan. |
+| `offline_replaced_assets` | File replacements in this catalogue. Devices sign in again after restore. |
+| `library_health_changes` | Undo records refer to local revisions. Current manual corrections travel with their claims. |
 
-## Transient tables (96)
+## Transient tables (100)
 
 None of these are kept.
 
@@ -363,6 +377,10 @@ None of these are kept.
 | `activity_run_items` | The items inside each History entry on the Activity page. |
 | `auth_sessions` | Sign-in sessions. |
 | `client_tokens` | Device and application tokens. |
+| `reader_deliveries` | File checksums need verification after pairing. |
+| `reader_shelf_assets` | File selections belong to the original pairing. |
+| `reader_shelf_collections` | Select collections again on the new pairing. |
+| `profile_release_status` | Dates and availability used for local release alerts. |
 | `plugin_display_contributions` | Lines and badges plugins publish for the Library's pages; each plugin publishes them again when it next runs. |
 | `plugin_outbox` | Messages a plugin queued to send to an outside service; a queued share is worth little after a restore. |
 | `plugin_profile_connections` | Accounts a person linked to a plugin for their own profile; the values are protected with this computer's key, so each person links again after a restore. |
