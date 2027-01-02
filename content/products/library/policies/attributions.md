@@ -82,8 +82,11 @@ The exact version and the files kept are recorded in `PINNED.md` beside the copy
 | Project | Role |
 |---|---|
 | LLamaSharp | Local LLM inference through llama.cpp bindings |
-| Whisper.net | Local speech-to-text and language detection through whisper.cpp bindings |
-| llama.cpp and whisper.cpp ecosystems | Underlying local model execution projects used by the .NET bindings |
+| llama.cpp | Local text model execution |
+| [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and [ONNX Runtime](https://github.com/microsoft/onnxruntime) | Local speech inference (Apache-2.0 and MIT respectively) |
+| [NVIDIA Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) | Audiobook recognition using the sherpa-onnx INT8 conversion under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Silero VAD](https://github.com/snakers4/silero-vad) | Speech activity detection (MIT) |
+| [SharpZipLib](https://github.com/icsharpcode/SharpZipLib) | Model extraction (MIT) |
 
 Model weights are downloaded separately according to configured model URLs and their own license terms.
 

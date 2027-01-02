@@ -28,11 +28,11 @@ Tuvima Library separates a model artifact, its operational role, and the product
 | Essential | Qwen3 0.6B Q8_0 | 639 MB | 1,024 MB | All four logical text roles |
 | Standard | Qwen3 1.7B Q5_K_M | 1,260 MB | 2,048 MB | All four logical text roles |
 | Advanced | Qwen3 4B Q4_K_M | 2,500 MB | 4,096 MB | All four logical text roles |
-| Optional audio pack | Whisper Medium | 1,500 MB | 2,048 MB | `audio` only |
+| Optional audio pack | Parakeet v3 and Silero VAD | 466 + 3 MB | 2,048 + 128 MB | `audio` and `speech_activity` |
 
 `AiResourceProfileCatalog` owns the selected artifact and clones its definition into `text_fast`, `text_quality`, `text_scholar`, and `text_cjk`. The roles have different context/output budgets while sharing the same file, checksum, and download. The committed profile is Standard; hardware eligibility can lower the effective profile. The audio pack is disabled in the committed configuration.
 
-`AiModelCatalogDefaults` contains only these supported launch entries. EmbeddingGemma, FunctionGemma, Gemma multimodal, alternative Whisper models, and separate embedding/function/multimodal roles from earlier portfolio designs are not current selectable catalog entries. Such experiments require explicit implementation and validation before promotion.
+`AiModelCatalogDefaults` contains only these supported launch entries. EmbeddingGemma, FunctionGemma, Gemma multimodal, alternative speech models, and separate embedding/function/multimodal roles from earlier portfolio designs are not current selectable catalog entries. Such experiments require explicit implementation and validation before promotion.
 
 Sources of runtime truth are `src/MediaEngine.AI/Configuration/AiResourceProfileCatalog.cs`, `AiModelCatalogDefaults.cs`, and `AiSettings.cs`. Model provenance URLs, checksums, capabilities, and validation objectives are recorded there.
 

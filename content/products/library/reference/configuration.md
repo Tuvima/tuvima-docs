@@ -109,7 +109,7 @@ AI/ML subsystem configuration. Controls model selection, the resource profile an
 | `models.text_quality` | object | Defaults to checksum-pinned Qwen3 1.7B Q5_K_M for batch ingestion tasks. |
 | `models.text_scholar` | object | Defaults to Qwen3 4B Q4_K_M for hard enrichment when smaller roles fail validation. |
 | `models.text_cjk` | object | Defaults to Qwen3 4B Q4_K_M for CJK and multilingual analysis. |
-| `models.audio` | object | Defaults to Whisper Medium for timestamped speech-to-text, language detection, and sync. |
+| `models.audio` | object | Defaults to Parakeet v3 for timed audiobook samples. |
 | `audio.language` | string | `"auto"` - automatic language detection. Set to a BCP-47 code to force a specific language. |
 
 ### model_catalog

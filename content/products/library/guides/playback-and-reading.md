@@ -41,12 +41,16 @@ Searching leaves your place unchanged. Review the result before you switch. If a
 
 ### Set up new matches as an administrator
 
-1. Open **Settings → Server → AI → Models and hardware**. Enable the **Optional Whisper feature pack** and let the models download. Library also needs FFmpeg.
-2. In **Reading & listening sync**, turn on **Match passages with local Whisper**. Both the pack and speech matching start off. Library checks short audio samples on your server. It saves matched locations and a check of the printed words without keeping a transcript.
+1. Open **Settings → Server → AI → Models and hardware**. Enable the **Local audiobook and subtitle tools** and let the models download. Library also needs FFmpeg.
+2. In **Reading & listening sync**, turn on **Check audiobook samples with Parakeet v3**. Both the pack and speech matching start off. Library checks short audio samples on your server. It saves matched locations and a check of the printed words without keeping a transcript.
 3. Leave **Prepare matches as you read or listen** on if you want Library to check nearby passages before you switch. It adjusts how far ahead it checks to suit your server. During maintenance, it can fill gaps near places you revisit. Turn this option off to keep manual searches and scheduled matching without those extra checks.
 4. To limit all new speech checks to quiet hours, turn on **Only check speech during maintenance**. Set the hours under **Settings → Library → Playback → Advanced → Scheduling**. Library uses the server’s local time. Saved matches remain available at any time.
 
-Library prefers **Whisper Base English** for English audiobooks. It uses **Whisper Medium** for other or unknown languages, and when the English model isn’t ready. A short line can match when the surrounding words identify it. A misheard name inside a longer sentence can still leave enough evidence to locate its beginning and end.
+Parakeet v3 checks short samples for matches. Library can replace generic track labels in the player with chapter headings from a matched EPUB or a clear spoken opening. Your own titles and original files stay intact. An uncertain opening keeps its existing label. Lens uses timed character evidence as you listen. Library keeps generated labels, match locations and character evidence locally and discards the clips and transcript.
+
+### Check subtitle timing
+
+With the same pack enabled, preview a full subtitle download for a movie or episode. Silero VAD compares the cue times with speech in the video. The percentage describes timing overlap only. A high score cannot guarantee the right dialogue or translation. Library can correct a consistent delay on a new download. If the evidence is weak, it leaves timing alone. No video transcription is needed.
 
 Video conversion has priority. Library can check passages alongside a single stable hardware conversion if there’s spare capacity. It waits during software conversion, multiple conversions or resource pressure. Advance checks as you read or listen wait until video conversion ends.
 

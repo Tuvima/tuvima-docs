@@ -87,7 +87,7 @@ Opening Places can therefore make external requests even though the media and pl
 
 ## Use local AI with clear expectations
 
-Local model files run through LLamaSharp and Whisper.net rather than a cloud prompt endpoint. Model-download URLs retrieve artifacts; they do not send prompts for remote inference.
+Local model files run through LLamaSharp and sherpa-onnx rather than a cloud prompt endpoint. Model-download URLs retrieve artifacts; they do not send prompts for remote inference.
 
 AI can assist with classification, matching, descriptions, search intent, and supported audio tasks when the relevant feature is enabled and ready. It does not replace the Priority Cascade's factual metadata rules.
 

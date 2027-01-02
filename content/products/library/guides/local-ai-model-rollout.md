@@ -11,7 +11,7 @@ status: current
 
 Choose a supported model profile in Tuvima Library and check it before enabling dependent features. Setup takes a few minutes; downloads and hardware checks may take longer.
 
-The launch catalogue contains Qwen3 text models and one optional Whisper audio model. These artifacts are defined by the application. Server configuration selects a profile; it cannot add arbitrary models.
+The launch catalogue contains Qwen3 text models and optional Parakeet v3 and Silero VAD models. These artifacts are defined by the application. Server configuration selects a profile; it cannot add arbitrary models.
 
 ## Connect a model server
 
@@ -89,7 +89,7 @@ Switching an AI plugin on does not override missing dependencies. A downloaded f
 
 ## Enable audio only when needed
 
-The **Optional Whisper feature pack** uses Whisper Medium, a separate 1,500 MB download. It starts disabled and is not downloaded during basic setup. Enable it only when you need audio transcription or alignment.
+The **Local audiobook and subtitle tools** pack downloads about 469 MB. Allow 1.2 GB for the archive and extracted files. It starts disabled. Enable audiobook matching separately under **Reading & listening sync**.
 
 ## Expand gradually
 
