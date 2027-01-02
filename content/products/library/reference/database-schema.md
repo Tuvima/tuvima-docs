@@ -1908,6 +1908,8 @@ Upgrade 0140 adds `library_health_changes`. Each applied claim links to a batch,
 
 Upgrade 0143 adds private organization and original file references to `reader_highlights` and `audiobook_bookmarks`. Notebook reads those records in place. The `notebook_annotations` table holds additional personal saves and imports. Each correction is separate from the original location. A shared label does not grant access to private notes.
 
+Upgrade 0149 adds `readest_receipts` to track which highlight and note changes a paired device has acknowledged for a delivered EPUB. Receipts store identifiers, versions and fingerprints. Notebook holds the text. A backup excludes these device-specific receipts.
+
 ### Manual progress and private review
 
 Upgrade 0146 adds `manual_copy_progress` for labeled copies, `profile_review_options` for individual preferences and goals, and `manual_activity_days` for days logged while the review is enabled. Manual entries do not update playback progress.
