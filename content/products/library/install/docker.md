@@ -28,7 +28,7 @@ Choose a managed media folder and six application folders. Give the container's 
 | `/library` | Media Tuvima may manage and organize |
 | `/config` | Settings, credentials, and data-protection keys |
 | `/db` | SQLite catalogue |
-| `/models` | Local AI weights; Standard uses 1,260 MB, with a separate optional 1,500 MB audio pack |
+| `/models` | Local AI weights; Standard uses 1,260 MB, with a separate optional 469 MB speech pack |
 | `/artwork-cache` | Artwork, thumbnails, cache, and logs |
 | `/backups` | Recovery archives and restore staging |
 | `/transcode` | Prepared playback files and temporary work |

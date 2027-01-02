@@ -66,7 +66,7 @@ The Engine owns business rules and persistence. Managed artwork and headshots ar
 | `MediaEngine.Intelligence` | Priority Cascade, scoring, fuzzy matching, identity matching, collection arbitration |
 | `MediaEngine.Processors` | File processors and media extraction helpers |
 | `MediaEngine.Providers` | Metadata providers, hydration pipeline, reconciliation, image/person/universe enrichment |
-| `MediaEngine.AI` | Local model lifecycle, hardware checks, AI features, Llama/Whisper inference |
+| `MediaEngine.AI` | Local model lifecycle, hardware checks, AI features, Llama/sherpa-onnx inference |
 | `MediaEngine.Identity` | Profiles, roles, and user identity concepts |
 | `MediaEngine.Plugins` | Plugin contracts and plugin metadata |
 | `MediaEngine.Api` | API endpoints, DI, hosted services, SignalR, Swagger |

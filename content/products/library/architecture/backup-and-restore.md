@@ -289,6 +289,7 @@ The rows a rescan rebuilds are not kept; the tables below say where a person's o
 | `media_inspection_holds` | Inspection holds on files. |
 | `playback_inspection_cache` | Cached file inspection results. |
 | `adaptation_alignments` | Library rebuilds screen and book passage suggestions on request from the selected editions and tracks. |
+| `audiobook_headings` | Library can rebuild generated chapter titles from local media. |
 | `reading_sync_pairs` | Library rediscovers matching ebook and audiobook files after a scan. |
 | `narration_evidence` | Backups omit audiobook character matches and sampling progress. With local speech checks enabled, Library samples short clips during maintenance, including audiobooks without a paired ebook. It discards the clips and transcripts and saves character identifiers and timestamps. |
 | `reading_sync_windows` | Library rebuilds passage matches locally when speech checks are enabled. Backups omit these matches and pending checks. |

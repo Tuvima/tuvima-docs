@@ -95,7 +95,7 @@ Use the **Libraries** step, or later **Settings → Libraries**, for books, comi
 
 For private photos, home videos, or documents, use [View Personal Space](../guides/view-personal-space.md). Those files follow a local path without catalogue providers.
 
-The default Standard AI profile uses one 1,260 MB text model. The separate 1,500 MB Whisper audio pack starts disabled. You can begin library setup while downloads run or AI features remain disabled.
+The default Standard AI profile uses one 1,260 MB text model. The separate 469 MB speech pack starts disabled. You can begin library setup while downloads run or AI features remain disabled.
 
 ## Next steps
 

@@ -28,20 +28,20 @@ Set these process variables, or persist them as user environment variables and s
 ```powershell
 $env:TUVIMA_MODELS_DIR = 'E:\Resources\AI Models'
 $env:TUVIMA_AI_RUNTIME_DIR = 'E:\Resources\AI Runtimes'
-./tools/Install-AiRuntime.ps1 -RuntimeDirectory $env:TUVIMA_AI_RUNTIME_DIR -Cuda -Whisper
+./tools/Install-AiRuntime.ps1 -RuntimeDirectory $env:TUVIMA_AI_RUNTIME_DIR -Cuda -Speech
 ```
 
-Omit `-Cuda` for a CPU-only installation and `-Whisper` when the optional transcription pack is not needed. The provisioning command restores pinned packages separately from the solution, installs only the requested platform, and verifies existing files on reuse. CUDA on Windows additionally installs NVIDIA's checksum-pinned CUDA 12.8.1 runtime and cuBLAS redistributables. GPU drivers remain system-managed. Linux CUDA deployments require their matching NVIDIA runtime dependencies from the platform installation; container builds remain CPU-only.
+Omit `-Cuda` for a CPU-only installation and `-Speech` when the optional transcription pack is not needed. The provisioning command restores pinned packages separately from the solution, installs only the requested platform, and verifies existing files on reuse. CUDA on Windows additionally installs NVIDIA's checksum-pinned CUDA 12.8.1 runtime and cuBLAS redistributables. GPU drivers remain system-managed. Linux CUDA deployments require their matching NVIDIA runtime dependencies from the platform installation; container builds remain CPU-only.
 
 ```text
 E:\Resources\
   AI Models\
     llama\<model>.gguf
-    whisper\<model>.bin
+    speech\<model>
     .tuvima\             # Hardware state, leases, ownership manifests, staging
   AI Runtimes\
     llamasharp\0.27.0\runtimes\<rid>\native\...
-    whisper\1.9.1\runtimes\<rid>\...
+    sherpa\2.0.4\runtimes\<rid>\...
     nvidia\12.8.1\bin\...   # Windows CUDA dependencies
     staging\
 ```
@@ -63,10 +63,10 @@ Run each backend probe in a separate process because native libraries are proces
 ```powershell
 dotnet run --project tools/AiRuntimeProbe -- --cpu
 dotnet run --project tools/AiRuntimeProbe -- --cuda
-dotnet run --project tools/AiRuntimeProbe -- --whisper
+dotnet run --project tools/AiRuntimeProbe -- --speech
 ```
 
-CPU/CUDA probes perform real text inference and print the actual loaded native module paths. The Whisper probe uses the managed wrapper's native runtime-information API and prints loaded module paths; it does not download an audio model or claim transcription validation. Normal unit tests use isolated temporary models and do not mutate the workstation's installed models. Two successive normal builds must leave no AI native payloads in app/test output directories.
+CPU/CUDA probes perform real text inference and print the actual loaded native module paths. The speech probe checks native runtime availability without downloading models. Normal unit tests use isolated temporary models and do not mutate the workstation's installed models. Two successive normal builds must leave no AI native payloads in app/test output directories.
 
 ## Deployment and cleanup
 

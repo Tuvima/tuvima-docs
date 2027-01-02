@@ -75,7 +75,7 @@ All AI implementations live in `MediaEngine.AI`. This project sits alongside `Me
 
 NuGet dependencies:
 - `LLamaSharp` + `LLamaSharp.Backend.Cpu` (both MIT) - .NET native llama.cpp binding with GBNF grammar constraint support
-- `Whisper.net` + `Whisper.net.Runtime` (both MIT) - .NET native whisper.cpp binding for speech-to-text and language detection
+- `sherpa-onnx` (Apache-2.0) runs both speech models locally.
 
 ---
 
@@ -91,13 +91,12 @@ The machine selects one text resource profile. `AiResourceProfileCatalog.CreateD
 
 The committed `resource_profile` is `standard`. `AiSettings.EffectiveResourceProfile` chooses Essential below 8 GB available RAM and falls back from Advanced to Standard when the hardware profile is ineligible. A download size is not a total RAM requirement.
 
-Whisper Medium is a separate optional audio pack: 1,500 MB declared download and a 2,048 MB catalog memory envelope. `audio_pack_enabled` defaults to false. The supported launch catalog contains these three Qwen artifacts and Whisper Medium only.
+The optional pack includes Parakeet v3 and Silero VAD. `audio_pack_enabled` defaults to false.
 
 ### Model catalog ownership
 
 `config/ai.json` selects `resource_profile`, `audio_pack_enabled` and the engine-room limits (concurrency, timeouts, the default hourly plugin allowance); which features run, their schedules and the words Vibe tags may use belong to the plugins and are saved as plugin settings. Code owns artifact URLs, SHA-256 values, role definitions, catalog metadata, and role requirements. `AiSettings.Models`, `ModelCatalog`, and `RoleRequirements` are JSON-ignored runtime state, not editable artifact definitions in the configuration file. See [the model portfolio](local-ai-model-portfolio.md).
 
-Older design candidates such as Llama baselines, Gemma, Distil-Whisper, Whisper turbo, Parakeet, and Qwen3-ASR are not entries in the supported launch catalog. Evaluating them requires a deliberate runtime/catalog change and validation; they are not selectable setup options.
 
 ## Structured Output
 
@@ -115,22 +114,17 @@ Role suites define validation objectives. They do not automatically select a lar
 | `text_ingestion` | `text_quality` | Valid JSON at least 99%, pass rate at least 94% on filename, media type, QID, and vibe fixtures |
 | `text_enrichment` | `text_scholar` | Pass rate at least 95% on Wikipedia-backed description, people, theme, and relationship extraction |
 | `text_multilingual` | `text_cjk` | CJK fixtures preserve canonical names and return schema-valid multilingual output |
-| `audio_sync` | `audio` | WER at or below 12%, segment drift at or below 250 ms, reliable language detection, and recoverable long-file chunking |
+| `audio_sync` | `audio` | WER at or below 12%, segment drift at or below 250 ms, and recoverable long-file chunking |
 
 The built-in benchmark suite definitions are exposed through `/ai/benchmark/suites`. Actual promotion still requires running the fixtures on the target machine and recording the result before changing the selected catalog key.
 
 ---
 
-## Whisper and ASR Replacement Policy
+## Local speech processing
 
-Whisper is older, but it remains the default sync provider because the current .NET integration already returns timestamped segments. For Tuvima, transcription quality alone is not enough; audiobook and subtitle workflows need stable timing.
+The optional pack runs on CPU through sherpa-onnx. Parakeet TDT v3 supplies timed words from audiobook samples. Library splits near pauses and retries gaps in smaller pieces. Matching against a paired EPUB produces locations for switching formats. Chapter labels and timed character evidence are derived data. Library discards the sampled audio and transcript.
 
-Replacement candidates are split into two groups:
-
-- Whisper-compatible candidates such as Distil-Whisper large-v3 and Whisper large-v3-turbo can be evaluated first because they preserve the current whisper.cpp/Whisper.net style of integration.
-- Parakeet and Qwen3-ASR are experimental until the Engine has a local ASR adapter for their runtime and their word or segment timestamps pass `audio_sync` fixtures.
-
-Gemma 4 audio is not a Whisper replacement for sync in the current architecture. It can be tested later for transcript extraction or audio question answering, but it does not become sync-grade unless it exposes timestamped alignment output that passes the same gates.
+Silero VAD measures speech activity in five short windows without transcribing movie or TV audio. Library compares cues over offsets up to ten seconds in either direction. It needs consistent evidence across windows to shift a downloaded track. A timing match cannot verify translation, language or edition.
 
 ---
 
@@ -149,7 +143,7 @@ AI features are plugins. Each is an Official plugin that is **off until an admin
 
 Results are recorded as AI-sourced values under the plugin's own key. They never replace a value a provider or a person set, they rank below providers in the Priority Cascade, and the item's Details tab shows them under **Suggested by Local AI** with an AI mark. Switching a plugin off removes what it still owns and leaves anything a person or provider has since set. Vibes and themes are also browse filters.
 
-Other services that use the same engine room: document text reading (Tesseract, which works with Local AI off), the hardware benchmark, and audio language detection with the optional audio pack. Ideas such as cross-media scene mapping, assisted URL extraction, intent search and audio-text sync are not built; the speech-sync placeholder and the image-AI placeholder plugin were removed until a feature needs them.
+Other services that use the same engine room: document text reading (Tesseract, which works with Local AI off), the hardware benchmark, and optional audiobook matching and subtitle timing. Ideas such as cross-media scene mapping, assisted URL extraction, intent search and audio-text sync are not built; the speech-sync placeholder and the image-AI placeholder plugin were removed until a feature needs them.
 
 ---
 
@@ -216,7 +210,7 @@ Plugins reach Local AI only through the plugin door (`PluginAiGateway`), which c
 
 | Service | Schedule | Purpose |
 |---|---|---|
-| `ModelAutoDownloadService` | Startup | Downloads the selected text artifact only when an AI plugin that needs it is on; downloads Whisper only when the audio pack is enabled |
+| `ModelAutoDownloadService` | Startup | Downloads the selected text artifact only when an AI plugin that needs it is on; downloads the speech models only when the audio pack is enabled |
 | Series order, Vibe tags and Description insights | Their own plugin schedules | Each plugin's scheduled job runs one pass of its runner; the schedule is a plugin setting and each run is recorded in the run history |
 
 ---

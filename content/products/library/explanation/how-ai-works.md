@@ -38,13 +38,13 @@ The selected resource profile supplies one text model to the text roles. It does
 | Essential | Qwen3 0.6B Q8 | 639 MB |
 | Standard | Qwen3 1.7B Q5_K_M | 1,260 MB |
 | Advanced | Qwen3 4B Q4_K_M | 2,500 MB |
-| Optional audio pack | Whisper Medium | 1,500 MB |
+| Optional audio pack | Parakeet v3 and Silero VAD | 469 MB |
 
 These are model-file sizes, not total memory or installation requirements. The repository configuration selects Standard and disables the optional audio pack. Your installed configuration may differ.
 
 ## Understand assistance and limits
 
-Local AI is the engine room: it runs the models and keeps the machine fair. The things it helps with are plugins that ship with the Library: filename cleanup (Smart labelling), ambiguous media types (Type helper), series order, vibe tags, description analysis and a short taste summary, plus audio language detection with the optional audio pack. Each is off until an administrator approves what it uses and switches it on at Settings > Plugins. They share one queue, where a person comes first, then ingestion, then the Library's own background work, then plugins, and each plugin has an hourly allowance. What the AI suggests is marked "Suggested by Local AI" on the item, ranks below every provider, and never replaces a value a person or provider set.
+Local AI is the engine room: it runs the models and keeps the machine fair. The things it helps with are plugins that ship with the Library: filename cleanup (Smart labelling), ambiguous media types (Type helper), series order, vibe tags, description analysis and a short taste summary, plus optional audiobook matching and subtitle timing. Each is off until an administrator approves what it uses and switches it on at Settings > Plugins. They share one queue, where a person comes first, then ingestion, then the Library's own background work, then plugins, and each plugin has an hourly allowance. What the AI suggests is marked "Suggested by Local AI" on the item, ranks below every provider, and never replaces a value a person or provider set.
 
 Every AI plugin is off by default. Switching one on is not proof that processing has run on existing items; check the plugin's card and Settings > Local AI > Usage.
 
@@ -65,13 +65,13 @@ Inspect the hardware profile, benchmark controls, and resource settings on the R
 <details>
 <summary>Technical details</summary>
 
-`config/ai.json` selects `resource_profile`, `audio_pack_enabled`, concurrency, timeout, CPU reservation, free-disk threshold, idle unloading, and the default plugin allowance. Which features run, their schedules and the vibe words are plugin settings. The code-owned `AiResourceProfileCatalog` defines Essential, Standard, Advanced, and the optional Whisper pack. Text fast, quality, scholar, and CJK roles clone the selected text model with role-specific context/token limits.
+`config/ai.json` selects `resource_profile`, `audio_pack_enabled`, concurrency, timeout, CPU reservation, free-disk threshold, idle unloading, and the default plugin allowance. Which features run, their schedules and the vibe words are plugin settings. The code-owned `AiResourceProfileCatalog` defines Essential, Standard, Advanced, and the optional speech pack. Text fast, quality, scholar, and CJK roles clone the selected text model with role-specific context/token limits.
 
 The launch catalog records artifact URLs, SHA-256 hashes, memory envelopes, runtime compatibility, and validation requirements. It does not make an arbitrary model URL a supported runtime. Gated artifacts require deliberate license acceptance and verified installation when supported by policy.
 
-LLamaSharp handles text inference; Whisper.net handles supported audio tasks. Grammar-constrained output helps produce expected structured formats, but it does not guarantee factual accuracy or eliminate runtime failures. Services must still validate results and handle errors.
+LLamaSharp handles text inference; sherpa-onnx handles supported audio tasks. Grammar-constrained output helps produce expected structured formats, but it does not guarantee factual accuracy or eliminate runtime failures. Services must still validate results and handle errors.
 
-AI responsibilities are the six AI plugins and supported Whisper language detection. Description insights can extract themes, mood, setting, pace, a short summary, and character names after provider descriptions arrive, on the plugin's own schedule; a plugin that is off or a model that is not ready does not run merely because a schedule exists.
+AI responsibilities are the six AI plugins and local audiobook and subtitle tools. Description insights can extract themes, mood, setting, pace, a short summary, and character names after provider descriptions arrive, on the plugin's own schedule; a plugin that is off or a model that is not ready does not run merely because a schedule exists.
 
 Supported GPU acceleration depends on the installed backend and hardware. Runtime/resource policies govern scheduling and transcoding competition. Evaluation fixtures, outputs, promotion reports, and model state stay local unless deliberately exported. Hardware benchmarking and live evaluation follow their explicit opt-in controls.
 
