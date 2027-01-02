@@ -1910,6 +1910,8 @@ Upgrade 0143 adds private organization and original file references to `reader_h
 
 Upgrade 0149 adds `readest_receipts` to track which highlight and note changes a paired device has acknowledged for a delivered EPUB. Receipts store identifiers, versions and fingerprints. Notebook holds the text. A backup excludes these device-specific receipts.
 
+Upgrade 0150 tracks pending removals and unresolved changes on the same receipt. During review, it can hold the private note, passage and location supplied by Readest. A choice in Notebook clears this pending copy. Existing pairings keep deletions local. New pairings can opt into deletion sync separately.
+
 ### Manual progress and private review
 
 Upgrade 0146 adds `manual_copy_progress` for labeled copies, `profile_review_options` for individual preferences and goals, and `manual_activity_days` for days logged while the review is enabled. Manual entries do not update playback progress.
