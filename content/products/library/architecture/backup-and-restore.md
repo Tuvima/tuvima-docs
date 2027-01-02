@@ -379,7 +379,7 @@ None of these are kept.
 | `auth_sessions` | Sign-in sessions. |
 | `client_tokens` | Device and application tokens. |
 | `reader_deliveries` | File checksums need verification after pairing. |
-| `readest_receipts` | Pair again after restoring. Backups exclude device receipts and unresolved Readest versions. Resolve conflicts in Notebook before backing up to keep the chosen text. |
+| `readest_receipts` | Pair again after restoring. Backups exclude device receipts and unresolved Kobo and Readest versions. Resolve conflicts in Notebook before backing up to keep the chosen text. |
 | `reader_shelf_assets` | File selections belong to the original pairing. |
 | `reader_shelf_collections` | Select collections again on the new pairing. |
 | `profile_release_status` | Dates and availability used for local release alerts. |
